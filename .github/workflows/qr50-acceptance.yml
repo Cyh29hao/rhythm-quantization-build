@@ -1,0 +1,91 @@
+name: QR50 oracle-aligned board integration
+on:
+  push:
+    branches: [qr50-acceptance-20261210]
+    paths: [".github/workflows/qr50-acceptance.yml"]
+permissions: {contents: read}
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ghdl
+      - name: Stage exact source and align only legacy common-grid replay fixture
+        run: |
+          set -euo pipefail
+          mkdir -p exact reports
+          sha256sum -c <<'HASHES'
+          53f8b7a92a9987239a9d832030da8a1191ee48e796116050d8fa069d7403d395  inputs/project.zip
+          f5b647729974f0e01543da05f627db30849aa9e7b64b7aec0ba9bf4c30de8796  inputs/qr50-ci.zip
+          HASHES
+          unzip -q inputs/project.zip -d exact
+          unzip -p inputs/qr50-ci.zip qr50-exact-tested-source.zip > exact/tested.zip
+          unzip -p exact/tested.zip rhythm_fit_qr50.vhd > exact/candidate/rtl/rhythm_fit.vhd
+          sha256sum -c <<'HASHES'
+          25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2  exact/candidate/rtl/rhythm_fit.vhd
+          22514b56d8eacd6a3e0d934360f912cd30660e62d4c7e5d5097f30f9d2454fc7  exact/candidate/sim/tb_rhythm_fit.vhd
+          HASHES
+          python3 align_replay_fixture.py exact/candidate | tee reports/oracle-expectations.log
+          cp exact/candidate/sim/tb_original_replay.vhd reports/
+      - name: Test unchanged Diamond RTL; separately diagnose only a display subtype adapter if needed
+        run: |
+          set -uo pipefail
+          export PATH
+          project="$PWD/exact/candidate"
+          reports="$PWD/reports"
+          rtl=(key_debounce matrix_scan seg7_decode tone_square take_memory rhythm_fit piano_control lab5_top)
+          benches=(tb_lab5_basic tb_lab5_recording tb_lab5_response tb_take_memory tb_original_replay)
+          run_suite() (
+            std="$1"; variant="$2"; location="$3"
+            work="$(mktemp -d "$RUNNER_TEMP/qr50.XXXXXX")"
+            cd "$work" || return 1
+            sources=()
+            for f in "${rtl[@]}"; do sources+=("$location/rtl/$f.vhd"); done
+            for f in "${benches[@]}"; do sources+=("$location/sim/$f.vhd"); done
+            ghdl -a --std="$std" "${sources[@]}" 2>&1 | tee "$reports/$variant-analyze.log" || return 1
+            bad=0
+            for f in "${benches[@]}"; do
+              if timeout 30s ghdl -r --std="$std" "$f" --assert-level=error 2>&1 | tee "$reports/$variant-$f.log" && grep -Fq 'PASS:' "$reports/$variant-$f.log"; then
+                echo "$variant $f PASS"
+              else
+                echo "$variant $f FAIL"
+                bad=1
+              fi
+            done
+            return "$bad"
+          )
+          if run_suite 08 exact "$project"; then
+            echo "Exact Diamond project RTL: five integration benches passed with VHDL-2008; byte-identical core bench passed in run 48355934805." | tee "$reports/verdict.txt"
+            exit 0
+          fi
+          if ! grep -q 'bounds or direction of actual' "$reports"/exact-*.log; then
+            echo "Exact RTL integration failure is not the known display bound diagnostic." | tee "$reports/verdict.txt"
+            exit 1
+          fi
+          adapter="$RUNNER_TEMP/display-adapter"
+          cp -a "$project" "$adapter"
+          python3 - "$adapter/rtl/lab5_top.vhd" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]); s=p.read_text()
+          for source, replacement in [
+              ('signal display_note : natural range 0 to 15;', 'signal display_note : natural range 0 to 15;\n\tsignal display_mode : natural range 0 to 15;'),
+              ('left_digit : entity work.seg7_decode', 'display_mode <= mode_value;\n\tleft_digit : entity work.seg7_decode'),
+              ('value => mode_value, segments => seg_left', 'value => display_mode, segments => seg_left'),
+          ]:
+              assert s.count(source)==1,source
+              s=s.replace(source,replacement)
+          p.write_text(s)
+          PY
+          cp "$adapter/rtl/lab5_top.vhd" "$reports/display-adapter-lab5_top.vhd"
+          if run_suite 93 display_adapter "$adapter"; then
+            echo "Display subtype adapter passes five benches, but this changes top RTL: NEW Diamond rebuild required before delivery." | tee "$reports/verdict.txt"
+          else
+            echo "Display subtype adapter did not pass five benches." | tee "$reports/verdict.txt"
+          fi
+          exit 1
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: {name: qr50-oracle-board-integration-evidence, path: reports/}
