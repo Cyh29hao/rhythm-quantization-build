@@ -1,0 +1,61 @@
+name: QR50 six integrated GHDL benches
+on:
+  push:
+    branches: [qr50-integration-20261210]
+    paths: [".github/workflows/qr50-integration.yml"]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install GHDL on hosted runner
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ghdl
+      - name: Verify immutable input archives and stage exact QR50
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c <<'HASHES'
+          53f8b7a92a9987239a9d832030da8a1191ee48e796116050d8fa069d7403d395  inputs/project.zip
+          f5b647729974f0e01543da05f627db30849aa9e7b64b7aec0ba9bf4c30de8796  inputs/qr50-ci.zip
+          HASHES
+          mkdir exact
+          unzip -q inputs/project.zip -d exact
+          unzip -p inputs/qr50-ci.zip qr50-exact-tested-source.zip > exact/tested.zip
+          unzip -p exact/tested.zip rhythm_fit_qr50.vhd > exact/candidate/rtl/rhythm_fit.vhd
+          echo '25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2  exact/candidate/rtl/rhythm_fit.vhd' | sha256sum -c
+      - name: Run all six full-project simulation benches
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD/exact/candidate"
+          mkdir -p reports
+          export LOG_DIR="$PWD/reports"
+          cd "$RUNNER_TEMP"
+          benches=(tb_lab5_basic tb_lab5_recording tb_lab5_response tb_take_memory tb_original_replay tb_rhythm_fit)
+          rtl=(key_debounce matrix_scan seg7_decode tone_square take_memory rhythm_fit piano_control lab5_top)
+          sources=()
+          for f in "${rtl[@]}"; do sources+=("$root/rtl/$f.vhd"); done
+          for f in "${benches[@]}"; do sources+=("$root/sim/$f.vhd"); done
+          ghdl -a --std=93 "${sources[@]}" 2>&1 | tee "$LOG_DIR/analyze.log"
+          failed=0
+          for f in "${benches[@]}"; do
+            if timeout 75s ghdl -r --std=93 "$f" --assert-level=error 2>&1 | tee "$LOG_DIR/$f.log" && grep -Fq 'PASS:' "$LOG_DIR/$f.log"; then
+              echo "$f PASS"
+            else
+              echo "::error::$f did not pass"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Upload regression logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qr50-integration-logs
+          path: reports/
+          if-no-files-found: warn
