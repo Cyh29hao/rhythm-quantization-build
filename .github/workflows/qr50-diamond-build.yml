@@ -53,6 +53,7 @@ jobs:
           cat research/hardware/project/sw3-nobp-project.tar.xz.b64.part* | base64 --decode > project-source.tar.xz
           echo "$EXPECTED_ARCHIVE_SHA  project-source.tar.xz" | sha256sum --check -
           tar -xJf project-source.tar.xz -C project
+          python3 research/hardware/project/patches/patch_display_mode_subtype.py project/rtl/lab5_top.vhd
 
           xz -dc research/hardware/candidates/rhythm_fit_nobp.vhd.xz > project/rtl/rhythm_fit.vhd
           xz -dc research/hardware/candidates/assemble_fitter_nobp.py.xz > project/evidence/sw3-nonuniform/assemble_fitter_nobp.py
@@ -90,6 +91,7 @@ jobs:
             echo "Public research commit: $(git -C research rev-parse HEAD)"
             echo "Project archive SHA-256: $EXPECTED_ARCHIVE_SHA"
             echo "QR50 RTL SHA-256: $ACTUAL_QR50_SHA"
+            echo "Patched lab5_top SHA-256: $(sha256sum project/rtl/lab5_top.vhd | head -c 64)"
             echo "QR50 assembler SHA-256: $(sha256sum project/evidence/sw3-nonuniform/assemble_fitter_qr50.py | cut -d' ' -f1)"
             echo "GHDL: $(ghdl --version | head -n 1)"
           } > project/build/BUILD_SOURCE_MANIFEST.txt
