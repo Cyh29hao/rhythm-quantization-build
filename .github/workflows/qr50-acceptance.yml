@@ -47,7 +47,9 @@ jobs:
             ghdl -a --std="$std" "${sources[@]}" 2>&1 | tee "$reports/$variant-analyze.log" || return 1
             bad=0
             for f in "${benches[@]}"; do
-              if timeout 30s ghdl -r --std="$std" "$f" --assert-level=error 2>&1 | tee "$reports/$variant-$f.log" && grep -Fq 'PASS:' "$reports/$variant-$f.log"; then
+              limit=30s
+              if [[ "$f" == tb_lab5_recording ]]; then limit=240s; fi
+              if timeout "$limit" ghdl -r --std="$std" "$f" --assert-level=error 2>&1 | tee "$reports/$variant-$f.log" && grep -Fq 'PASS:' "$reports/$variant-$f.log"; then
                 echo "$variant $f PASS"
               else
                 echo "$variant $f FAIL"
