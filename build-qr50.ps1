@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 function Require-Hash([string]$Path, [string]$Expected) {
     $h = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
-    if ($h -ne $Expected) { throw "SHA-256 mismatch: $Path" }
+    if ($h -ne $Expected) { throw "SHA-256 mismatch: $Path expected=$Expected actual=$h" }
 }
 $projectZip = Join-Path $root 'inputs/project.zip'
 $rtlZip = Join-Path $root 'inputs/qr50-ci.zip'
