@@ -47,16 +47,18 @@ def direction(original: int, adjusted: int) -> str:
 
 
 def adapt_controller_bench(original: str, oracle) -> str:
-    fixture_start = original.index("-- A/B/A: Lightly Row opening")
-    fixture_end = original.index("cycle(record_command => '1');\n\t\tcycle(lift", fixture_start)
-    events = [
+    raw_start = original.index("-- A/B/A: Lightly Row opening")
+    raw_end = original.index("rhythm_mode <= '0';", raw_start)
+    raw = [
         tuple(map(int, event))
         for event in re.findall(
             r"record_event\((\d+), (\d+), (\d+)\);",
-            original[fixture_start:fixture_end],
+            original[raw_start:raw_end],
         )
     ]
-    pitches, holds, rests = map(list, zip(*events))
+    if len(raw) != 7:
+        raise ValueError(f"Expected the archived seven-event Lightly Row fixture, found {len(raw)}")
+    pitches, holds, rests = map(list, zip(*raw))
     if holds != oracle.C_PHRASE_HOLD or rests != oracle.C_PHRASE_REST:
         raise ValueError("Controller fixture no longer matches archived C_PHRASE oracle")
 
@@ -64,12 +66,18 @@ def adapt_controller_bench(original: str, oracle) -> str:
     if not fit["timing_changed"]:
         raise ValueError("Archived controller fixture no longer exercises SW3 timing changes")
 
+    first = original.index("expect_rhythm_span(9, 190 * C_MS_CYCLES,", raw_end)
+    last = original.index("\n\t\texpect_end;", first)
+    old = original[first:last]
+    if old.count("expect_rhythm_span(") != 12:
+        raise ValueError("Expected the twelve historical fixed-grid SW3 expectations")
+
     expectations = []
     for i, (pitch, hold, rest) in enumerate(
         zip(pitches, fit["hold_output"], fit["rest_output"])
     ):
         hold_led = direction(holds[i], hold)
-        gap_led = direction(rests[i], rest) if i + 1 < len(events) else "C_NO_GAP"
+        gap_led = direction(rests[i], rest) if i + 1 < len(raw) else "C_NO_GAP"
         expectations.append(
             f"\t\texpect_rhythm_span({pitch}, {hold} * C_MS_CYCLES, {hold_led}, {gap_led});\n"
         )
@@ -78,17 +86,7 @@ def adapt_controller_bench(original: str, oracle) -> str:
                 f"\t\texpect_rhythm_span(0, {rest} * C_MS_CYCLES, {hold_led}, {gap_led});\n"
             )
 
-    conditioned_start = original.index("-- The current replay keeps its selected mode.", fixture_end)
-    prelude = "\t\twait_for_rhythm;\n"
-    start = original.index(prelude, conditioned_start) + len(prelude)
-    end = original.index("\t\texpect_end;", start)
-    previous = original[start:end]
-    if len(previous.splitlines()) != len(expectations) or not all(
-        line.lstrip().startswith("expect_rhythm_span(") for line in previous.splitlines()
-    ):
-        raise ValueError("Former grid expectations have changed shape")
-
-    updated = original[:start] + "".join(expectations) + original[end:]
+    updated = original[:first] + "".join(expectations) + original[last:]
     updated = updated.replace("190 ms best grid", "independent Hold/Rest quantization", 1)
     updated = updated.replace("cannot estimate a grid", "has too few samples", 1)
     updated = updated.replace(
