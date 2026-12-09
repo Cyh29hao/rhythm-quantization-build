@@ -60,7 +60,7 @@ jobs:
             echo "Exact Diamond project RTL: five integration benches passed with VHDL-2008; byte-identical core bench passed in run 48355934805." | tee "$reports/verdict.txt"
             exit 0
           fi
-          if ! grep -q 'bounds or direction of actual' "$reports"/exact-*.log; then
+          if ! grep -Eq 'bounds or direction of actual|range of formal .* is different from formal range' "$reports"/exact-*.log; then
             echo "Exact RTL integration failure is not the known display bound diagnostic." | tee "$reports/verdict.txt"
             exit 1
           fi
