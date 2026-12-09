@@ -1,0 +1,36 @@
+name: Diamond 3.14 CLI smoke test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diamond-local-runner
+  cancel-in-progress: false
+
+jobs:
+  diamond-cli-smoke:
+    name: Locate and launch Diamond Tcl shell
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout private build control repository
+        uses: actions/checkout@v4
+
+      - name: Probe Diamond 3.14 command-line Tcl shell
+        shell: pwsh
+        run: ./scripts/diamond-smoke.ps1
+
+      - name: Upload smoke-test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diamond-cli-smoke-${{ github.run_id }}
+          path: logs/diamond-smoke.log
+          if-no-files-found: warn
