@@ -1,0 +1,29 @@
+name: QR50 Diamond first hardware build
+on:
+  push:
+    branches: [qr50-diamond-20261210]
+    paths: [".github/workflows/diamond-qr50.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: diamond-local-runner
+  cancel-in-progress: false
+jobs:
+  qr50-diamond:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout fixed private snapshot
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact inputs and run Diamond
+        shell: powershell
+        run: ./build-qr50.ps1
+      - name: Upload build reports and JEDEC only if verified
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qr50-diamond-${{ github.run_id }}-${{ github.run_attempt }}
+          path: stage-${{ github.run_id }}-${{ github.run_attempt }}/reports/
+          if-no-files-found: warn
