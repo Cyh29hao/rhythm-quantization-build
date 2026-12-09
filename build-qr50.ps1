@@ -23,12 +23,18 @@ $rtlHash = '25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2'
 Require-Hash $rtlInput $rtlHash
 Copy-Item -LiteralPath $rtlInput -Destination $rtlDest -Force
 Require-Hash $rtlDest $rtlHash
+$topInput = Join-Path $root 'inputs/display-adapter-lab5_top.vhd'
+$topDest = Join-Path $project 'rtl/lab5_top.vhd'
+$topHash = 'ff83ff3a802dc7d536b7c965ecdcc0e280f0153e814df53600bea2313c722a74'
+Require-Hash $topInput $topHash
+Copy-Item -LiteralPath $topInput -Destination $topDest -Force
+Require-Hash $topDest $topHash
 if ((Get-Content -LiteralPath (Join-Path $project 'build/lab5.ldf') -Raw) -notmatch 'LCMXO2-4000HC-4MG132C') { throw 'Unexpected target device' }
 if ((Get-Content -LiteralPath (Join-Path $project 'constraints/lab5.lpf') -Raw) -notmatch 'FREQUENCY\s+PORT\s+"clk"\s+12\.0+\s+MHz') { throw 'Missing 12 MHz constraint' }
 $build = Join-Path $project 'build'
 $impl = Join-Path $build 'impl1'
 if (Test-Path -LiteralPath $impl) { throw 'Project input unexpectedly contains build outputs' }
-@("Target: LCMXO2-4000HC-4MG132C","RTL SHA-256: $rtlHash","CI run: 48355934805", "Board: not programmed or tested") | Set-Content (Join-Path $out 'build-inputs.txt')
+@("Target: LCMXO2-4000HC-4MG132C","RTL SHA-256: $rtlHash","Core CI run: 48355934805","Integrated CI run: 48363890335","Top RTL SHA-256: $topHash", "Board: not programmed or tested") | Set-Content (Join-Path $out 'build-inputs.txt')
 $err = $null
 try {
     & (Join-Path $project 'tools/build.ps1') -DiamondRoot 'C:/lscc/diamond/3.14'
@@ -44,7 +50,8 @@ if (-not $lut.Success -or -not $ebr.Success) { throw 'Could not verify LUT4 and 
 if ([int]$lut.Groups[1].Value -gt 4320 -or [int]$ebr.Groups[1].Value -gt 10) { throw 'Resource budget exceeded' }
 if (-not (Select-String -LiteralPath (Join-Path $impl 'lab5_impl1.twr') -SimpleMatch 'Timing errors: 0 (setup), 0 (hold)')) { throw 'Timing verification failed' }
 Require-Hash $rtlDest $rtlHash
+Require-Hash $topDest $topHash
 $jed = Join-Path $impl 'lab5_impl1.jed'
 $jedHash = (Get-FileHash -LiteralPath $jed -Algorithm SHA256).Hash.ToLowerInvariant()
-@("LUT4: $($lut.Groups[1].Value)/4320","EBR: $($ebr.Groups[1].Value)/10","Timing: 12 MHz; zero setup and hold errors","JEDEC SHA-256: $jedHash","Six full-project integration benches: not run by this Diamond-only job","Physical board: not tested") | Tee-Object -FilePath (Join-Path $out 'build-result.txt')
+@("LUT4: $($lut.Groups[1].Value)/4320","EBR: $($ebr.Groups[1].Value)/10","Timing: 12 MHz; zero setup and hold errors","JEDEC SHA-256: $jedHash","Integrated five board/controller benches plus byte-identical fitter core: verified in separate CI jobs","Physical board: not tested") | Tee-Object -FilePath (Join-Path $out 'build-result.txt')
 Copy-Item -LiteralPath $jed -Destination $out

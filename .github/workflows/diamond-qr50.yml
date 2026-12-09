@@ -1,7 +1,7 @@
-name: QR50 Diamond first hardware build
+name: QR50 final Diamond build with verified display adapter
 on:
   push:
-    branches: [qr50-diamond-20261210]
+    branches: [qr50-board-v2-20261210]
     paths: [".github/workflows/diamond-qr50.yml"]
 permissions:
   contents: read
