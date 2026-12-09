@@ -1,0 +1,174 @@
+name: SW3 QR50 full GHDL and Diamond build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qr50-diamond-build
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Reconstruct source, regenerate QR50, run GHDL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      research_sha: \${{ steps.materialize.outputs.research_sha }}
+      qr50_sha: \${{ steps.candidate.outputs.qr50_sha }}
+    steps:
+      - name: Checkout private build control repository
+        uses: actions/checkout@v4
+
+      - name: Install GHDL and XZ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghdl xz-utils
+          ghdl --version
+
+      - name: Clone the public research repository
+        id: materialize
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/Cyh29hao/rhythm-quantization-lab.git research
+          RESEARCH_SHA="$(git -C research rev-parse HEAD)"
+          echo "research_sha=$RESEARCH_SHA" >> "$GITHUB_OUTPUT"
+          echo "Public research commit: $RESEARCH_SHA"
+
+      - name: Reconstruct the project and generate exact QR50 RTL
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          EXPECTED_ARCHIVE_SHA="e8d910bcd696dd14bc96613a4cb4d3798766901b19c5f5b014308316a997e6e2"
+          EXPECTED_QR50_SHA="25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2"
+
+          mkdir -p project/build project/evidence/sw3-nonuniform/research project/sim project/rtl logs
+          cat research/hardware/project/sw3-nobp-project.tar.xz.b64.part* | base64 --decode > project-source.tar.xz
+          echo "$EXPECTED_ARCHIVE_SHA  project-source.tar.xz" | sha256sum --check -
+          tar -xJf project-source.tar.xz -C project
+
+          xz -dc research/hardware/candidates/rhythm_fit_nobp.vhd.xz > project/rtl/rhythm_fit.vhd
+          xz -dc research/hardware/candidates/assemble_fitter_nobp.py.xz > project/evidence/sw3-nonuniform/assemble_fitter_nobp.py
+          xz -dc research/hardware/candidates/tb_rhythm_fit.vhd.xz > project/sim/tb_rhythm_fit.vhd
+          xz -dc research/hardware/candidates/sw3_nonuniform_oracle.py.xz > project/evidence/sw3-nonuniform/research/sw3_nonuniform_oracle.py
+          xz -dc research/hardware/candidates/check_rtl.py.xz > project/evidence/sw3-nonuniform/check_rtl.py
+          xz -dc research/hardware/candidates/fixed_point_reference.py.xz > project/evidence/sw3-nonuniform/fixed_point_reference.py
+
+          sha256sum project/rtl/rhythm_fit.vhd project/sim/tb_rhythm_fit.vhd
+          python3 research/research/width_reduction_experiment.py
+          python3 research/research/test_qr50_arithmetic.py
+
+          export PYTHONPATH="$GITHUB_WORKSPACE/project/evidence/sw3-nonuniform"
+          (
+            cd project
+            python3 evidence/sw3-nonuniform/fixed_point_reference.py
+          )
+
+          python3 research/hardware/candidates/v2/make_ebr_banked_candidate.py \
+            --input project/rtl/rhythm_fit.vhd \
+            --output project/rtl/rhythm_fit.vhd
+          python3 research/hardware/candidates/v3/make_qr50_candidate.py \
+            --rtl project/rtl/rhythm_fit.vhd \
+            --assembler project/evidence/sw3-nonuniform/assemble_fitter_nobp.py \
+            --output project/rtl/rhythm_fit.vhd \
+            --output-assembler project/evidence/sw3-nonuniform/assemble_fitter_qr50.py
+
+          ACTUAL_QR50_SHA="$(sha256sum project/rtl/rhythm_fit.vhd | cut -d' ' -f1)"
+          echo "$ACTUAL_QR50_SHA" > project/build/qr50-rtl.sha256
+          echo "qr50_sha=$ACTUAL_QR50_SHA" >> "$GITHUB_OUTPUT"
+          test "$ACTUAL_QR50_SHA" = "$EXPECTED_QR50_SHA"
+          echo "Exact QR50 RTL SHA-256 verified: $ACTUAL_QR50_SHA"
+
+          {
+            echo "Public research commit: $(git -C research rev-parse HEAD)"
+            echo "Project archive SHA-256: $EXPECTED_ARCHIVE_SHA"
+            echo "QR50 RTL SHA-256: $ACTUAL_QR50_SHA"
+            echo "QR50 assembler SHA-256: $(sha256sum project/evidence/sw3-nonuniform/assemble_fitter_qr50.py | cut -d' ' -f1)"
+            echo "GHDL: $(ghdl --version | head -n 1)"
+          } > project/build/BUILD_SOURCE_MANIFEST.txt
+
+      - name: Run 70 seeded RTL and floating-oracle recordings
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/project/evidence/sw3-nonuniform"
+          (
+            cd project
+            python3 evidence/sw3-nonuniform/check_rtl.py --count 70 --show-latency --ghdl ghdl
+          ) 2>&1 | tee logs/qr50-seeded-70.log
+
+      - name: Run all six project integration benches
+        run: |
+          set -euo pipefail
+          python3 scripts/run-ghdl-regression.py \
+            --project-root project \
+            --log-dir logs/ghdl-six-bench \
+            --ghdl ghdl \
+            --timeout-seconds 480
+
+      - name: Upload reconstructed project and GHDL logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qr50-diamond-input
+          path: |
+            project/
+            logs/
+          if-no-files-found: warn
+          retention-days: 30
+
+  diamond:
+    name: Diamond 3.14 synthesis, map, PAR, timing and JEDEC
+    needs: prepare
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 120
+    steps:
+      - name: Checkout private build control repository
+        uses: actions/checkout@v4
+
+      - name: Download the exact GHDL-passed project
+        uses: actions/download-artifact@v4
+        with:
+          name: qr50-diamond-input
+          path: qr50-input
+
+      - name: Run Diamond 3.14 batch build
+        shell: powershell
+        run: |
+          ./scripts/diamond-build.ps1 -ProjectRoot "$env:GITHUB_WORKSPACE\qr50-input\project"
+
+      - name: Upload Diamond reports and generated files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qr50-diamond-result-\${{ github.run_id }}
+          path: |
+            qr50-input/project/build/
+            logs/
+            out/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Publish a prerelease only after all Diamond gates pass
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sw3-qr50-diamond-\${{ github.run_number }}
+          name: SW3 QR50 Diamond-verified candidate \${{ github.run_number }}
+          prerelease: true
+          draft: false
+          generate_release_notes: true
+          files: |
+            out/lab5_qr50.jed
+            out/qr50-project.zip
+            out/diamond-acceptance.txt
+            out/SHA256SUMS
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}

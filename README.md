@@ -1,36 +1,40 @@
 # Rhythm Quantization Build Runner
 
-This private repository is the control plane for running Lattice Diamond 3.14 on the owner's Windows PC through a GitHub Actions self-hosted runner.
+Private control plane for building the public Cyh29hao/rhythm-quantization-lab project with Lattice Diamond 3.14 on the owner's Windows PC.
 
-## Safety boundaries
+## Current machine connection
 
-- The runner is attached to this **private** repository, not the public research repository.
-- Workflows run only on pushes to `main` or an explicit manual dispatch. There is no `pull_request` trigger.
-- Do not grant write access to people who should not be able to execute code on the Windows host.
-- The workflow never programs or erases the physical FPGA. It only runs software checks/builds and stores reports/JEDEC artifacts.
-- Never commit Diamond license files, license keys, runner registration tokens, or local secrets.
+- Windows self-hosted runner is registered as DESKTOP-BSM6IMQ.
+- Diamond 3.14 CLI was found at C:\lscc\diamond\3.14\bin\nt64\pnmainc.exe.
+- The pnmainc.exe Tcl smoke test passed in Actions run 48354711549.
+- The current interactive runner works while its PowerShell .\run.cmd window remains open. A Windows service is optional and can be configured after the first full project build.
 
-## Bootstrap status
+## Full build workflow
 
-The first workflow is deliberately a **CLI smoke test**, not a project build. It checks that the Windows runner can locate and start Diamond's command-line Tcl shell (`pnmainc.exe`) and execute a small Tcl script.
+The workflow SW3 QR50 full GHDL and Diamond build now:
 
-The smoke test does not prove that a project can synthesize, fit, route, meet timing, or export a JEDEC. Those checks will be added only after the exact project snapshot and local Diamond installation are confirmed.
+1. Clones and pins the current public research repository commit.
+2. Reconstructs the checked-in Lab 5 project archive and verifies its SHA-256.
+3. Materializes the canonical NOBP source, regenerates the banked-EBR and exact QR50 candidate, and verifies the expected QR50 RTL SHA-256.
+4. Runs the Q16 reference, 70 seeded RTL/oracle recordings, and all six project GHDL integration benches on Ubuntu.
+5. Transfers that exact validated project to the Windows self-hosted runner.
+6. Runs Diamond Synthesis, Translate, Map, PAR, PARTrace and JEDEC export through Tcl.
+7. Parses the actual MRP/TWR reports. Acceptance requires LUT4 <= 4,320, EBR <= 10, zero setup/hold errors at 12 MHz, and a fresh JEDEC.
+8. Uploads the reports and, only after all gates pass, publishes a private prerelease containing the JEDEC and full project ZIP.
 
-## Expected runner
+The Diamond Tcl sequence follows the Lattice Diamond 3.14 User Guide's command-line project flow:
+https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/1D3/Diamond_3_14_User_Guide.ashx?document_id=54422
 
-- OS: Windows x64
-- Default labels: `self-hosted`, `Windows`, `X64`
-- Diamond: Lattice Diamond 3.14
-- Optional environment variable: `DIAMOND_ROOT` (installation root; auto-discovery is attempted if unset)
+## Safety / acceptance boundaries
 
-## Planned build pipeline
+- This runner is attached only to this private repository. There is no pull_request trigger.
+- The workflow never programs or erases the physical FPGA.
+- A successful software/GHDL/Diamond build is not a physical-board pass. Programming, Verify, and listening remain the user's explicit hardware-acceptance step.
+- The known-good eight-LED/common-grid image remains the rollback baseline.
+- Do not commit Diamond license files, license keys, runner registration tokens, or local secrets.
 
-1. Retrieve a pinned source snapshot from `Cyh29hao/rhythm-quantization-lab`.
-2. Verify the source manifest and hashes.
-3. Run the complete GHDL regression.
-4. Invoke Diamond in batch mode through Tcl.
-5. Parse mapping, place-and-route and timing reports against the project's explicit acceptance limits.
-6. Export and hash the JEDEC only after all software/build gates pass.
-7. Upload reports and JEDEC as workflow artifacts for review.
+## How to operate
 
-No candidate is board-approved merely because a workflow succeeds. Physical programming and listening remain a separate user-controlled acceptance step.
+For now, keep the PowerShell window running .\run.cmd open. A push to main or a manual workflow dispatch starts the pipeline. No additional local command is required for each build.
+
+Once the first full build has completed successfully, the Windows runner can optionally be installed as a service so it starts automatically with Windows. This is not required for the current build.
