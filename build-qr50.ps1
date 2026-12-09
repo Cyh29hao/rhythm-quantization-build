@@ -23,7 +23,10 @@ $rtlHash = '25ddac8044d7baee7db443bcef219965dd561a490446e3985fc592de4810f3d2'
 Require-Hash $rtlInput $rtlHash
 Copy-Item -LiteralPath $rtlInput -Destination $rtlDest -Force
 Require-Hash $rtlDest $rtlHash
-$topInput = Join-Path $root 'inputs/display-adapter-lab5_top.vhd'
+$topArchive = Join-Path $root 'inputs/display-adapter.zip'
+Require-Hash $topArchive '1fa73d3a2c41b126bed76e147c8e40bd1f10408d042ba7cef9e2f1c71c5668ee'
+Expand-Archive -LiteralPath $topArchive -DestinationPath (Join-Path $stage 'top-exact')
+$topInput = Join-Path $stage 'top-exact/display-adapter-lab5_top.vhd'
 $topDest = Join-Path $project 'rtl/lab5_top.vhd'
 $topHash = 'ff83ff3a802dc7d536b7c965ecdcc0e280f0153e814df53600bea2313c722a74'
 Require-Hash $topInput $topHash
