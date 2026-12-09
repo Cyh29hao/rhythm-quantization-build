@@ -34,7 +34,7 @@ if ((Get-Content -LiteralPath (Join-Path $project 'constraints/lab5.lpf') -Raw) 
 $build = Join-Path $project 'build'
 $impl = Join-Path $build 'impl1'
 if (Test-Path -LiteralPath $impl) { throw 'Project input unexpectedly contains build outputs' }
-@("Target: LCMXO2-4000HC-4MG132C","RTL SHA-256: $rtlHash","Core CI run: 48355934805","Integrated CI run: 48363890335","Top RTL SHA-256: $topHash", "Board: not programmed or tested") | Set-Content (Join-Path $out 'build-inputs.txt')
+@("Target: LCMXO2-4000HC-4MG132C","RTL SHA-256: $rtlHash","Core CI run: 48355934805","Integrated CI run: 48364236871","Top RTL SHA-256: $topHash", "Board: not programmed or tested") | Set-Content (Join-Path $out 'build-inputs.txt')
 $err = $null
 try {
     & (Join-Path $project 'tools/build.ps1') -DiamondRoot 'C:/lscc/diamond/3.14'
