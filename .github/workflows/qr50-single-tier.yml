@@ -1,0 +1,55 @@
+name: QR50 single-tier - verified simulation then Diamond
+on:
+  push:
+    branches: [qr50-single-tier-20261210]
+    paths:
+      - ".github/workflows/qr50-single-tier.yml"
+      - "inputs/single-tier.zip.b64"
+      - "build-qr50-single-tier.ps1"
+permissions:
+  contents: read
+jobs:
+  ghdl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install GHDL and unpack pinned validation inputs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghdl
+          base64 -d inputs/single-tier.zip.b64 > candidate.zip
+          echo 'fef388fb23d6000360a85ed88eac528dacc40f0b4046b66988950ce166c20aa9  candidate.zip' | sha256sum -c -
+          unzip -q candidate.zip -d tier
+      - name: Six GHDL benches on the exact candidate
+        run: bash tier/simulate.sh
+      - name: Upload GHDL evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qr50-single-tier-ghdl-${{ github.run_id }}-${{ github.run_attempt }}
+          path: simulation/
+          if-no-files-found: warn
+  diamond:
+    needs: ghdl
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 45
+    concurrency:
+      group: diamond-local-runner
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and build the exact simulated RTL
+        shell: powershell
+        run: ./build-qr50-single-tier.ps1
+      - name: Upload timing, resource and JEDEC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qr50-single-tier-diamond-${{ github.run_id }}-${{ github.run_attempt }}
+          path: stage-${{ github.run_id }}-${{ github.run_attempt }}/reports/
+          if-no-files-found: warn
