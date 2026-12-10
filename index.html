@@ -30,6 +30,12 @@
 [hidden]{display:none!important}.heroV4{min-height:325px;gap:36px;padding:43px 0 38px;grid-template-columns:1.08fr .92fr}.heroV4 h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.055em}.heroDiagram{background:#132726;border:1px solid #365955;border-radius:15px;padding:20px 23px}.heroDiagram h2{font-size:clamp(17px,2.3vw,24px);margin:6px 0 13px}.heroDiagram p{margin:11px 0 0;color:var(--soft);font-size:13px}.heroDiagram b{color:var(--fg)}.pulseDiagram{display:grid;grid-template-columns:11fr 5fr;gap:6px 0}.pulseHold,.pulseRest{padding:9px 5px;text-align:center;font-size:12px;min-width:0}.pulseHold{background:#32564a;color:#dbfbac;border:1px solid #7bb491;border-radius:5px 0 0 5px}.pulseRest{background:#172c2a;border:1px dashed #7c9d90;border-radius:0 5px 5px 0;color:#bbcfc8}.pulseBracket{grid-column:1/-1;border:1px solid #62928a;border-top:0;padding:4px 0;text-align:center;color:var(--cyan);font-size:12px}.listenPrompt{border-left:2px solid #689889;color:var(--soft);padding-left:10px;margin:12px 0 9px;font-size:13px}.listenPrompt b,.guide h4{color:var(--fg)}.nextQuestion{font-size:14px;margin-top:14px;color:var(--soft)}.nextQuestion a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.metricRow{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:12px 0}.metricSwitch{display:flex;gap:3px;border:1px solid #49665e;padding:3px;border-radius:8px;width:max-content;max-width:100%}.metricSwitch button{border:0;border-radius:5px;background:none;color:var(--soft);padding:7px 10px;white-space:nowrap;font-size:13px}.metricSwitch button[aria-pressed=true]{background:#38574a;color:#e4fac0;font-weight:700}.metricRow p{margin:0}.chartStory{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,24%);gap:16px;align-items:start}.chartCard{min-width:0}.guide{border-top:2px solid #5c8a76;padding:7px 0 0;color:var(--soft);font-size:13px}.guide h4,.guide p{margin:0 0 8px}.guide h4{font-size:15px}.method{display:grid;grid-template-columns:minmax(170px,30%) 1fr;gap:18px 34px;margin:25px 0 0;padding-top:22px;border-top:1px solid var(--line)}.method h3{font-size:clamp(22px,2.6vw,31px);line-height:1.2;margin-top:7px}.methodText p{margin-bottom:9px;color:var(--soft)}.methodText b{color:var(--fg)}.techDetails{margin-top:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}.techDetails summary{color:var(--cyan);cursor:pointer}.techDetails p{margin:8px 0 0}.projectNote{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 20px;color:var(--soft);font-size:13px}
 @media(max-width:700px){.heroV4,.chartStory,.method{grid-template-columns:1fr;gap:14px}.heroV4{padding:28px 0 24px}.heroV4 h1 br{display:none}.heroDiagram{padding:13px}.chartStory .guide{grid-row:1;border-top:0;border-left:2px solid #5c8a76;padding:0 0 0 9px}.guide p:last-child{margin-bottom:0}.metricSwitch button{padding-inline:7px}.heroDiagram p{font-size:12px}.method{margin-top:14px}}
 
+.heroV5{min-height:0;gap:36px;padding:43px 0 32px;grid-template-columns:1.12fr .88fr}.heroV5 h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.05em}.heroV5 p+p{margin-top:10px}.heroV5 .heroCopy>p{max-width:540px}.heroV5 .pulseRest,.heroV5 .pulseHold{white-space:nowrap}.emptyTake{color:var(--soft);padding:15px 18px}.emptyTake b{color:var(--fg)}.emptyTake a,#backToTimeline{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#takeCompare{scroll-margin-top:20px}.noteCross{margin:7px 0 3px;color:var(--accent);font-size:13px}.takeTracks .holdbar.crossOn{z-index:2;background:var(--accent)!important;outline:2px solid #fff;outline-offset:1px;border-radius:2px;min-width:3px}.v5Chart .guide{margin-top:0}.v5Chart .guide p+p{margin-top:7px}
+.playlist.section{padding:15px 0 22px}.playlist .sectionhead{margin-bottom:11px}.playlist .sectionhead h2{font-size:clamp(19px,2.3vw,27px);margin:5px 0}.playlistDetail>summary{cursor:pointer;color:var(--cyan);padding:4px 0}.playlistDetail>.listenbox{margin-top:10px}
+.dpSection{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}.dpSection .sectionhead{margin-bottom:10px}.dpSection .sectionhead h2{font-size:clamp(21px,3vw,33px)}.algorithmNote{margin:14px 0 0;padding:9px 0 9px 11px;border-left:3px solid #699b80;color:var(--soft);max-width:900px}.algorithmNote b{color:var(--fg)}
+@media(max-width:700px){.heroV5{grid-template-columns:1fr;gap:15px;padding:26px 0 20px}.heroV5 h1 br{display:initial}.heroV5 h1 em{white-space:nowrap}.heroV5 .heroCopy>p{font-size:14px}.playlist .sectionhead p{font-size:13px}.dpSection{margin-top:21px}}
+
 /* STEP-Baseboard v2.1. The physical parts are decorative and never intercept input. */
 .workbench .pcb {
   position:relative;isolation:isolate;align-self:start;container-type:inline-size;
@@ -275,57 +281,68 @@
 #spectrumChart rect[role=button]{cursor:pointer;outline:none}#spectrumChart rect[role=button]:focus-visible,#spectrumChart rect[role=button]:hover{stroke:#fff;stroke-width:2}
 
 .kexpDetail{margin:11px 0 0;border-top:1px solid var(--line);padding-top:6px}.kexpDetail summary{cursor:pointer;font-size:13px;color:var(--cyan);padding:4px 0}.kexpDetail .kexpTable{margin-top:7px}
+
+.kexpSnapshot{font-weight:650;margin:3px 0 5px;padding:0;border:0;background:transparent;color:var(--soft,#bacbc0)}
+.kexpHint,.spectrumClickHint{font-size:12px;color:#c4d5cb;margin:6px 9px}
+.kexpHint{margin:3px 0 6px;color:#c6efd6;font-weight:650}
+.spectrumRunSummary{font-size:12px;color:#dbeee0;padding:3px 9px!important}
+.kexpCurvePoint:hover [data-shape=ring],.kexpCurvePoint:focus-visible [data-shape=ring]{stroke:#fff;stroke-width:1.7}
+.kexpCurvePoint:hover [data-shape=mark],.kexpCurvePoint:focus-visible [data-shape=mark]{stroke:#162a22;stroke-width:1}
+.kexpSelection{display:inline-block;padding:3px 7px;border-radius:4px;background:#62472f;color:#fff1db}
+.traceLine{opacity:.18;pointer-events:none}.traceLine[data-changed=true]{opacity:.32}.traceLine[data-protected=true]{opacity:.34}
+.traceLine.selected{opacity:1;stroke-width:2.6}.tracePoint{cursor:pointer;outline:none}.tracePoint.selected,.tracePoint:hover,.tracePoint:focus-visible{stroke:#fff!important;stroke-width:2.4!important}
+.traceAlt{pointer-events:none}.kexpChart .spectrumSource{display:none}
+
+.dpStory{--dp-panel:#102424;--dp-edge:#385b55;margin:18px 0 14px;padding:clamp(12px,3vw,23px);border:1px solid var(--dp-edge);border-radius:12px;background:#132827;color:var(--fg,#e8f5e9)}.dpStoryIntro{margin-bottom:13px}.dpStoryKicker{font-size:11px;color:var(--cyan,#9cdccb);font-weight:700;letter-spacing:.09em;margin:0 0 3px}.dpStoryIntro h3{margin:0 0 4px;font-size:clamp(19px,3vw,25px);line-height:1.25}.dpStoryIntro p:not(.dpStoryKicker),.dpStoryEmpty,.dpStoryPane p{font-size:13px;line-height:1.55;margin:4px 0 7px;color:var(--soft,#b2d0c3)}.dpStorySteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dpStoryPane{min-width:0;background:var(--dp-panel);border:1px solid var(--dp-edge);border-radius:8px;padding:10px}.dpStoryHeading{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}.dpStoryNumber{font:700 12px var(--mono,monospace);color:#c4ef9f;background:#2d493d;border-radius:4px;padding:4px 5px}.dpStoryTrack{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}.dpStoryGroup{flex:1 1 auto;min-width:0;max-width:100%;border:1px solid var(--dp-edge);border-top:3px solid var(--dp-g);border-radius:4px;padding:4px;background:#172f2f}.dpStoryGroupLabel{display:block;font-size:11px;color:var(--dp-g);padding:1px 2px 4px}.dpStorySamples{display:flex;flex-wrap:wrap;gap:3px}.dpStorySample{display:grid;gap:1px;min-width:30px;text-align:center;background:#213c38;border-radius:3px;padding:3px;color:var(--fg,#e8f5e9)}.dpStorySample small{font-size:9px;color:#bdcfc8}.dpStorySample b{font:700 11px var(--mono,monospace)}.dpStoryMuted{font-size:11px!important}.dpStoryControls{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.dpStory .dpStoryChoice{font:inherit;font-size:12px;border:1px solid #62877e;border-radius:4px;padding:3px 8px;background:#1a3331;color:#eff8ef;cursor:pointer}.dpStory .dpStoryChoice[aria-pressed=true]{background:#345748;border-color:#b0dca1;color:#ebffd0}.dpStory .dpStoryChoice:focus-visible,.dpStoryCuts:focus-visible{outline:2px solid #d5f4a9;outline-offset:2px}.dpStoryCuts{display:grid;align-content:start;gap:4px;max-height:155px;overflow:auto;padding:3px }.dpStory .dpStoryCut{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;width:100%;padding:3px 5px}.dpStoryCutLabel{overflow-wrap:anywhere}.dpStoryLoss{font-family:var(--mono,monospace);white-space:nowrap}.dpStoryLossBar{display:block;grid-column:1/-1;width:var(--dp-loss);height:2px;background:#85c9b6;border-radius:2px;opacity:.9}.dpStorySum{display:flex;align-items:center;gap:3px;margin:8px 0;flex-wrap:wrap}.dpStorySumPart{display:grid;gap:2px;padding:5px 8px;min-width:0;border-radius:4px;background:#253f38}.dpStorySumPart small{font-size:10px;color:#d3e8db}.dpStorySumPart b,.dpStoryOperator{font:700 13px var(--mono,monospace);color:#d9f2b5}.dpStoryOperator{padding-inline:2px}
+@media(max-width:690px){.dpStorySteps{grid-template-columns:1fr}.dpStoryPane{padding:8px}.dpStoryChoice{min-height:28px}}
 </style></head>
-<body><header class="top"><a class="brand" href="#top"><span>SW<span>3</span></span> <small>节奏实验台</small></a><nav aria-label="页内导航"><a href="#listen">试听</a><a href="#how">分析</a><a href="#board">录音</a></nav><a class="toprepo" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/deliverables/SW3-M5-board-accepted.zip" target="_blank" rel="noopener">工程 ↗</a></header>
-<main id="top"><section class="hero heroV4 shell" aria-labelledby="title" data-edition="pages-v4">
-<div class="heroCopy"><div class="kicker"><i></i> 硬件描述语言实验五 · STEP-Baseboard</div>
+<body><header class="top"><a class="brand" href="#top"><span>SW<span>3</span></span> <small>节奏实验台</small></a><nav aria-label="页内导航"><a href="#board">弹琴</a><a href="#how">分析</a><a href="#listen">曲目试听</a></nav><a class="toprepo" href="https://github.com/Cyh29hao/rhythm-quantization-build" target="_blank" rel="noopener">工程 ↗</a></header>
+<main id="top"><section class="hero heroV5 shell" aria-labelledby="title" data-edition="pages-v5">
+<div class="heroCopy"><div class="kicker"><i></i> VHDL 实验五 · FPGA 电子琴</div>
 <h1 id="title">FPGA 电子琴的<br><em>节奏量化</em></h1>
-<p>电子琴能录下音高、按住多久和何时按下下一音。SW2 照着录音回放；SW3 保留音高和顺序，从一串有抖动的时间里找出少量重复的时值，让本来相同的拍子更齐。</p>
-<div class="heroLinks"><a href="#listen" class="pill primary"><b>▶</b> 听前后对比</a><a href="#board" class="pill ghost">录一段自己的</a></div></div>
-<div class="heroDiagram"><span class="index">一个音的两种计时</span>
-<h2>按下多久？离下一音多久？</h2>
-<div class="pulseDiagram" role="img" aria-label="按住 220 毫秒，松手后空档 100 毫秒；两次按下相距 320 毫秒">
-<div class="pulseHold">按住 220 ms</div><div class="pulseRest">空档 100 ms</div><span class="pulseBracket">起音间隔（IOI）＝ 320 ms</span></div>
-<p>按住时间决定这个音响多久；IOI 决定下一音什么时候响。<b>SW3 用 IOI 找档位</b>，再把修正分给按住和空档。</p></div></section>
-<section id="listen" class="shell section"><div class="sectionhead"><span class="index">01 / LISTEN</span><h2>同一段旋律，来回切着听</h2><p>先听「模拟手弹」，再切「SW3 整理后」。试着找出：本来该等长的几拍有没有变齐？长音还是不是长音？</p></div>
-<div class="listenbox"><div class="songbar"><label>曲目 <select id="songs"><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select></label><span id="songOrigin" class="origin">M5 板载原曲</span></div><div class="transport"><button type="button" class="listenbtn" data-track="clean"><span>01</span><strong id="cleanName">板载原曲</strong><small id="cleanDetail">固化在 FPGA 里的节奏</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn" data-track="raw"><span>02</span><strong>模拟手弹</strong><small>音高相同，按下和松手有偏差</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn accent" data-track="quant"><span>03</span><strong>SW3 整理后</strong><small>同一份录音重新回放</small><i aria-hidden="true">▶</i></button></div>
-<div class="tools"><label>手弹误差 <input id="strength" type="range" min="0.05" max="0.25" value="0.16" step="0.01"><output id="strengthValue" for="strength">0.16</output></label><button type="button" class="pill ghost" id="shuffle">重新模拟手弹</button><button type="button" class="pill ghost" id="stop">停止</button><label class="volume">音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
-<div class="listenPrompt"><b>看时间轴：</b>三行从同一时刻开始。厚条是按住，细条是空档；相邻两根厚条的左沿之差就是 IOI。</div><div class="plot" id="plot" aria-label="三个同尺度音轨"><div id="lanes"></div></div><div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>时间从左到右，共用同一尺度</span></div><div class="footline"><span id="compareStatus" aria-live="polite">载入板载曲谱…</span><span id="clockReadout">0.00 s</span></div><div class="inspect"><div><span class="index">看一个音</span><div class="inspectnav"><button type="button" id="notePrev" aria-label="前一个音">←</button><output id="notePick"></output><button type="button" id="noteNext" aria-label="后一个音">→</button></div></div><div class="measures" id="measures" aria-live="polite"></div></div><p class="nextQuestion">第二轨是自动生成的有偏差演奏。<a id="analyzeSample" href="#how">拿这段模拟手弹看分档 ↓</a></p></div></section>
-<section id="how" class="shell section read" aria-labelledby="howTitle"><div class="sectionhead"><span class="index">02 / 看分档</span><h2 id="howTitle">从时间分布到节奏档位</h2><p>如果时间集中在 150 和 220 ms 两带，取两个代表值就保住了长短。把它们全并成一档，虽然整齐，却变成了另一种节奏。</p></div>
-<div id="fitSpectrum" class="listenbox spectrum">
-<div class="comparisonHead"><div><span class="index" id="activeMeasure">起音间隔 IOI</span><h3 id="distributionTitle">每个间隔往哪一档靠？</h3><p id="spectrumSourceDetail" class="hint"></p></div><div class="takeActions"><label>数据 <select id="spectrumSource"><option value="lesson">教学例：短拍和长拍</option><option value="sample">试听区的模拟手弹</option><option value="take" disabled>我的录音（暂未录制）</option></select></label><label>横轴 <select id="spectrumScale"><option value="ratio">比例</option><option value="linear">线性</option></select></label></div></div>
-<div class="metricRow"><div class="metricSwitch" role="group" aria-label="切换两张图的时间指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔（IOI）</button><button type="button" data-metric="hold" aria-pressed="false">按下时间（Hold）</button></div><p class="hint" id="metricHint">两次按下之间的时间，就是按住加空档。两张图一起切换。</p></div>
-<div class="chartStory"><div class="chartCard"><div id="spectrumChart"></div><div id="spectrumGroups" class="groupLegend"></div><output id="spectrumInfo" aria-live="polite"></output></div>
-<aside class="guide" id="chartGuide"><h4>怎么看这张图</h4><p id="chartRead">上排是一颗颗原始值。实心点的连线指向目标档位，色带只圈出本段归到该档的原始值。</p><p id="chartGuard">空心点没有吸附，原样保留；别用「是否落在色带内」判断。点开它就能看到原因和回放值。</p></aside></div>
-<div id="kExplorer"></div></div>
-<div class="method"><div><span class="index">分组方法</span><h3>先拟合，再决定值不值得拆</h3></div><div class="methodText">
-<p><b>先排队。</b> 把一段录音的 IOI 从小到大排，连在一起的一组用几何平均值代表。用对数算误差，是为了把 150→165 ms 和 300→330 ms 都看作同样的 10% 偏差。</p>
-<p><b>再试分几组。</b> 给定 K，动态规划逐一试最后一刀切在哪里：前面已经分好的最小误差，加上最后一组的误差。这样就能找出 K 档下最合适的切分。上面的曲线可以直接点开各个 K。</p>
-<p><b>最后回到音符。</b> 固件只接受间隙够清楚、误差降得也够多的拆分。没有够好的多档切分时，再试用单一中位数。遇到很长的停顿，或者匹配某一档会让某个音的间隔改动太大，就保留原来那一音。</p>
-<details class="techDetails"><summary>展开工程细节：选档、定点和回填</summary><p>设 C(i,j) 为排序后第 i 到 j 个 log₂(IOI) 的组内平方误差，D(k,j) = minᵢ [D(k−1,i) + C(i+1,j)]。固件用 Q16 定点数；判断多档时比较边界间隙，以及 k 档误差是否低于连接 E₁ 与参考档的误差 的基准线。参考最多五档，实际最多保留四档。按住与空档的改变量约按 75:25 分配，另有上下限；原来没有空档的音不凭空添空档。下一个起音不存在的尾音不参加 IOI 拟合。</p></details>
-<p class="nextQuestion">看懂两档之后，可以<a href="#board">录一段自己的来验证 ↓</a></p></div></div></section>
-<section id="board" class="shell section"><div class="sectionhead"><span class="index">03 / 录一段</span><h2>试试你自己弹的节奏</h2><p>录下几拍等长的，再故意留一两个长拍。听完前后对比，再看算法有没有把你想保留的长短识别出来。</p></div>
-<div class="workbench"><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>M5</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1</b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2</b></label><label><input type="checkbox" id="sw3"><span></span><b>SW3</b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
+<p>实验五先做了一台能弹、能放《小星星》的电子琴。加上录音后，回放能保留每个音的时长，但也会原样放出手弹时不经意的快慢。</p>
+<p>比如同样的一拍，三次可能按出 290、311、327 毫秒；故意留出的两拍却有 620 毫秒。我们做了一个 SW3 开关，让琴从录音里找出重复的时值，把该一样长的拍子拉齐，同时保留长短区别。它不知道你弹的是哪首歌，也不需要先设节拍器。</p>
+<div class="heroLinks"><a href="#board" class="pill primary">自己弹一段 ↓</a><a href="#listen" class="pill ghost">先听效果</a></div></div>
+<aside class="heroDiagram"><span class="index">同一次录音，两种回放</span><h2>SW2 照播，SW3 整理</h2>
+<div class="pulseDiagram" role="img" aria-label="一个音按住 220 毫秒，松开后到下一次按下相隔 100 毫秒，起音间隔为 320 毫秒。">
+<div class="pulseHold">按住 220 ms</div><div class="pulseRest">空档 100 ms</div><span class="pulseBracket">两次按下相隔 320 ms</span></div>
+<p>要让下一拍准时，得看<strong>两次按下之间的时间</strong>。这个长度叫起音间隔（IOI），是 SW3 分档用的量。</p></aside></section><section id="board" class="shell section"><div class="sectionhead"><span class="index">01 / 自己弹</span><h2>先录一段自己的</h2><p>点 <b>KEY2 录音</b>，用鼠标、触屏或键盘弹六到十个音，再点 KEY2 结束。试着弹几拍等长的，再故意弹两三个长拍。停录后，两种回放和分析都会用你刚才那一段。</p></div>
+<div class="workbench"><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>SW3</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1</b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2</b></label><label><input type="checkbox" id="sw3"><span></span><b>SW3</b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
 <div class="actions"><button type="button" id="preset"><b>KEY1</b> 小星星</button><button type="button" id="record"><b>KEY2</b> 录音</button><button type="button" id="replay"><b>KEY3</b> 回放</button><button type="button" id="reset"><b>KEY4</b> 清空</button></div></div>
-<div class="panel"><div class="index">SESSION / 录音台</div><p id="modeLabel" class="modelabel">原样回放</p><p id="session" aria-live="polite">待机。可以用鼠标、触屏或键盘弹奏。</p><div class="count"><output id="takeCount">0</output><small>个音<br>当前录音</small></div><div id="takeLane" class="minitrack" aria-label="录音时间线"></div><div class="quick"><button id="loadDemo" type="button" class="pill ghost">把试听区的模拟手弹载入琴板</button><button id="importTake" type="button" class="pill ghost">导入录音 JSON</button><input id="takeFile" type="file" accept=".json,application/json" hidden><button id="exportTake" type="button" class="pill ghost">导出录音 JSON</button></div><p class="hint">先按 KEY2，弹完再按 KEY2。SW2 关＝固定节奏；SW2 开＋SW3 关＝原样；两者都开＝SW3。KEY3 随时停止回放。</p></div></div>
+<div class="panel"><div class="index">SESSION / 录音台</div><p id="modeLabel" class="modelabel">原样回放</p><p id="session" aria-live="polite">待机。可以用鼠标、触屏或键盘弹奏。</p><div class="count"><output id="takeCount">0</output><small>个音<br>当前录音</small></div><div id="takeLane" class="minitrack" aria-label="录音时间线"></div><div class="quick"><button id="importTake" type="button" class="pill ghost">导入录音 JSON</button><input id="takeFile" type="file" accept=".json,application/json" hidden><button id="exportTake" type="button" class="pill ghost">导出录音 JSON</button></div><p class="hint">先按 KEY2，弹完再按 KEY2。SW2 关＝固定节奏；SW2 开＋SW3 关＝原样；两者都开＝SW3。KEY3 随时停止回放。</p></div></div>
 
 <div class="keyHelp"><button id="focusKeys" type="button" class="pill ghost">⌨ 进入键盘演奏</button><div><span>音符：</span><kbd>1 2 3 4</kbd> <kbd>Q W E R</kbd> <kbd>A S D F</kbd> <kbd>Z X C V</kbd><br><span>操作：</span><kbd>空格</kbd> 录／停录 <kbd>Enter</kbd> 播／停播 <kbd>Esc</kbd> 停止</div></div>
 <p class="hint below">录的是按键时间，不用麦克风。KEY1 始终是实板原有的《小星星》；试听区切换曲目不会改写板载预设。虚拟板复现常用交互，非逐周期电路仿真。</p>
 <div id="takeCompare" class="listenbox takecompare">
-<div class="comparisonHead"><div><span class="index" id="takeOrigin">TAKE / 当前录音</span><h3>同一次演奏的原始与重整</h3></div><div class="takeActions"><button id="takePlayRaw" type="button" class="pill ghost" disabled aria-pressed="false">▶ 原始</button><button id="takePlayFit" type="button" class="pill primary" disabled aria-pressed="false">▶ SW3 重整</button><a id="analyzeTake" class="pill ghost" href="#how" hidden>分析这段录音 ↑</a></div></div>
-<p id="takeCompareHint" class="hint">录音结束后出现双轨；也可以导入此前导出的 JSON，或载入试听区的模拟手弹。录音只在当前页面处理，不上传。</p>
-<div id="takeTracks" class="takeTracks" aria-label="同一时间尺度的原始与重整录音"></div>
+<div class="comparisonHead"><div><span class="index" id="takeOrigin">你的录音</span><h3>同一次演奏的原始与重整</h3></div><div class="takeActions"><button id="takePlayRaw" type="button" class="pill ghost" disabled aria-pressed="false">▶ 原始</button><button id="takePlayFit" type="button" class="pill primary" disabled aria-pressed="false">▶ SW3 重整</button><a id="analyzeTake" class="pill ghost" href="#how" hidden>分析这段录音 ↓</a></div></div>
+<p id="takeCompareHint" class="hint">开始录音后，点同一个键结束。已有录音可以导入 JSON。</p>
+<div id="takeTracks" class="takeTracks" aria-label="同一时间尺度的原始与重整录音"></div><p id="noteCross" class="noteCross" hidden></p>
 <div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>两轨从 0 开始，共用毫秒刻度；竖线随试听移动。</span></div>
 </div></section>
-<section class="shell projectNote"><p>基于实验五在 STEP-Baseboard 上验收的 M5 版本。网页声音为合成，录音文件由本页面读取，不上传。</p><a class="pill ghost" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/docs/SW3_M5_BASELINE.md" target="_blank" rel="noopener">工程与验收记录 ↗</a></section></main>
+<section id="listen" class="shell section playlist"><div class="sectionhead"><span class="index">曲目试听 / 可跳过</span><h2>也可以先听三首曲子</h2><p>曲目区用自动生成的手弹偏差做试听，不会替换或混入你的录音。</p></div>
+<details id="playlistDetail" class="playlistDetail"><summary>展开试听：小星星、小蜜蜂、Jingle Bells</summary><div class="listenbox"><div class="songbar"><label>曲目 <select id="songs"><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select></label><span id="songOrigin" class="origin">SW3 板载原曲</span></div><div class="transport"><button type="button" class="listenbtn" data-track="clean"><span>01</span><strong id="cleanName">板载原曲</strong><small id="cleanDetail">固化在 FPGA 里的节奏</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn" data-track="raw"><span>02</span><strong>模拟手弹</strong><small>音高相同，按下和松手有偏差</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn accent" data-track="quant"><span>03</span><strong>SW3 整理后</strong><small>同一份录音重新回放</small><i aria-hidden="true">▶</i></button></div>
+<div class="tools"><label>手弹误差 <input id="strength" type="range" min="0.05" max="0.25" value="0.16" step="0.01"><output id="strengthValue" for="strength">0.16</output></label><button type="button" class="pill ghost" id="shuffle">重新模拟手弹</button><button type="button" class="pill ghost" id="stop">停止</button><label class="volume">音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
+<div class="listenPrompt"><b>看时间轴：</b>三行从同一时刻开始。厚条是按住，细条是空档；相邻两根厚条的左沿之差就是 IOI。</div><div class="plot" id="plot" aria-label="三个同尺度音轨"><div id="lanes"></div></div><div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>时间从左到右，共用同一尺度</span></div><div class="footline"><span id="compareStatus" aria-live="polite">载入板载曲谱…</span><span id="clockReadout">0.00 s</span></div><div class="inspect"><div><span class="index">看一个音</span><div class="inspectnav"><button type="button" id="notePrev" aria-label="前一个音">←</button><output id="notePick"></output><button type="button" id="noteNext" aria-label="后一个音">→</button></div></div><div class="measures" id="measures" aria-live="polite"></div></div></div></details></section>
+<section id="how" class="shell section read" aria-labelledby="howTitle"><div class="sectionhead"><span class="index">02 / 分析我的录音</span><h2 id="howTitle">你的节奏改了哪些地方？</h2><p id="analysisIntro">录完一段后，先看具体哪一音变了，再看如果分更多档会怎样。</p></div>
+<div id="analysisEmpty" class="listenbox emptyTake"><b>没用预填样例。</b> <a href="#board">自己录一段</a>，或在录音台导入之前保存的 JSON。</div>
+<div id="analysisContent" hidden>
+<div id="fitSpectrum" class="listenbox spectrum">
+<div class="comparisonHead"><div><span class="index" id="activeMeasure">你的录音 · 起音间隔</span><h3 id="distributionTitle">每一拍整理前后是什么样？</h3><p id="spectrumSourceDetail" class="hint"></p></div><div class="takeActions"><label>横轴 <select id="spectrumScale"><option value="linear">线性</option><option value="ratio">比例</option></select></label></div></div>
+<div class="metricRow"><div class="metricSwitch" role="group" aria-label="切换时间指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔</button><button type="button" data-metric="hold" aria-pressed="false">按下时间</button></div><p class="hint" id="metricHint"></p></div>
+<div class="chartStory v5Chart"><div class="chartCard"><div id="spectrumChart"></div><div id="spectrumGroups" class="groupLegend"></div><output id="spectrumInfo" aria-live="polite"></output></div>
+<aside class="guide" id="chartGuide"><h4>读图提示</h4><p id="chartRead"></p><p id="chartGuard"></p><a href="#takeCompare" id="backToTimeline" hidden>在回放时间轴上看这一音 ↑</a></aside></div>
+<div id="kExplorer"></div></div>
+<section class="dpSection" aria-labelledby="dpTitle"><div class="sectionhead"><span class="index">03 / 算法拆解</span><h2 id="dpTitle">动态规划怎么找到最好的分界？</h2><p>如果先指定要分两档，在什么地方切开，能让两组各自最整齐？下面用你的录音，把每种切法算出来。</p></div>
+<div id="dpStory"></div><p class="algorithmNote"><b>定几档是另一道题。</b> 多分一档通常能让误差更小，却不一定意味着多了一种真实拍长。SW3 还会看各组之间有没有明显的空隙，以及误差下降是否足够；适合并成一档的拍子就不硬拆。长停顿和改动过大的单音会原样保留。</p></section></div></section>
+<section class="shell projectNote"><p>这座实验台复现了项目在 STEP-Baseboard 上验收的 SW3 逻辑。声音由浏览器合成，录音留在当前页面。</p><a class="pill ghost" href="https://github.com/Cyh29hao/rhythm-quantization-build" target="_blank" rel="noopener">工程与验收记录 ↗</a></section></main>
 <footer class="shell footer"><span>SW3 节奏量化 / Lab 5</span><a href="#top">回到顶部 ↑</a></footer>
-<script>// Generated from the manifest-verified M5 RTL. No noisy demo data here.
+<script>// Generated from the manifest-verified SW3 RTL. No noisy demo data here.
 // Numeric key IDs are RTL pitches (1..16); 0 means silence, not a score entry.
 // Display bits are active-high ABCDEFG; LEDs are active-low at the FPGA pins.
 // Pitch labels are nearest chromatic names; frequencyHz comes from actual clock periods.
 window.SW3_BOARD ={
   "schemaVersion": 1,
-  "rtlVersion": "M5",
+  "rtlVersion": "SW3",
   "clockHz": 12000000,
   "cyclesPerMs": 12000,
   "beatCycles": 3600000,
@@ -863,12 +880,12 @@ window.SW3_BOARD ={
   ], demoPulseMs, 0.43);
 
   window.SW3_SONGS = {
-    twinkle: { label: "小星星", origin: "M5 板载原曲", events: board.score },
+    twinkle: { label: "小星星", origin: "SW3 板载原曲", events: board.score },
     bee: { label: "小蜜蜂", origin: "网页编排", events: bee },
     bells: { label: "Jingle Bells", origin: "网页编排", events: bells }
   };
 })(window.SW3_BOARD);
-</script><script>/* SW3 M5 - extracted from the frozen board-accepted VHDL ROM.
+</script><script>/* SW3 - extracted from the frozen board-accepted VHDL ROM.
  * All timings are integral milliseconds. No network, DOM, or audio dependency.
  * Source VHDL SHA-256: a4c27fa77667e1b80df2bc7adc2c9b74cb5f53a6db332e694d795ad3347f63d4
  * Rebuild/verification tooling is in quantizer-tests/.
@@ -897,7 +914,7 @@ window.SW3_BOARD ={
       roundDiv((table[index + 1] - table[index]) * (f - index * 256), 256);
   }
   function logQ16(value) {
-    if (value < 1 || value > MAX_DURATION + 1) throw new Error("M5 log input out of range");
+    if (value < 1 || value > MAX_DURATION + 1) throw new Error("SW3 log input out of range");
     const exponent = 31 - Math.clz32(value);
     return exponent * 65536 + interpolate(LOG_LUT, value * 2 ** (16 - exponent) - 65536);
   }
@@ -919,7 +936,7 @@ window.SW3_BOARD ={
     let a = 0, b = 0, address = 0, pc = 0, ix = 0, held = 0;
     let previousPc = -1;
     for (let step = 1; step <= MAX_STEPS; step += 1) {
-      if (pc < 0 || pc >= ROM.length) throw new Error("M5 ROM address out of range: " + pc);
+      if (pc < 0 || pc >= ROM.length) throw new Error("SW3 ROM address out of range: " + pc);
       if (trace) observe(trace, pc, previousPc, memory, ix, last, holds, rests);
       previousPc = pc;
       const word = ROM[pc++];
@@ -932,7 +949,7 @@ window.SW3_BOARD ={
           const base = arg + (indexed ? address * Math.min(mode + 1, 4) : 0);
           const words = op === 9 ? 1 : mode + 1;
           if (base + words > memory.length || words > WORD.length) {
-            throw new Error("M5 scratch address out of range");
+            throw new Error("SW3 scratch address out of range");
           }
           if (op === 5 || op === 6) {
             for (let i = 0; i < words; i++) {
@@ -969,13 +986,13 @@ window.SW3_BOARD ={
         case 13: a = multiplyModulo(a, b); break;
         case 14: {
           const d = b & 127;
-          if (d === 0) throw new Error("M5 division by zero");
+          if (d === 0) throw new Error("SW3 division by zero");
           a = Math.floor(a / d);
           break;
         }
         case 18: {
           const d = b & 127;
-          if (!d || a >= 2 ** 26) throw new Error("M5 variance operand out of range");
+          if (!d || a >= 2 ** 26) throw new Error("SW3 variance operand out of range");
           const q = Math.floor(a / d), r = a % d;
           a = (q * (a + r) + Math.floor(r * r / d)) % MODULO;
           break;
@@ -996,20 +1013,20 @@ window.SW3_BOARD ={
               a = holds[ix] === 0 || holds[ix] + (ix === last ? 0 : rests[ix]) > MAX_DURATION ? 1 : 0;
           }
           break;
-        default: throw new Error("Unknown M5 instruction " + op + " at " + (pc - 1));
+        default: throw new Error("Unknown SW3 instruction " + op + " at " + (pc - 1));
       }
     }
-    throw new Error("M5 software instruction budget exceeded");
+    throw new Error("SW3 software instruction budget exceeded");
   }
 
   function quantize(events) {
     if (!Array.isArray(events)) throw new TypeError("events must be an array");
-    if (events.length > MAX_NOTES) throw new RangeError("M5 supports at most 64 notes");
+    if (events.length > MAX_NOTES) throw new RangeError("SW3 supports at most 64 notes");
     const original = Array.from(events, function (event, i) {
       if (!event || !Number.isInteger(event.key) || event.key < 0 || event.key > 16 ||
           !Number.isInteger(event.hold) || event.hold < 0 || event.hold > MAX_DURATION ||
           !Number.isInteger(event.rest) || event.rest < 0 || event.rest > MAX_DURATION) {
-        throw new RangeError("Invalid M5 event " + i + ": expected key 0..16, hold/rest 0..30000 integer ms");
+        throw new RangeError("Invalid SW3 event " + i + ": expected key 0..16, hold/rest 0..30000 integer ms");
       }
       return {key: event.key, hold: event.hold, rest: i + 1 === events.length ? 0 : event.rest};
     });
@@ -1097,7 +1114,7 @@ window.SW3_BOARD ={
           ? (x.hold === timing[0] && x.rest === timing[1])
           : (x.hold === y.hold && x.rest === (i + 1 === events.length ? 0 : y.rest)));
       });
-    if (!agrees) throw new RangeError("M5 trace must be paired with the exact fit of these events");
+    if (!agrees) throw new RangeError("SW3 trace must be paired with the exact fit of these events");
     for (const point of points) {
       const i = point.index;
       point.after = native.accepted ? native.timing[i][0] + native.timing[i][1] : point.raw;
@@ -1119,9 +1136,9 @@ window.SW3_BOARD ={
     return trace;
   }
 
-  const api = Object.freeze({quantize, version: "M5", rtlSha256: RTL_SHA256, maxNotes: MAX_NOTES, maxDurationMs: MAX_DURATION});
-  root.SW3M5 = api;
-  root.SW3Trace = Object.freeze({analyze, version: "M5", rtlSha256: RTL_SHA256});
+  const api = Object.freeze({quantize, version: "SW3", rtlSha256: RTL_SHA256, maxNotes: MAX_NOTES, maxDurationMs: MAX_DURATION});
+  root.SW3Core = api;
+  root.SW3Trace = Object.freeze({analyze, version: "SW3", rtlSha256: RTL_SHA256});
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window === "object" ? window : globalThis);
 
@@ -1172,7 +1189,7 @@ function timeline(container,raw,fit){
 function playheads(container,elapsed,max){for(const n of container.querySelectorAll('.timeCursor')){n.style.left=pc(Math.min(max,Math.max(0,elapsed)),max||1);n.classList.toggle('visible',elapsed>=0);}}
 const protectedStatus=new Set(['movement-limit','long-rest','minimum-articulation','ramp-protected','invalid']);
 function holdTrace(events,fit,trace){
- const a=fit?.events?.length===events.length?fit:window.SW3M5.quantize(events);
+ const a=fit?.events?.length===events.length?fit:window.SW3Core.quantize(events);
  const t=trace?.exact===true?trace:window.SW3Trace.analyze(events,a);
  const by=new Map((t.points||[]).map(q=>[q.index,q]));
  return {exact:t.exact===true,metric:'hold',strategy:t.strategy,groups:[],points:events.map((e,index)=>{
@@ -1183,112 +1200,145 @@ function holdTrace(events,fit,trace){
      ioiRaw:p?.raw??null,ioiAfter:p?.after??null,ioiStatus:p?.status??null};
  })};
 }
+const spectrumMemory=new WeakMap();
+function actualSummary(trace){
+ const points=trace?.points||[],hold=trace?.metric==='hold',g=trace?.groups||[];
+ const moved=points.filter(p=>p.after!==p.raw).length;
+ const limits=points.filter(p=>protectedStatus.has(p.status)).length;
+ const aligned=points.filter(p=>p.status==='already-at-center').length;
+ const keep=Math.max(0,points.length-moved-limits-aligned);
+ const didNotMove=(limits?'；'+limits+' 处为保护而保留':'')+(aligned?'；'+aligned+' 处本来就在档位':'')+(keep?'；其余 '+keep+' 处未变':'');
+ if(hold)return '按下时间：'+moved+' 处改变，'+(points.length-moved)+' 处原样。末音不变。';
+ if(g.length===1)return 'SW3 用了 1 档（'+formatMs(g[0].center)+' ms）：'+moved+' / '+points.length+' 处改动'+
+   didNotMove+'。';
+ if(g.length>1)return 'SW3 用了 '+g.length+' 档：'+moved+' / '+points.length+' 处改动'+
+   didNotMove+'。';
+ const reason={'ramp-protected':'触发渐变保护','steady':'有效间隔的最大差不到 2 ms','insufficient':'有效间隔不到两个','invalid':'录音时值超出范围','empty':'没有相邻起音'}[trace?.strategy];
+ return 'SW3 没有分档'+(reason?'：'+reason:'')+'，原样播放。';
+}
 function spectrum(box,legend,info,trace,scale){
  box.replaceChildren();legend.replaceChildren();info.textContent='';
  const teaching=trace?.exact===false&&String(trace?.strategy||'').startsWith('teaching-');
- const hold=trace?.metric==='hold', realHold=hold&&!teaching&&trace?.exact===true;
+ const hold=trace?.metric==='hold',actual=trace?.exact===true;
  const name=hold?'按下时间':'起音间隔';
- const provenance=trace?.exact===true?(hold?'M5 实际按下时间 · 不单独分档':'M5 固件实际决策 · 原指令复现'):
-   teaching?'教学试算 · '+name+' · '+(trace.source||'不用于播放')+'（不用于播放）':name+' · 未取到固件轨迹';
- const badge=dom('div','spectrumSource',provenance);
- badge.dataset.source=teaching?'teaching':trace?.exact===true?'m5':'unknown';
+ const badge=dom('div','spectrumSource',actual?'SW3 实际 · '+name:teaching?'假如固定档数 · '+name:name);
+ badge.dataset.source=teaching?'teaching':actual?'sw3':'unknown';
  box.appendChild(badge);
- const pts=(trace?.points||[]).filter(p=>Number.isFinite(p.raw)&&p.raw>0&&p.after!==null),g=trace?.groups||[];
- if(!pts.length){box.appendChild(dom('p','',hold?'录下一个音才有按下时间可比较。':'至少录两个音，才有一个可以比较的起音间隔。'));return;}
+ const pts=(trace?.points||[]).filter(p=>Number.isFinite(p.raw)&&p.raw>0&&Number.isFinite(p.after)),g=trace?.groups||[];
+ if(!pts.length){box.appendChild(dom('p','',hold?'先录一个音。':'先录两个音，才有起音间隔。'));return;}
+ if(actual)box.append(dom('p','spectrumRunSummary',actualSummary(trace)));
  const width=Math.max(295,Math.round(box.clientWidth||840)), small=width<550;
- const dim={w:width,h:small?168:210,left:small?29:55,right:width-(small?17:32),top:13,base:small?131:168};
- const topY=small?37:43, bottom=small?101:130;
+ const left=small?29:52,right=width-(small?14:27),height=small?166:188,axisY=height-26;
+ const topY=small?39:46, bottomY=small?101:116;
  const nums=pts.flatMap(p=>[p.raw,p.after,p.center]).concat(g.map(z=>z.center)).filter(x=>Number.isFinite(x)&&x>0);
- const smallest=Math.min(...nums),largest=Math.max(...nums);
- const ratio=scale!=='linear';
- const map=v=>ratio?Math.log2(v):v;
+ const smallest=Math.min(...nums),largest=Math.max(...nums),ratio=scale!=='linear',map=v=>ratio?Math.log2(v):v;
  let lo=map(smallest), hi=map(largest);
- const pad=Math.max(ratio?.10:20,(hi-lo)*.070);
+ const pad=Math.max(ratio?.10:16,(hi-lo)*.065);
  lo-=pad;hi+=pad;if(!ratio)lo=Math.max(0,lo);
- const x=v=>dim.left+(dim.right-dim.left)*(map(Math.max(.01,v))-lo)/(hi-lo);
+ const x=v=>left+(right-left)*(map(Math.max(.01,v))-lo)/(hi-lo);
  const line=(x1,y1,x2,y2,attrs)=>svg('line',{x1,y1,x2,y2,...attrs});
- const fig=svg('svg',{viewBox:'0 0 '+width+' '+dim.h,role:'group','aria-label':provenance+'。'+(ratio?'比例刻度':'线性刻度')+(realHold?'。上方原始时长，下方实际时长，方点是末音。':'。上方原始 '+name+'，下方档位中心。')});
- const normal={fill:'#a9c0b8','font-size':small?10:12,'font-family':'Microsoft YaHei,sans-serif'};
+ const fig=svg('svg',{viewBox:'0 0 '+width+' '+height,role:'group','aria-label':name+'，上排原始、下排'+(actual?'实际输出':'分档后的试算值')});
+ const normal={fill:'#afc6bc','font-size':small?10:12,'font-family':'Microsoft YaHei,sans-serif'};
  const axisValues=ratio?[25,35,50,70,100,140,200,280,400,560,800,1120,1600,2240,3200,4480,6400,8960,12800,17920,25600].filter(k=>map(k)>=lo&&map(k)<=hi):pickTicks(lo,hi,small?4:7);
  const ticks=axisValues.length>=2?axisValues:[smallest,(smallest+largest)/2,largest].filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>1);
  let lastX=-999;
  for(const k of ticks){
   const at=x(k);
-  if(at-lastX<(small?34:43)&&lastX>=0)continue;
-  fig.append(line(at,dim.top,at,dim.base,{stroke:'#365651','stroke-width':1,'stroke-opacity':.6}));
-  fig.append(svg('text',{...normal,x:at,y:dim.base+16,'text-anchor':'middle','font-family':'Consolas,monospace'},Math.round(k)));
+  if(at-lastX<(small?33:43)&&lastX>=0)continue;
+  fig.append(line(at,21,at,axisY,{stroke:'#365651','stroke-width':1,'stroke-opacity':.61}));
+  fig.append(svg('text',{...normal,x:at,y:axisY+15,'text-anchor':'middle','font-family':'Consolas,monospace'},Math.round(k)));
   lastX=at;
  }
- fig.append(line(dim.left,dim.base,dim.right,dim.base,{stroke:'#739188','stroke-width':1}));
- fig.append(line(dim.left,topY+17,dim.right,topY+17,{stroke:'#466664','stroke-width':1,'stroke-dasharray':'3 5'}));
- fig.append(svg('text',{...normal,x:dim.left,y:14},hold?'原始按下时间（含末音）':'输入起音间隔（原始）'));
- fig.append(svg('text',{...normal,x:dim.left,y:bottom+10},realHold?'M5 实际输出时长':g.length?(teaching?'教学候选中心':'M5 实际档位中心'):'这段没有选取档位'));
+ fig.append(line(left,axisY,right,axisY,{stroke:'#739188','stroke-width':1}));
+ fig.append(svg('text',{...normal,x:left,y:15},'原始 '+name));
+ fig.append(svg('text',{...normal,x:left,y:bottomY-17},actual?'SW3 输出':'试算输出'));
  for(const [i,d] of g.entries()){
    if(!Number.isFinite(d.center)||d.center<=0)continue;
-   const col=colors[i%colors.length],a=Number.isFinite(d.min)?x(d.min):x(d.center),b=Number.isFinite(d.max)?x(d.max):x(d.center);
-   if(d.count>0){
-     const hasLimit=d.limitedCount>0, band=(left,right,fill,dash)=>svg('rect',{
-       x:Math.max(dim.left,Math.min(left,right)-2),y:19,width:Math.max(4,Math.abs(right-left)+4),
-       height:topY+21,rx:3,fill:col,'fill-opacity':fill,stroke:col,'stroke-opacity':.45,'stroke-dasharray':dash});
-     fig.append(band(a,b,hasLimit?.07:.15,hasLimit?'3 3':'none'));
-     if(hasLimit&&Number.isFinite(d.appliedMin)&&Number.isFinite(d.appliedMax))
-       fig.append(band(x(d.appliedMin),x(d.appliedMax),.16,'none'));
+   const col=colors[i%colors.length], validApplied=Number.isFinite(d.appliedMin)&&Number.isFinite(d.appliedMax);
+   const showRange=teaching||validApplied;
+   const ra=validApplied?d.appliedMin:d.min,rb=validApplied?d.appliedMax:d.max;
+   if(d.count>0&&showRange&&Number.isFinite(ra)&&Number.isFinite(rb)){
+      const a=x(ra),b=x(rb);
+      fig.append(svg('rect',{x:a-2,y:21,width:Math.max(4,b-a+4),height:topY-6,rx:3,fill:col,'fill-opacity':.16,stroke:col,'stroke-opacity':.61}));
    }
    const xx=x(d.center);
-   fig.append(line(xx,topY+20,xx,bottom-4,{stroke:col,'stroke-width':1.3,'stroke-dasharray':'2 3','stroke-opacity':.75}));
-   fig.append(svg('path',{d:'M'+xx+' '+(bottom-9)+'l6 6 -6 6 -6 -6z',fill:col,stroke:'#101d1f','stroke-width':1}));
-   const e=dom('span','', (i+1)+' 档 · '+formatMs(d.center)+' ms'+(d.count?'｜观察覆盖 '+d.min+'–'+d.max+' ms（'+d.count+'）':''));
-   if(d.limitedCount)e.appendChild(document.createTextNode('，'+d.limitedCount+' 音保留原时值'+
-     (Number.isFinite(d.appliedMin)&&Number.isFinite(d.appliedMax)?'；实收 '+d.appliedMin+'–'+d.appliedMax+' ms':'')));
-   if(Number.isFinite(d.lowerExclusive)||Number.isFinite(d.upperInclusive)){
-     const l=Number.isFinite(d.lowerExclusive)?d.lowerExclusive:'−∞';
-     const u=Number.isFinite(d.upperInclusive)?d.upperInclusive:'＋∞';
-     e.title=(teaching?'教学分割区间：':'固件分派切点：')+l+' < IOI ≤ '+u+' ms'+(teaching?'':'，仍受单音保护限制');
-   }
-   e.style.setProperty('--cc',col);
-   legend.appendChild(e);
+   // The vertical guide marks a group center, but note endpoints always use actual output.
+   fig.append(line(xx,bottomY-10,xx,axisY-3,{stroke:col,'stroke-width':1.15,'stroke-dasharray':'2 3','stroke-opacity':.67}));
+   const e=dom('span','', '档 '+(i+1)+' · '+formatMs(d.center)+' ms'+(showRange&&Number.isFinite(ra)?' · 输入 '+formatMs(ra)+'–'+formatMs(rb)+' ms':''));
+   if(d.limitedCount)e.appendChild(document.createTextNode('；'+d.limitedCount+' 处受保护'));
+   e.style.setProperty('--cc',col);legend.appendChild(e);
  }
- const display=(point)=>{
-  const reason=teaching&&point.status==='moved'?'教学拟合，不改变播放':(stats[point.status]||'按原始数据比较');
-  const center=point.center===null||point.center===undefined?'':('；'+(teaching?'教学候选中心 ':'固件候选档 ')+formatMs(point.center)+' ms');
-  const linked=realHold&&Number.isFinite(point.ioiRaw)&&Number.isFinite(point.ioiAfter)?
-    '；对应 IOI '+point.ioiRaw+' → '+point.ioiAfter+' ms':'';
-  info.textContent='第 '+(point.index+1)+' 音 '+name+'：'+point.raw+' → '+formatMs(point.after)+' ms'+center+linked+'；'+reason+'。';
- };
- for(const [i,a] of pts.entries()){
-   const gi=Number.isInteger(a.groupIndex)?g.findIndex(b=>b.index===a.groupIndex):-1;
-   const prot=protectedStatus.has(a.status),terminal=realHold&&a.status==='terminal-hold';
-   const xx=x(a.raw), yy=topY+((i*7)%5-2)*5;
-   const col=terminal?'#e9bd8a':realHold&&a.raw!==a.after?'#75dec6':gi<0||prot?'#a8b6af':colors[gi%colors.length];
-   if(realHold&&Number.isFinite(a.after)&&a.after>0){
-     const endX=x(a.after),endY=bottom-4+((i*2)%3-1)*4;
-     if(a.raw!==a.after)fig.append(line(xx,yy+2,endX,endY,{stroke:col,'stroke-width':1.1,'stroke-opacity':.32}));
-     fig.append(terminal?svg('rect',{x:endX-3,y:endY-3,width:6,height:6,rx:1,fill:col}):
-       svg('circle',{cx:endX,cy:endY,r:small?2.7:3.3,fill:prot?'#233438':col,stroke:col,'stroke-width':1}));
+ const active=[];
+ const key=JSON.stringify([name,teaching,trace?.source,pts.map(p=>[p.index,p.raw,p.after,p.center,p.status])]);
+ const old=spectrumMemory.get(box);
+ const fallback=pts.find(p=>p.after!==p.raw)||pts[0];
+ let selected=old?.key===key&&pts.some(p=>p.index===old.index)?old.index:fallback.index;
+ function select(point,notify){
+   selected=point.index;spectrumMemory.set(box,{key,index:selected});
+   for(const q of active){
+     const on=q.index===selected;
+     q.line.setAttribute('class',on?'traceLine selected':'traceLine');
+     q.from.setAttribute('aria-pressed',String(on));q.to.setAttribute('aria-pressed',String(on));
+     q.from.setAttribute('class',on?'tracePoint selected':'tracePoint');q.to.setAttribute('class',on?'tracePoint selected':'tracePoint');
+     if(q.rejected)q.rejected.setAttribute('visibility',on?'visible':'hidden');
    }
-   if(Number.isFinite(a.center)&&a.center>0&&!prot)fig.append(line(xx,yy+2,x(a.center),bottom-7,{stroke:col,'stroke-width':1,'stroke-opacity':.18}));
-   const q=svg(terminal?'rect':'circle',{...(terminal?{x:xx-3.8,y:yy-3.8,width:7.6,height:7.6,rx:1.2}:{cx:xx,cy:yy,r:small?3.45:4.2}),
-     fill:prot?'#233438':col,stroke:prot?'#a5bab2':'#102226','stroke-width':1,tabindex:0,role:'button',
-     'aria-label':'第 '+(a.index+1)+' 音 '+name+'，'+a.raw+'毫秒'+(teaching?'的候选中心':'到')+formatMs(a.after)+'毫秒'+(terminal?'，末音':'')});
-   q.append(svg('title',{},a.raw+' → '+formatMs(a.after)+' ms'));q.addEventListener('click',()=>display(a));q.addEventListener('focus',()=>display(a));q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();display(a);}});fig.append(q);
+   const after=formatMs(point.after);
+   const prot=protectedStatus.has(point.status);
+   const reason=teaching?(prot?'不参与试算':'试算值'):(
+     point.status==='hold-changed'?'起音间隔改变，按下时间随之改变':
+     point.status==='hold-same-with-ioi-change'?'只改了之后的空档':
+     point.status==='terminal-hold'?'末音，保留':
+     point.status==='movement-limit'?'超出单音改动上限，保留':
+     point.status==='long-rest'?'长停顿，保留':
+     point.status==='minimum-articulation'?'发声边界，保留':
+     point.status==='ramp-protected'?'渐变，保留':
+     point.after===point.raw?'原样':'已调整');
+   const target=prot&&Number.isFinite(point.center)&&point.center!==point.after?'；未采用候选 '+formatMs(point.center)+' ms':'';
+   info.textContent='第 '+(point.index+1)+' 音 · '+formatMs(point.raw)+' → '+after+' ms · '+reason+target;
+   if(notify&&actual&&typeof CustomEvent==='function'){
+      box.dispatchEvent(new CustomEvent('sw3-point-pick',{detail:{index:point.index,metric:hold?'hold':'ioi',raw:point.raw,after:point.after,status:point.status},bubbles:true}));
+   }
  }
- fig.append(svg('text',{...normal,x:dim.right,y:dim.h-4,'text-anchor':'end'},(ratio?'比例刻度':'线性刻度')+' · ms'));
+ const graphics=[];
+ for(const [i,p] of pts.entries()){
+   const gi=Number.isInteger(p.groupIndex)?g.findIndex(b=>b.index===p.groupIndex):-1;
+   const prot=protectedStatus.has(p.status),terminal=actual&&p.status==='terminal-hold',changed=p.after!==p.raw;
+   const xx=x(p.raw), yy=topY+((i*7)%5-2)*4;
+   const rx=x(p.after), ry=bottomY+((i*2)%5-2)*3.1;
+   const col=terminal?'#e9bd8a':gi>=0&&!prot?colors[gi%colors.length]:changed?'#75dec6':'#bcc8c2';
+   const path=line(xx,yy,rx,ry,{class:'traceLine',stroke:col,'stroke-width':1.1,'stroke-dasharray':prot?'3 4':'none','data-protected':prot,'data-changed':changed,'data-note':p.index});
+   fig.append(path);
+   let rejected=null;
+   if(actual&&prot&&Number.isFinite(p.center)&&p.center!==p.after){
+     rejected=line(xx,yy,x(p.center),ry,{class:'traceAlt',stroke:'#f2b889','stroke-width':1.6,'stroke-dasharray':'2 4',visibility:'hidden'});
+   }
+   const mark=(cx,cy,lower)=>svg(terminal?'rect':'circle',{...(terminal?{x:cx-3.4,y:cy-3.4,width:6.8,height:6.8,rx:1.2}:{cx,cy,r:small?3.6:4.1}),
+      fill:prot?'#182b2a':col,stroke:prot?col:'#152522','stroke-width':1.2,tabindex:0,role:'button',class:'tracePoint',
+      'data-note':p.index,'data-lane':lower?'output':'input',
+      'aria-label':'第 '+(p.index+1)+' 音，'+formatMs(p.raw)+' 到 '+formatMs(p.after)+' 毫秒'+(prot?'，保护保留':'')});
+   const from=mark(xx,yy,false), to=mark(rx,ry,true);
+   for(const m of [from,to]){
+     m.append(svg('title',{},'第 '+(p.index+1)+' 音 · '+formatMs(p.raw)+' → '+formatMs(p.after)+' ms'));
+     m.addEventListener('click',()=>select(p,true));
+     m.addEventListener('focus',()=>select(p,false));
+     m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p,true);}});
+   }
+   active.push({index:p.index,line:path,from,to,rejected});
+   graphics.push({from,to,rejected});
+ }
+ for(const q of graphics){if(q.rejected)fig.append(q.rejected);fig.append(q.from,q.to);}
+ fig.append(svg('text',{...normal,x:right,y:height-2,'text-anchor':'end'},(ratio?'比例':'线性')+'刻度 · ms'));
  box.appendChild(fig);
- if(realHold){
-   for(const [label,co] of [['绿色连线 · 按下时间变了','#75dec6'],['空心点 · 保护项（原值保留）','#a8b6af'],['方点 · 末音','#e9bd8a']]){
-     const item=dom('span','',label);item.style.setProperty('--cc',co);legend.append(item);
-   }
- }
- info.textContent=realHold?'点按查看前后时长与对应起音间隔。方点是末音，空心点是保护项。':
-   teaching?'点按输入看教学候选中心。'+(hold?'这里包括末音的 Hold。':'空心点不参与试算，末音没有下一次起音。'):
-   (modes[trace?.strategy]||'本段分档')+'。彩色带是观察到的分档范围，不是固定阈值；空心点受保护或限幅。末音没有下一次起音。';
+ const notice=dom('p','spectrumClickHint',actual?'点上排或下排的点，查看同一个音。虚线是保留原值的保护项。':'点上排或下排的点，查看对应关系。');
+ box.append(notice);
+ select(pts.find(p=>p.index===selected)||fallback,false);
 }
-window.SW3Viz={timeline,playheads,spectrum,holdTrace};
+window.SW3Viz={timeline,playheads,spectrum,holdTrace,actualSummary};
 })();</script><script>(() => {
 'use strict';
 /*
  * Teaching comparison only. Exact dynamic-programming optima for the defined
- * log2-SSE model, not the M5 constrained fixed-point execution.
+ * log2-SSE model, not the implemented constrained fixed-point execution.
  */
 const K_MAX=5;
 const records=new WeakMap();
@@ -1414,7 +1464,7 @@ function explain(trace, observations,metric='ioi',holdTrace){
       (ramp?'；本段触发渐变保护':'')+'。末音不变。';
   }
   if(!observations.length) return '至少两次起音，才能得到一个间隔。';
-  if(!trace || trace.exact!==true) return '未取到实际 M5 的跟踪数据；以下试算不代表固件选择。';
+  if(!trace || trace.exact!==true) return '没有实际分档记录。';
   const n=observations.filter(p=>!p.status).length;
   const groups=trace.groups||[];
   const cut=groups.slice(0,-1).map(g=>g.upperInclusive).filter(finite);
@@ -1424,8 +1474,13 @@ function explain(trace, observations,metric='ioi',holdTrace){
   if(trace.strategy==='multi-tier')return '选了 '+groups.length+' 档，中心 '+centers+' ms'+
     (cut.length?'，实际进入下一档的切点 '+cut.join(' / ')+' ms':'')+
     '。'+suffix;
-  if(trace.strategy==='single-tier')return '采用单档 '+centers+' ms。'+
-    (n<3?'有效间隔不到 3 个，未尝试多档。':'多档未通过筛选，用中位数找单档。')+suffix;
+  if(trace.strategy==='single-tier'){
+    const moved=trace.points.filter(p=>p.raw!==p.after).length;
+    const excluded=trace.points.filter(p=>p.status==='long-rest'||p.status==='minimum-articulation'||p.status==='movement-limit'||p.status==='invalid'||p.status==='ramp-protected').length;
+    const same=trace.points.length-moved-excluded;
+    return '用了 1 档（'+centers+' ms），改动 '+moved+' / '+trace.points.length+' 处'+
+      (excluded?'，'+excluded+' 处受保护':'')+(same?'，'+same+' 处原样':'')+'。';
+  }
   if(trace.strategy==='ramp-protected')return '未选档。首尾差达到全段跨度，触发渐变保护。';
   if(trace.strategy==='steady')return '未选档。有效间隔的最大差不到 2 ms。';
   if(trace.strategy==='insufficient')return '未选档。扣除长停顿等保护项后，有效间隔不到两个。';
@@ -1461,7 +1516,7 @@ function selectedState(box){
 
 function lossCurve(compare,state,width,onPick){
   const w=Math.max(300,Math.min(920,(width||760)-28));
-  const h=w<420?164:185, left=w<420?39:55, right=w-19, top=28, base=h-34;
+  const h=w<420?151:167, left=w<420?39:55, right=w-19, top=24, base=h-29;
   const cols={free:'#75dec6',guarded:'#f0b47d'};
   const values=['free','guarded'].flatMap(m=>compare[m].results.filter(x=>x.feasible).map(x=>x.relative));
   const ymax0=Math.max(1,...values);
@@ -1471,9 +1526,9 @@ function lossCurve(compare,state,width,onPick){
   const ex=k=>left+(right-left)*(k-1)/(K_MAX-1);
   const ey=value=>base-value*(base-top)/ymax;
   const line=(x1,y1,x2,y2,rest={})=>sv('line',{x1,y1,x2,y2,...rest});
-  const diagram=sv('svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':'教学拟合误差曲线。横轴 K 等于 1 到 5，纵轴对数域均方根换算的典型偏差百分比；无可行划分不绘制，精确数值见下表。'});
+  const diagram=sv('svg',{viewBox:'0 0 '+w+' '+h,role:'group','aria-label':'假如固定档数：上手点圆点或菱形选择试算。横轴档数，纵轴典型偏差。没有可行分档的点不绘制。'});
   const tx={fill:'#a9c0b8','font-size':11,'font-family':'Microsoft YaHei,sans-serif'};
-  diagram.append(sv('text',{...tx,x:left,y:16},'典型偏差 %'));
+  diagram.append(sv('text',{...tx,x:left,y:14},'典型偏差 %'));
   for(let i=0;i<=Math.round(ymax/step);i++){
     const v=i*step,y=ey(v);
     diagram.append(line(left,y,right,y,{stroke:'#355650','stroke-width':1,'stroke-dasharray':i?'3 4':''}));
@@ -1485,7 +1540,7 @@ function lossCurve(compare,state,width,onPick){
     diagram.append(line(x,base,x,base+4,{stroke:'#6c8a81','stroke-width':1}));
     diagram.append(sv('text',{...tx,x,y:base+17,'text-anchor':'middle'},k));
   }
-  diagram.append(sv('text',{...tx,x:right,y:base+30,'text-anchor':'end'},'档数 K'));
+  diagram.append(sv('text',{...tx,x:right,y:base+27,'text-anchor':'end'},'档数 K'));
   for(const mode of ['free','guarded']){
     let before=null;
     for(const r of compare[mode].results){
@@ -1498,13 +1553,19 @@ function lossCurve(compare,state,width,onPick){
   for(const mode of ['free','guarded']){
     for(const r of compare[mode].results){
       if(!r.feasible)continue;
-      const x=ex(r.k),y=ey(r.relative), isSelected=state.k===r.k&&state.mode===mode;
-      const txt=modeLabels[mode]+'，K '+r.k+'，偏差 '+r.relative.toFixed(1)+'%';
-      const p=mode==='guarded'?sv('rect',{x:x-3.4,y:y-3.4,width:6.8,height:6.8,rx:1,transform:'rotate(45 '+x+' '+y+')'}):
-        sv('circle',{cx:x,cy:y,r:4.4});
-      p.setAttribute('fill',isSelected?'#fbfff4':cols[mode]);p.setAttribute('stroke','#132320');p.setAttribute('stroke-width','1.1');
-      p.setAttribute('tabindex','0');p.setAttribute('role','button');p.setAttribute('aria-label',txt);p.setAttribute('aria-pressed',String(isSelected));
+      const isSelected=state.k===r.k&&state.mode===mode;
+      const other=compare[mode==='free'?'guarded':'free'].results[r.k-1];
+      const overlap=other.feasible&&Math.abs(ey(other.relative)-ey(r.relative))<11;
+      const origin=ex(r.k), delta=overlap?(mode==='free'?-8:8):0;
+      const x=origin+delta,y=ey(r.relative);
+      const txt=modeLabels[mode]+'，K='+r.k+'，典型偏差 '+r.relative.toFixed(1)+'%';
+      if(delta)diagram.append(line(origin,y,x,y,{stroke:cols[mode],'stroke-width':1,opacity:.65}));
+      const p=sv('g',{tabindex:0,role:'button','aria-label':txt,'aria-pressed':String(isSelected),class:'kexpCurvePoint'});
       p.dataset.curvepick=mode+'-'+r.k;
+      const marker=mode==='guarded'?sv('rect',{x:x-4.1,y:y-4.1,width:8.2,height:8.2,rx:1,transform:'rotate(45 '+x+' '+y+')','data-shape':'mark'}):
+        sv('circle',{cx:x,cy:y,r:5,'data-shape':'mark'});
+      marker.setAttribute('fill',cols[mode]);marker.setAttribute('stroke','#132320');marker.setAttribute('stroke-width','1.1');
+      p.append(sv('circle',{cx:x,cy:y,r:8,fill:'transparent',stroke:isSelected?'#f9fff3':'transparent','stroke-width':1.5,'data-shape':'ring'}),marker);
       p.append(sv('title',{},txt));
       p.addEventListener('click',()=>onPick(mode,r.k,'curve'));
       p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(mode,r.k,'curve');}});
@@ -1514,62 +1575,49 @@ function lossCurve(compare,state,width,onPick){
   const wrap=$el('figure','kexpCurve');wrap.append(diagram);
   const key=$el('figcaption','kexpCurveKey');
   const no=$el('span','kexpLineKey free','无约束 · 实线圆点'),yes=$el('span','kexpLineKey guarded','有约束 · 虚线菱形');
-  key.append(no,yes,$el('span','','缺点 = 无可行划分'));
+  key.append(no,yes,$el('span','','没有点＝不能这样分'));
   wrap.append(key);
   return wrap;
 }
 function inputSummary(compare){
-  const metric=compare.metric==='hold'?'按下时间':'起音间隔';
   const raw=compare.observations.filter(p=>!p.status).map(p=>p.raw).sort((a,b)=>a-b);
-  const n=raw.length, ng=compare.guarded.cuts;
-  if(!n)return '本次没有可用于 '+metric+' 试算的有效样本。';
-  const largest=raw.reduce((best,r,i)=>i?Math.max(best,(r/raw[i-1]-1)*100):best,0);
-  const opts=compare.guarded.results.filter(x=>x.feasible);
-  const k1=opts[0];
-  const tail=opts.slice(-1)[0];
-  const k2=opts.find(x=>x.k===2);
-  const k3=opts.find(x=>x.k===3);
-  const unrestricted=compare.free.results[1];
-  const show=f=>f.relative.toFixed(1)+'%';
-  let result=n+' 个有效 '+metric+'：'+raw[0]+'–'+raw[n-1]+' ms'+(n>1?'。最大相邻跃升 '+largest.toFixed(1)+'%，达到 20% 的切口 '+ng+' 个。':'。');
-  if(k1)result+=' 有约束的典型偏差：K=1 为 '+show(k1)+
-    (k2?'，K=2 为 '+show(k2):'，K=2 无解')+
-    (k3?'，K=3 为 '+show(k3):'')+'。';
-  if(!k2&&unrestricted.feasible)result+=' 不设条件时可硬分两档（'+show(unrestricted)+'），但达不到本教学约束。';
-  else if(tail&&tail.k>1)result+=' 最多能分 '+tail.k+' 档；分得更多只代表当前样本拟合更细，不等于节奏更好。';
-  const omitted=compare.observations.length-n;
-  if(omitted)result+=' '+omitted+' 项未参与试算。';
-  return result;
+  if(!raw.length)return '没有有效时值。';
+  const n=raw.length,ng=compare.guarded.cuts,count=compare.observations.length-n;
+  return n+' 个有效时值 · '+raw[0]+'–'+raw[n-1]+' ms'+
+    (n>1?' · '+ng+' 处相邻差达到 20%':'')+
+    (count?' · '+count+' 处不参与':'');
 }
 function render(box,events,trace,scale='log',metric='ioi',fitResult){
   if(!box) return null;
   const compare=compute(events,metric), state=selectedState(box);
-  const hold=compare.metric==='hold';
-  const holdTrace=hold&&events.length&&window.SW3Viz?.holdTrace?window.SW3Viz.holdTrace(events,fitResult,trace):null;
-  const name=hold?'按下时间':'起音间隔';
+  const name=compare.metric==='hold'?'按下时间':'起音间隔';
+  const signature=JSON.stringify([name,compare.observations]);
+  if(signature!==state.signature){
+    state.signature=signature;
+    const current=trace?.exact&&compare.metric==='ioi'?trace.groups?.length:0;
+    state.k=current&&compare.guarded.results[current-1]?.feasible?current:(compare.guarded.results[1]?.feasible?2:1);
+    state.mode='guarded';
+  }
+  function choose(mode,k,origin){
+     state.mode=mode;state.k=k;
+     draw(mode+'-'+k,origin);
+     if(typeof CustomEvent==='function')box.dispatchEvent(new CustomEvent('sw3-k-pick',{detail:{k,mode},bubbles:true}));
+  }
   function draw(refocus,origin='table'){
     box.replaceChildren();
     const section=$el('section',css);
-    section.setAttribute('aria-label','K 等于 1 到 5 的教学对照');
+    section.setAttribute('aria-label','假如固定档数：比较 1 到 5 档');
     const head=$el('div','kexpHead');
-    head.append($el('span','kexpBadge','教学试算 · 不控制播放'),$el('h3','',name+'：尝试分 1–5 档'));
+    head.append($el('h3','','假如把'+name+'分成 1–5 档'));
     section.append(head);
-    const why=$el('p','kexpActual');
-    why.append($el('b','','M5 固件实际：'),document.createTextNode(explain(trace,compare.observations,compare.metric,holdTrace)));
-    section.append(why);
-    if(!compare.observations.length){
-      section.append($el('p','kexpBlank','请从上方选一段示例或录音，再回来对比。'));
+    if(!compare.free.n){
+      section.append($el('p','kexpBlank','录音或导入后，这里才有数据可比。'));
       box.append(section);
       return compare;
     }
-    const numbers=$el('p','kexpSnapshot');
-    numbers.append($el('b','','当前输入：'),document.createTextNode(inputSummary(compare)));
-    section.append(numbers);
-    const desc=$el('p','kexpLead','以 log₂ 时值的组内偏差最小来划档。无约束可单点成档；有约束每档至少 2 点、切口后一项至少是前一项的 1.20 倍；单档例外。');
-    section.append(desc);
-    section.append(lossCurve(compare,state,box.clientWidth,(mode,k,origin)=>{
-      state.k=k;state.mode=mode;draw(mode+'-'+k,origin);
-    }));
+    section.append($el('p','kexpSnapshot',inputSummary(compare)));
+    section.append($el('p','kexpHint','点曲线上的圆点或菱形，看对应的分档结果；不改变播放。'));
+    section.append(lossCurve(compare,state,box.clientWidth,choose));
     const table=$el('table','kexpTable'), cap=$el('caption','sr-only','同一批原始样本在两种假设下的最佳划分');
     table.append(cap);
     const top=$el('thead'), topRow=$el('tr');
@@ -1583,9 +1631,7 @@ function render(box,events,trace,scale='log',metric='ioi',fitResult){
       const h=$el('th','','K = '+k);h.scope='row';row.append(h);
       for(const mode of ['free','guarded']){
         const cell=$el('td'), m=compare[mode].results[k-1];
-        const item=btn(m.feasible?'看 '+k+' 档':'无可行划分',state.k===k&&state.mode===mode,()=>{
-          state.k=k;state.mode=mode;draw(mode+'-'+k);
-        });
+        const item=btn(m.feasible?'看 '+k+' 档':'无可行划分',state.k===k&&state.mode===mode,()=>choose(mode,k,'table'));
         item.dataset.kpick=mode+'-'+k;
         item.setAttribute('aria-label',modeLabels[mode]+'，K = '+k+(m.feasible?'，看候选':'，无可行划分，查看原因'));
         cell.append(item,$el('small','',m.feasible?'典型偏差 '+m.relative.toFixed(1)+'%':m.reason));
@@ -1597,13 +1643,11 @@ function render(box,events,trace,scale='log',metric='ioi',fitResult){
     const tableWrap=$el('details','kexpTableWrap kexpDetail');
     tableWrap.open=!!state.details;
     tableWrap.addEventListener('toggle',()=>{state.details=tableWrap.open;});
-    tableWrap.append($el('summary','','展开逐档数值与不可行原因'),table);
-    section.append($el('p','kexpMetric',hold?
-      '试算只看按下时间，不看空档；包括末音和长停顿前的音。':
-      '起音间隔 = 按下时间＋之后的空档。试算不计受保护的长停顿、无效值和末音。'));
+    const terms=$el('p','kexpMetric','有约束：每档至少 2 点，相邻切点至少差 20%（单档例外）。无约束可单点成档。');
+    tableWrap.append($el('summary','','逐档数值与规则'),terms,table);
     const sel=compare[state.mode].results[state.k-1];
     const picked=$el('div','kexpPick');
-    picked.append($el('h4','','当前试算：'+modeLabels[state.mode]+'，K = '+state.k));
+    picked.append($el('h4','kexpSelection','已选 '+modeLabels[state.mode]+' · '+state.k+' 档'+(sel.feasible?' · 偏差 '+sel.relative.toFixed(1)+'%':'')));
     if(sel.feasible){
       const chart=$el('div','kexpChart'),legend=$el('div','groupLegend'),note=$el('output','kexpInfo');
       const prev=previewTrace(sel,compare.observations,state.mode,compare.metric);
@@ -1616,30 +1660,236 @@ function render(box,events,trace,scale='log',metric='ioi',fitResult){
       section.append(picked,tableWrap);
       box.append(section);
     }
-    if (refocus) box.querySelector('[data-'+(origin==='curve'?'curvepick':'kpick')+'="'+refocus+'"]')?.focus({preventScroll:true});
+    if (refocus) box.querySelector('[data-'+(origin==='curve'?'curvepick':'kpick')+'="'+refocus+'"]')?.focus?.({preventScroll:true});
     return compare;
   }
   return draw();
 }
-const api=Object.freeze({compute,explain,inputSummary,render});
+function selection(box){const s=records.get(box);return s?{k:s.k,mode:s.mode}:null;}
+function reset(box){return records.delete(box);}
+const api=Object.freeze({compute,explain,inputSummary,render,selection,reset});
 window.SW3K=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })();
 
+</script><script>(()=> {
+'use strict';
+// Teaching model: squared errors in log2 duration, not the FPGA's final decision.
+const KMAX=5;
+const colors=['#a6dbb4','#ffd08a','#9cdbff','#e3bdf2','#f3aaa9'];
+const memory=new WeakMap();
+const limit=x=>Number.isInteger(x)&&x>=0&&x<=30000;
+const element=(tag,cls,content)=>{
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(content!==undefined)e.textContent=content;
+  return e;
+};
+function compute(events,metric='ioi',mode='free'){
+  const guarded=mode==='guarded';
+  const hold=metric==='hold', sorted=[];
+  const n0=Math.max(0,events.length-(hold?0:1));
+  for(let i=0;i<n0;i++){
+    const e=events[i];
+    if(!e||!limit(e.hold)||!e.hold)continue;
+    if(!hold&&(!limit(e.rest)||e.hold+e.rest>30000||e.rest>=500&&e.rest>=2*e.hold))continue;
+    sorted.push({note:i+1,value:e.hold+(hold?0:e.rest)});
+  }
+  sorted.sort((a,b)=>a.value-b.value||a.note-b.note);
+  const sum=[0],sq=[0],n=sorted.length;
+  for(let i=0;i<n;i++){
+    const x=Math.log2(sorted[i].value);
+    sum.push(sum[i]+x);sq.push(sq[i]+x*x);
+  }
+  const segment=(l,r)=>{
+    const d=(sum[r]-sum[l])/(r-l);
+    return {loss:Math.max(0,sq[r]-sq[l]-(r-l)*d*d),center:2**d};
+  };
+  const dp=Array.from({length:1+KMAX},()=>[]);
+  dp[0][0]={loss:0,cut:null};
+  for(let k=1;k<dp.length;k++){
+    for(let end=k;end<=n;end++){
+      for(let cut=k-1;cut<end;cut++){
+        const left=dp[k-1][cut];
+        if(!left)continue;
+        if(guarded&&k>1&&(end-cut<2||cut<2||100*sorted[cut].value<120*sorted[cut-1].value))continue;
+        const total=left.loss+segment(cut,end).loss;
+        if(!dp[k][end]||total<dp[k][end].loss-1e-10)dp[k][end]={loss:total,cut};
+      }
+    }
+  }
+  const recover=(k,end)=>{
+    const groups=[];
+    for(let r=end;k>0;k--){
+      const l=dp[k][r].cut;
+      groups.unshift({l,r,...segment(l,r)});
+      r=l;
+    }
+    return groups;
+  };
+  const candidates=k=>{
+    if(k<2||k>=dp.length)return [];
+    const ret=[];
+    for(let cut=k-1;cut<n;cut++){
+      const prefix=dp[k-1][cut];
+      if(!prefix||guarded&&(n-cut<2||cut<2||100*sorted[cut].value<120*sorted[cut-1].value))continue;
+      const last=segment(cut,n);
+      ret.push({cut,left:prefix.loss,right:last.loss,total:prefix.loss+last.loss,groups:[...recover(k-1,cut),{l:cut,r:n,...last}]});
+    }
+    return ret;
+  };
+  return {n,omitted:n0-n,sorted,dp,recover,candidates,mode:guarded?'guarded':'free'};
+}
+const failText='先在上面的模拟琴录一段，或导入自己的录音。这里不会用预设曲子替你演算。';
+const fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:1,useGrouping:false});
+const err=x=>x.toFixed(4);
+const title=(number,label)=> {
+  const line=element('h4','dpStoryHeading');
+  line.append(element('span','dpStoryNumber',number),element('span',null,label));return line;
+};
+const pane=(number,label)=>{
+  const p=element('section','dpStoryPane');
+  p.append(title(number,label));return p;
+};
+const button=(label,on,action)=>{
+  const b=element('button','dpStoryChoice',label);b.type='button';
+  b.setAttribute('aria-pressed',String(on));b.addEventListener('click',action);return b;
+};
+function track(sorted,groups){
+  const row=element('div','dpStoryTrack');
+  row.setAttribute('aria-label','按时值从短到长排列');
+  for(const [i,g] of groups.entries()){
+    const block=element('div','dpStoryGroup');
+    const keys=sorted.slice(g.l,g.r);
+    block.style.setProperty('--dp-g',colors[i%colors.length]);
+    block.append(element('span','dpStoryGroupLabel',g.center===undefined?'从短到长':`第 ${i+1} 档 · ${fmt(g.center)} ms`));
+    const grid=element('div','dpStorySamples');
+    for(const {note,value} of keys){
+      const chip=element('span','dpStorySample');
+      chip.append(element('small',null,`音 ${note}`),element('b',null,fmt(value)));grid.append(chip);
+    }
+    block.append(grid);row.append(block);
+  }
+  return row;
+}
+function render(box,events,metric='ioi',k=2,mode='free'){
+  if(!box)return;
+  events=Array.isArray(events)?events:[];
+  metric=metric==='hold'?'hold':'ioi';
+  mode=mode==='guarded'?'guarded':'free';
+  const m=compute(events,metric,mode);
+  const previous=memory.get(box);
+  const max=m.dp.length-1;
+  const key=m.sorted.map(x=>x.note+':'+x.value).join('|');
+  const same=previous&&previous.key===key&&previous.metric===metric&&previous.mode===mode;
+  const incoming=Number.isFinite(Number(k))?Math.trunc(Number(k)):2;
+  const goodK=Math.min(max,Math.max(1,same&&previous.requested===incoming?previous.active:incoming));
+  const state={key,metric,mode,requested:incoming,active:goodK,cut:same&&previous.active===goodK?previous.cut:null};
+  memory.set(box,state);
+  const root=element('section','dpStory');
+  const head=element('header','dpStoryIntro');
+  head.append(element('p','dpStoryKicker','动态规划 · 用你的录音算一遍'));
+  head.append(element('h3',null,'最后一刀，为什么切在这里？'));
+  root.append(head);
+  if(m.n===0){
+    root.append(element('p','dpStoryEmpty',events.length?`可用于比较的时值只有 ${m.n} 个。至少要有两个；相邻两次发音之间才有一个音头间隔。`:failText));
+    box.replaceChildren(root);return;
+  }
+  const measured=metric==='hold'?'按住时间':'音头间隔';
+  head.append(element('p',null,`下面用你的 ${m.n} 个有效${measured}做一遍分档；只用于看懂算法，不代表板子最后采用的档位。`));
+  head.append(element('p','dpStoryMuted',mode==='guarded'?'当前：加约束。两档以上时，每档至少 2 项，切口右边时值至少是左边的 1.2 倍。':'当前：不加约束。只要求每档至少有一个时值。'));
+  const stack=element('div','dpStorySteps');
+  root.append(stack);box.replaceChildren(root);
+  function show(focus){
+    stack.replaceChildren();
+    const K=state.active,n=m.n;
+    const best=m.dp[K][n];
+    const opts=m.candidates(K);
+    const chosen=opts.find(x=>x.cut===state.cut)||opts.find(x=>best&&x.cut===best.cut);
+    const a=pane('01','先排成一列');
+    a.append(element('p',null,'最短的在左，最长的在右。每块的小号仍是原录音里的音序；排序只用来找档，不会重新排列旋律。'));
+    a.append(track(m.sorted,[{l:0,r:n}]));
+    if(m.omitted)a.append(element('p','dpStoryMuted',`未参与排序：${m.omitted} 项（过长停顿或无效时值）。`));
+    const b=pane('02','试最后一刀');
+    b.append(element('p',null,'先定一共要几档。点一行试切口：切口右边整段是最后一档，左边交给前面几档。'));
+    const buttons=element('div','dpStoryControls');
+    buttons.setAttribute('aria-label','分档数量');
+    for(let j=1;j<=max;j++){
+      const opt=button(j+' 档',j===K,()=>{state.active=j;state.cut=null;show('k'+j);});
+      opt.dataset.dpFocus='k'+j;buttons.append(opt);
+    }
+    b.append(buttons);
+    if(!best){
+      const tip=element('p','dpStoryEmpty',m.n<K
+        ? `有效时值只有 ${m.n} 个，不能分成 ${K} 档。`
+        : `加约束时没有可行的 ${K} 档切法。可在上方切到“不加约束”比较这一档数。`);
+      b.append(tip);stack.append(a,b);restoreFocus();
+      return;
+    }
+    if(K===1){
+      b.append(element('p','dpStoryEmpty',`只分一档，不切；所有时值用同一个中心，总误差 ${err(best.loss)}。`));
+      b.append(track(m.sorted,m.recover(1,n)));stack.append(a,b);restoreFocus();
+      return;
+    }
+    const grid=element('div','dpStoryCuts');
+    grid.setAttribute('aria-label','可试验的最后切口');
+    if(opts.length>6)grid.tabIndex=0;
+    const maxLoss=Math.max(1e-8,...opts.map(x=>x.total));
+    for(const o of opts){
+      const low=m.sorted[o.cut-1].value,high=m.sorted[o.cut].value;
+      const line=button('',o.cut===chosen.cut,()=>{state.cut=o.cut;show('c'+o.cut);});
+      line.dataset.dpFocus='c'+o.cut;
+      line.classList.add('dpStoryCut');
+      const left=element('span','dpStoryCutLabel',`第 ${o.cut} 个后 · ${fmt(low)} / ${fmt(high)} ms`);
+      const right=element('span','dpStoryLoss',`${err(o.total)}${o.cut===best.cut?' 最优':''}`);
+      const bar=element('span','dpStoryLossBar');
+      bar.setAttribute('aria-hidden','true');
+      bar.style.setProperty('--dp-loss',Math.max(3,100*o.total/maxLoss)+'%');
+      line.append(left,right,bar);grid.append(line);
+    }
+    b.append(grid);
+    const c=pane('03','直接拿走左边的最优解');
+    c.append(element('p',null,`左边前 ${chosen.cut} 个数分成 ${K-1} 档的最小误差，表里已经算过。右边只剩一整档，不必再试前面的切法。`));
+    const sum=element('div','dpStorySum');
+    const parts=[[`前 ${chosen.cut} 项 · ${K-1} 档`,err(chosen.left)],[`后 ${n-chosen.cut} 项 · 一档`,err(chosen.right)],['这刀的总误差',err(chosen.total)]];
+    for(const [i,[label,value]] of parts.entries()){
+      if(i)sum.append(element('span','dpStoryOperator',i===1?'+':'='));
+      const block=element('span','dpStorySumPart');
+      block.append(element('small',null,label),element('b',null,value));sum.append(block);
+    }
+    c.append(sum);
+    c.append(element('p','dpStoryMuted','误差先对时值取对数，再算离各档中心的平方和。这样同样比例的偏差（比如都长 10%）在长、短音上按同样尺度比较。'));
+    const d=pane('04','从最后一刀往回找');
+    const found=m.recover(K,n);
+    const cuts=found.slice(0,-1).map(g=>g.r).reverse();
+    d.append(element('p',null,`比较完所有切口，最优解总误差是 ${err(best.loss)}。从最后一刀往左回查：${cuts.map(i=>'第 '+i+' 个后').join(' → ')}，就还原了所有档。`));
+    if(chosen.cut!==best.cut)d.append(element('p','dpStoryMuted',`你试的这刀误差是 ${err(chosen.total)}；下图仍显示误差最小的切法。`));
+    d.append(track(m.sorted,found));
+    stack.append(a,b,c,d);
+    restoreFocus();
+    function restoreFocus(){
+      if(focus){
+        const back=stack.querySelector('[data-dp-focus="'+focus+'"]');
+        if(back)back.focus({preventScroll:true});
+      }
+    }
+  }
+  show();
+}
+window.SW3DP={compute,render};
+})();
 </script><script>(() => {
 'use strict';
 const B=window.SW3_BOARD;
 if(!B||!Array.isArray(B.score)||B.score.length!==42){document.getElementById('compareStatus').textContent='板载曲谱未能载入。请重新打开完整 HTML。';return;}
-const M=window.SW3M5;
+const M=window.SW3Core;
 const Viz=window.SW3Viz;
-const songs=window.SW3_SONGS||{twinkle:{label:'小星星',origin:'M5 板载原曲',events:B.score}};
+const songs=window.SW3_SONGS||{twinkle:{label:'小星星',origin:'SW3 板载原曲',events:B.score}};
 let choice='twinkle', sampleResult=null, takeResult=null, takeMaxMs=0, takeOrigin='';
 const $=id=>document.getElementById(id);
 const nodes={}, lamps=[];
 const controls=['1','2','3','4','q','w','e','r','a','s','d','f','z','x','c','v'];
 const rows=['','原曲','手弹','SW3'];
-const lessonHold=[130,160,138,223,145,220,158,220,160,223,167,225,100],lessonRest=[20,0,12,0,0,0,0,0,0,0,0,0,0];
-const lessonTake=lessonHold.map((hold,i)=>({key:[5,5,6,7,7,6,5,8,8,7,6,5,5][i],hold,rest:lessonRest[i]}));
 let ctx, bus, live=null, visualNote=0, epoch=0, mainJob=null, timers=[], voices=new Set(), drawHandle=0;
 let recording=false, rec=[], started=null, recLimitTimer=null, take=[], takeWasFull=false;
 let seed=20261211, strength=.16, compiled={}, prepared=false, mode=0, selectedNote=0;
@@ -1797,45 +2047,59 @@ function prepare(){
  $('strengthValue').textContent=strength.toFixed(2);
  rebuildPlot();
  const sample=compiled.raw.findIndex((e,i)=>result&&i<compiled.raw.length-1&&Math.abs(e.hold+e.rest-result.events[i].hold-result.events[i].rest)>=14);
- selectNote(Math.max(0,sample));drawSpectrum();
+ selectNote(Math.max(0,sample));
 }
 function safeTrace(events,r){
  if(!r)return {points:[],groups:[],strategy:'empty'};
  try{if(window.SW3Trace?.analyze)return window.SW3Trace.analyze(copy(events),r);}catch(e){console.warn(e);}
  return {strategy:'unmapped',groups:[],points:events.slice(0,-1).map((e,i)=>({index:i,raw:e.hold+e.rest,after:r.events[i].hold+r.events[i].rest,center:null,status:'unmapped'}))};
 }
-let metric='ioi';
-function drawSpectrum(){
- if(!Viz)return;
- const source=$('spectrumSource').value;
- const events=source==='lesson'?lessonTake:source==='take'?take:compiled.raw??[];
- const result=source==='lesson'?quantize(lessonTake):source==='take'?takeResult:sampleResult;
- const trace=safeTrace(events,result), scale=$('spectrumScale').value, hold=metric==='hold';
- $('activeMeasure').textContent=hold?'按下时间 HOLD':'起音间隔 IOI';
- $('distributionTitle').textContent=hold?'按住时长实际改了多少？':'每个间隔往哪一档靠？';
- $('spectrumSourceDetail').textContent=(source==='lesson'?'教学例：约 150 ms 的短拍、约 220 ms 的长拍。':source==='take'?takeOrigin+'。':'《'+(songs[choice]?.label??'小星星')+'》的模拟手弹 · 偏差 '+Math.round(strength*100)+'%。')+' '+(hold?events.length:Math.max(0,events.length-1))+(hold?' 个按住时间。':' 个起音间隔。');
- $('metricHint').textContent=hold?'从按键到松键。用这张图看发声长短如何跟着 IOI 改变。':'指两次按下之间的时间：按住加空档。固件用它选档。';
- $('chartRead').textContent=hold?'上排是原始按住时间，下排是回放时实际的按住时间。连线越斜，调整越大。':'上排是原始间隔。彩色连线指向目标档位，色带是该档在这段演奏里的覆盖范围。';
- $('chartGuard').textContent=hold?'按下时间没有独立的固件档位。点任意一个音，可看它有没有改、为什么没改。':'空心点表示这个间隔没吸附、原样保留。色带只是结果范围；圈内也可能有空心点。点任意一个音可看原因和实际回放值。';
- const view=hold&&Viz.holdTrace?Viz.holdTrace(events,result,trace):trace;
- Viz.spectrum($('spectrumChart'),$('spectrumGroups'),$('spectrumInfo'),view,scale);
- window.SW3K?.render($('kExplorer'),events,trace,scale,metric);
+let metric='ioi', currentK=2, currentMode='guarded', crossIndex=-1, takeTrace=null, lastDP='';
+function pickTakeNote(i){
+ crossIndex=i;
+ const r=take[i], f=takeResult?.events?.[i];
+ for(const rail of $('takeTracks').querySelectorAll('.tlRail'))for(const [j,bar] of Array.from(rail.querySelectorAll('.holdbar')).entries())bar.classList.toggle('crossOn',j===i);
+ const note=$('noteCross');
+ note.hidden=!(r&&f);$('backToTimeline').hidden=note.hidden;
+ if(r&&f)note.textContent='已定位第 '+(i+1)+' 音：按下 '+r.hold+' → '+f.hold+' ms，空档 '+r.rest+' → '+f.rest+' ms。';
 }
-function refreshTake(auto){
+function renderDP(){
+ const key=metric+'|'+currentK+'|'+currentMode;
+ if(key===lastDP||!window.SW3DP)return;
+ lastDP=key;window.SW3DP.render($('dpStory'),take,metric,currentK,currentMode);
+}
+function drawSpectrum(){
+ if(!Viz||!take.length||!takeResult)return;
+ const trace=takeTrace, scale=$('spectrumScale').value, hold=metric==='hold';
+ $('activeMeasure').textContent=hold?'按下时间':'起音间隔';
+ $('distributionTitle').textContent=hold?'这一音实际响了多久？':'这一拍实际变了多少？';
+ $('spectrumSourceDetail').textContent=takeOrigin+' · '+(hold?take.length+' 个按住时间':Math.max(0,take.length-1)+' 个起音间隔');
+ $('metricHint').textContent=hold?'发声长度跟着节奏调整，不另设一套固件档位。':'起音间隔 = 按住 + 到下一音前的空档。';
+ $('chartRead').textContent='点一个音，查看原始值与回放值；上面的两条时间轴也会高亮这个音。';
+ $('chartGuard').textContent=hold?'有时只改了空档，按住时间没变。':'色带是归到同一档的输入范围；空心点没有调整，回放保持原值。';
+ const view=hold&&Viz.holdTrace?Viz.holdTrace(take,takeResult,trace):trace;
+ Viz.spectrum($('spectrumChart'),$('spectrumGroups'),$('spectrumInfo'),view,scale);
+ window.SW3K?.render($('kExplorer'),take,trace,scale,metric,takeResult);
+ const sel=window.SW3K?.selection?.($('kExplorer'));
+ if(sel){currentK=sel.k;currentMode=sel.mode;}
+ renderDP();
+}
+function refreshTake(){
  let r=null;if(take.length){try{r=quantize(take);}catch(e){console.warn(e);}}
- takeResult=r;
- const data=r?.events??[];takeMaxMs=Viz?.timeline($('takeTracks'),take,data)||0;
+ takeResult=r;takeTrace=safeTrace(take,r);currentK=2;currentMode='guarded';lastDP='';crossIndex=-1;window.SW3K?.reset?.($('kExplorer'));
+ const data=r?.events??[];
+ takeMaxMs=Viz?.timeline($('takeTracks'),take,data)||0;
  $('takePlayRaw').disabled=!take.length;
  $('takePlayFit').disabled=!r;
- $('analyzeTake').hidden=!take.length;
- const takeOption=$('spectrumSource').querySelector('[value=take]');
- takeOption.disabled=!take.length;takeOption.textContent=take.length?takeOrigin+' · '+take.length+' 音':'我的录音（暂未录制）';
- $('takeOrigin').textContent=take.length?'TAKE / '+takeOrigin:'TAKE / 当前录音';
- if(!take.length&&$('spectrumSource').value==='take')$('spectrumSource').value='lesson';
- else if(take.length&&auto)$('spectrumSource').value='take';
+ $('analyzeTake').hidden=!r;
+ $('takeOrigin').textContent=take.length?takeOrigin:'你的录音';
  const n=take.filter((e,i)=>r&&(e.hold!==data[i].hold||e.rest!==data[i].rest)).length;
- $('takeCompareHint').textContent=take.length?(take.length+' 音 · '+(r?(n+' 个音有时间调整'):'量化尚未得到结果')+(r&&take.length>1?'。点「分析这段录音」看它分了几档。':'')):'录音结束后出现双轨；也可以导入此前导出的 JSON，或载入试听区的模拟手弹。录音只在当前页面处理，不上传。';
- drawSpectrum();
+ $('takeCompareHint').textContent=take.length?(take.length+' 音 · '+(r?(n+' 个音有时间调整'):'这次没有算出整理结果')+'。切换两种回放，再看哪几个音变了。'):'开始录音后，点同一个键结束。已有录音可以导入 JSON。';
+ $('analysisEmpty').hidden=!!r;
+ $('analysisContent').hidden=!r;
+ if(!r){for(const id of ['spectrumChart','spectrumGroups','spectrumInfo','kExplorer','dpStory'])$(id).replaceChildren();}
+ pickTakeNote(-1);
+ if(r)drawSpectrum();
 }
 function playComparison(fit){
  if(!take.length||recording)return;
@@ -1902,7 +2166,7 @@ function stopRec(now){
  });
  takeOrigin=take.length?'我的录音（刚弹的）':'';
  recording=false;clearTimeout(recLimitTimer);recLimitTimer=null;rec=[];started=null;
- showMode(0);updateTakeLane();refreshTake(true);msg(take.length?'录好了 '+take.length+' 个音。切开关，再按 KEY3 比较。':'这次没有录到音。');
+ showMode(0);updateTakeLane();refreshTake(true);msg(take.length?'已录下 '+take.length+' 个音。下方可听前后对比，再分析这一段。':'这次没有录到音。');
 }
 function release(t){
  if(!live||live.token!==t)return;
@@ -1981,7 +2245,6 @@ $('replay').addEventListener('click',()=>{
  play(data,{tag:'replay',board:true,quant:k==='quant',changed:result?.changed,raw});
 });
 $('reset').addEventListener('click',()=>{if(live)release(live.token);if(recording)stopRec(performance.now());haltPlayback();take=[];takeOrigin='';takeWasFull=false;updateTakeLane();refreshTake(false);msg('录音已清空。');});
-$('loadDemo').addEventListener('click',()=>{if(recording){msg('先结束录音。');return;}if(!prepared)prepare();haltPlayback();take=copy(compiled.raw);takeOrigin='已载入的模拟手弹';if(take.length)take[take.length-1].rest=0;takeWasFull=false;updateTakeLane();refreshTake(true);msg('已载入 '+take.length+' 音的模拟手弹。可直接切开关再按 KEY3。');});
 $('importTake').addEventListener('click',()=>{if(recording){msg('先结束录音，再导入。');return;}$('takeFile').click();});
 $('takeFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
@@ -2015,9 +2278,9 @@ for(const b of document.querySelectorAll('[data-metric]'))b.addEventListener('cl
  for(const x of document.querySelectorAll('[data-metric]'))x.setAttribute('aria-pressed',String(x===b));
  drawSpectrum();
 });
-$('analyzeSample').addEventListener('click',()=>{$('spectrumSource').value='sample';drawSpectrum();});
-$('analyzeTake').addEventListener('click',()=>{if(take.length){$('spectrumSource').value='take';drawSpectrum();}});
-$('spectrumSource').addEventListener('change',drawSpectrum);
+$('kExplorer').addEventListener('sw3-k-pick',e=>{currentK=e.detail.k;currentMode=e.detail.mode;renderDP();});
+$('spectrumChart').addEventListener('sw3-point-pick',e=>{pickTakeNote(e.detail.index);});
+for(const link of document.querySelectorAll('a[href="#listen"]'))link.addEventListener('click',()=>{$('playlistDetail').open=true;});
 $('spectrumScale').addEventListener('change',drawSpectrum);
 $('takePlayRaw').addEventListener('click',()=>playComparison(false));
 $('takePlayFit').addEventListener('click',()=>playComparison(true));
