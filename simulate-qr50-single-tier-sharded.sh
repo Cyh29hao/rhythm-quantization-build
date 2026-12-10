@@ -4,6 +4,7 @@
 set -euo pipefail
 grep -q '^python tier/make_core_bench.py stage/candidate/sim/tb_rhythm_fit.vhd$' tier/simulate.sh
 sed -n '1,/^mkdir -p simulation$/p' tier/simulate.sh > /tmp/qr50-tier-prepare.sh
+mkdir -p simulation
 bash /tmp/qr50-tier-prepare.sh | tee simulation/preparation.log
 python - <<'PY'
 from pathlib import Path
@@ -11,11 +12,16 @@ p=Path('stage/candidate/sim/tb_rhythm_fit.vhd')
 s=p.read_text()
 a=s.index('\t\tcheck_take(C_PHRASE,')
 b=s.index('\t\tcheck_take((',a)
-e=s.index('\n\n\t\treport "PASS:',b)
-rows=s[b:e].strip().splitlines()
+rows=[]
+cursor=b
+for line in s[b:].splitlines(keepends=True):
+    if not line.lstrip().startswith('check_take('): break
+    rows.append(line.rstrip('\n'))
+    cursor+=len(line)
+e=cursor
 assert len(rows)==104 and all('check_take' in x for x in rows)
 # Original bench setup, its original assertions, plus the ten new directed cases.
-chunks=[s[:b]+'\n'.join(rows[:10])+s[e:]]
+chunks=[s[:b]+'\n'.join(rows[:10])+'\n'+s[e:]]
 # Independently reset the fitter for each extra seed group; keep the assertions
 # for each input and the exact same expected values, with diagnostic milestones.
 for i in range(10,104,24):
@@ -24,10 +30,10 @@ for i in range(10,104,24):
         seq.append(line)
         if (index-i)%6 == 0:
             seq.append(f'\t\treport "Verified generated case {index}" severity note;')
-    chunks.append(s[:a]+'\n'.join(seq)+s[e:])
+    chunks.append(s[:a]+'\n'.join(seq)+'\n'+s[e:])
 for i,t in enumerate(chunks):
     n=f'tb_rhythm_fit_{i}'
-    assert t.count('tb_rhythm_fit')==3, t.count('tb_rhythm_fit')
+    assert 'entity tb_rhythm_fit is' in t and 'architecture test of tb_rhythm_fit is' in t
     p.with_name(n+'.vhd').write_text(t.replace('tb_rhythm_fit',n))
 print(f'Split {len(rows)} generated core cases into {len(chunks)} executable benches.')
 PY
