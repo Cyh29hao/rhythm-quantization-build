@@ -1,7 +1,7 @@
-name: QR50 single-tier - verified simulation then Diamond
+name: QR50 20 percent single-tier - verified simulation then Diamond
 on:
   push:
-    branches: [qr50-single-tier-20261210]
+    branches: [qr50-single-tier-20pct-20261210]
     paths:
       - ".github/workflows/qr50-single-tier.yml"
       - "inputs/single-tier.zip.b64"
@@ -21,7 +21,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ghdl
           base64 -d inputs/single-tier.zip.b64 > candidate.zip
-          echo 'fef388fb23d6000360a85ed88eac528dacc40f0b4046b66988950ce166c20aa9  candidate.zip' | sha256sum -c -
+          echo 'f719ba7b69cf972641ed36cc7cc50999a48fb5ae561aec9ea605b1daed4cf4c3  candidate.zip' | sha256sum -c -
           unzip -q candidate.zip -d tier
       - name: Six GHDL benches on the exact candidate
         run: bash simulate-qr50-single-tier-sharded.sh
