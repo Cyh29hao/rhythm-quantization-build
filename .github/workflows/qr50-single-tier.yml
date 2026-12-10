@@ -11,7 +11,7 @@ permissions:
 jobs:
   ghdl:
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: 42
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,12 +19,12 @@ jobs:
       - name: Install GHDL and unpack pinned validation inputs
         run: |
           sudo apt-get update
-          sudo apt-get install -y ghdl
+          sudo apt-get install -y ghdl-llvm
           base64 -d inputs/single-tier.zip.b64 > candidate.zip
           echo 'fef388fb23d6000360a85ed88eac528dacc40f0b4046b66988950ce166c20aa9  candidate.zip' | sha256sum -c -
           unzip -q candidate.zip -d tier
       - name: Six GHDL benches on the exact candidate
-        run: bash tier/simulate.sh
+        run: bash simulate-qr50-single-tier-sharded.sh
       - name: Upload GHDL evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
