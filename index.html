@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d1819"><meta name="description" content="用三段声音和一台可弹的虚拟电子琴，演示 FPGA 如何从手弹录音里找出节奏档位。"><title>给电子琴一个节奏开关 · SW3</title><style>:root{color-scheme:dark;--bg:#0d1819;--panel:#142326;--fg:#f5f5e8;--soft:#b2c5bd;--line:#335050;--accent:#dbfa91;--cyan:#8af2d3;--orange:#f2bb86;--mono:ui-monospace,Consolas,monospace;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d1819"><meta name="description" content="用三段声音和一台可弹的虚拟电子琴，演示 FPGA 如何从手弹录音里找出节奏档位。"><title>FPGA 电子琴的节奏量化 | SW3 交互实验</title><style>:root{color-scheme:dark;--bg:#0d1819;--panel:#142326;--fg:#f5f5e8;--soft:#b2c5bd;--line:#335050;--accent:#dbfa91;--cyan:#8af2d3;--orange:#f2bb86;--mono:ui-monospace,Consolas,monospace;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 65% 4%,#1c3534 0,transparent 40%),var(--bg);color:var(--fg);font:15px/1.65 var(--sans)} a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a,button{-webkit-tap-highlight-color:transparent}p,h1,h2,h3{margin:0}.shell{width:min(1130px,calc(100% - 56px));margin-inline:auto}.top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1130px)/2));border-bottom:1px solid #41625d66;gap:18px}.brand{font:800 19px var(--mono);white-space:nowrap}.brand span span{color:var(--accent)}.brand small{font:600 12px var(--sans);margin-left:7px;color:var(--soft)}.top nav{display:flex;gap:26px;font-size:13px;color:var(--soft)}.top nav a:hover,.toprepo:hover{color:var(--accent)}.toprepo{font-size:13px;white-space:nowrap}.hero{min-height:384px;display:grid;grid-template-columns:1.13fr .87fr;align-items:center;gap:62px;padding:56px 0 48px}.kicker,.index{color:var(--cyan);font:700 12px/1.3 var(--mono);letter-spacing:.13em}.kicker i,.arthead i,.powerDot{background:#aef590;display:inline-block;width:7px;height:7px;border-radius:50%;box-shadow:0 0 10px #bdfbaa95;margin-right:7px}.hero h1{font-size:clamp(34px,5.3vw,72px);letter-spacing:-.08em;line-height:1.13;font-weight:850;margin:16px 0}.hero h1 em{color:var(--accent);font-style:normal}.hero p{max-width:480px;font-size:15px;color:var(--soft)}.heroLinks{display:flex;gap:11px;margin-top:24px}.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #415c57;border-radius:999px;padding:7px 13px;min-height:38px;white-space:nowrap;color:var(--fg);background:none;font-size:13px;font-weight:650}.pill.primary{background:var(--accent);color:#172320;border-color:transparent;padding-inline:15px}.pill:hover{filter:brightness(1.16);border-color:var(--cyan)}.pill b{font-size:10px}.displayArt{border:1px solid #466751;border-radius:17px;background:linear-gradient(116deg,#284136,#15291f 61%,#0d231d);box-shadow:0 19px 48px #0006,inset 0 0 0 7px #0d211b80;min-width:0;position:relative;padding:30px 27px 24px}.arthead,.artfoot{display:flex;justify-content:space-between;color:#b2c7ae;font:700 10px/1.3 var(--mono);letter-spacing:.09em;gap:5px}.arthead i{margin:0 0 0 3px;width:5px;height:5px}.signal{width:100%;height:auto;display:block;margin:22px 0}.bolt{width:8px;height:8px;border:1px solid #8d9776;background:#424f41;position:absolute;border-radius:50%;display:grid;place-items:center}.bolt:before{content:"";height:1px;width:5px;background:#afb49a;transform:rotate(-38deg)}.bolt.t{top:11px;left:11px}.bolt.b{bottom:11px;left:11px}.bolt.c{top:11px;right:11px}.bolt.d{bottom:11px;right:11px}
 .section{padding:38px 0 48px;border-top:1px solid #395451;scroll-margin-top:16px}.sectionhead{margin-bottom:20px}.sectionhead h2{font-size:clamp(26px,3.3vw,42px);line-height:1.2;margin:8px 0;font-weight:800;letter-spacing:-.045em}.sectionhead p{color:var(--soft);max-width:710px}.listenbox{border:1px solid var(--line);background:#101f21;border-radius:17px;padding:16px}.transport{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.listenbtn{position:relative;text-align:left;padding:13px 44px 13px 13px;min-height:91px;color:var(--fg);border:1px solid var(--line);background:#172a2a;border-radius:10px;display:grid;gap:2px}.listenbtn:hover,.listenbtn.playing{border-color:var(--cyan);background:#203c37}.listenbtn.accent{background:#293a2d;color:#eef9d4}.listenbtn.accent.playing,.listenbtn.accent:hover{border-color:var(--accent);background:#354d37}.listenbtn span{font:700 11px var(--mono);color:var(--cyan)}.listenbtn strong{font-size:17px}.listenbtn small{color:var(--soft);font-size:11px}.listenbtn i{position:absolute;right:11px;top:31px;width:28px;height:28px;border:1px solid #63827a;border-radius:100%;display:grid;place-items:center;font:11px var(--sans);padding-left:1px}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}.tools label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--soft)}input[type=range]{accent-color:var(--accent);width:96px}.tools .volume{margin-left:auto}.tools .pill{min-height:32px;padding:4px 10px}.tools output{min-width:27px}.plot{display:grid;gap:6px;min-width:0}.lane{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px;margin:5px 0;color:var(--soft);font-size:12px}.rail,.minitrack{height:46px;position:relative;overflow:hidden;border-radius:6px;background:repeating-linear-gradient(90deg,#193132 0,#193132 1px,#122628 1px,#122628 9%);border:1px solid #2a4645}.lane em{font-style:normal}.noteMark{position:absolute;min-width:2px;height:5px;border-radius:2px;background:var(--cyan);opacity:.78}.lane[data-lane=raw] .noteMark{background:var(--orange)} .lane[data-lane=quant] .noteMark{background:var(--accent)}.playbar{position:absolute;top:0;bottom:0;width:1px;background:#fbfff3;opacity:0;pointer-events:none}.playing .playbar{opacity:.85}.footline{margin-top:9px;display:flex;gap:10px;justify-content:space-between;color:var(--soft);font-size:12px}#clockReadout{white-space:nowrap;font-family:var(--mono)}
 .workbench{display:grid;grid-template-columns:1.68fr 1fr;gap:18px}.pcb{border:1px solid #4d7761;border-radius:15px;background:repeating-linear-gradient(0deg,transparent 0,transparent 13px,#6190750f 13px,#6190750f 14px),linear-gradient(110deg,#204a38,#122d25);box-shadow:0 14px 36px #0007,inset 0 0 0 6px #213426;padding:18px;min-width:0}.pcbTitle{display:flex;justify-content:space-between;align-items:center;font:750 13px var(--mono);letter-spacing:.03em;color:#e8e7c8;border-bottom:1px solid #75946a64;padding-bottom:11px;gap:6px}.pcbTitle small{font:700 10px var(--mono);white-space:nowrap}.plus{color:var(--accent)}.powerDot{width:6px;height:6px;margin:0 0 1px 5px}.powerDot.off{background:#6f7f68;box-shadow:none}.pcbMain{display:grid;grid-template-columns: .8fr 1.2fr;gap:18px;margin:16px 0}.logic{display:grid;gap:13px;min-width:0;place-content:start stretch}.gauge{display:flex;gap:10px;background:#141718;border:1px solid #56715b;border-radius:7px;padding:7px 12px;justify-content:center}.gauge output{display:block;color:#fe9f76;font:800 30px var(--mono);text-shadow:0 0 6px #fd8d62a0;margin:0 2px}.chip{margin:0 auto;background:#101a19;border:1px solid #578379;border-radius:6px;width:100%;min-height:48px;display:grid;place-content:center;text-align:center;line-height:1.08;color:#c5d3b9;box-shadow:4px 4px 0 #071c16}.chip b{font:850 21px var(--mono);color:var(--accent)}.chip span{font:10px var(--mono)}.ledbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.ledbar span{height:7px;background:#77846852;border-radius:2px}.ledbar span.on{background:#d8fa8b;box-shadow:0 0 9px #deff9480}.ledbar span:last-child.on{background:#ffa26f;box-shadow:0 0 9px #ffa26fa0}.switches{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}.switches label{position:relative;cursor:pointer;color:#e3ead1;display:grid;justify-items:center;gap:3px;min-width:0;font:10px var(--mono)}.switches input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;z-index:2;cursor:pointer}.switches input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}.switches label span{position:relative;height:23px;width:15px;border:1px solid #637673;border-radius:3px;background:#1b2b2b}.switches label span:after{content:"";position:absolute;top:10px;left:2px;width:9px;height:8px;background:#a6aaa0;border-radius:2px}.switches input:checked+span:after{top:3px;background:var(--accent)}.piano{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}.piano button{min-height:46px;border:1px solid #658273;border-radius:7px;background:linear-gradient(#e7e9d8,#b4c9b9);color:#152522;box-shadow:0 3px 0 #092019;display:grid;place-content:center;line-height:1.1;gap:2px;padding:3px;touch-action:none}.piano button:hover{filter:brightness(1.08)}.piano button.active{background:var(--accent);box-shadow:0 0 12px #e0fabc85;transform:translateY(2px)}.piano button strong{font:800 13px var(--mono)}.piano button small{font:650 9px var(--mono);opacity:.76}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.actions button{border:1px solid #719787;background:#122824;color:var(--fg);border-radius:6px;min-height:39px;padding:4px;font-size:11px;white-space:nowrap}.actions button:hover,.actions button.engaged{background:#364e37;color:var(--accent)}.actions b{display:block;font:700 9px var(--mono);color:var(--cyan)}
@@ -26,6 +26,9 @@
 .intro h2{font-size:clamp(23px,3vw,35px);line-height:1.2;letter-spacing:-.04em;margin-top:8px}.intro p{color:var(--soft);max-width:680px}.intro p+p{margin-top:9px}.intro b{color:var(--fg)}
 #spectrumSourceDetail{margin-top:5px}
 @media(max-width:660px){.intro{grid-template-columns:1fr;gap:10px;padding:14px 0 29px}}
+
+[hidden]{display:none!important}.heroV4{min-height:325px;gap:36px;padding:43px 0 38px;grid-template-columns:1.08fr .92fr}.heroV4 h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.055em}.heroDiagram{background:#132726;border:1px solid #365955;border-radius:15px;padding:20px 23px}.heroDiagram h2{font-size:clamp(17px,2.3vw,24px);margin:6px 0 13px}.heroDiagram p{margin:11px 0 0;color:var(--soft);font-size:13px}.heroDiagram b{color:var(--fg)}.pulseDiagram{display:grid;grid-template-columns:11fr 5fr;gap:6px 0}.pulseHold,.pulseRest{padding:9px 5px;text-align:center;font-size:12px;min-width:0}.pulseHold{background:#32564a;color:#dbfbac;border:1px solid #7bb491;border-radius:5px 0 0 5px}.pulseRest{background:#172c2a;border:1px dashed #7c9d90;border-radius:0 5px 5px 0;color:#bbcfc8}.pulseBracket{grid-column:1/-1;border:1px solid #62928a;border-top:0;padding:4px 0;text-align:center;color:var(--cyan);font-size:12px}.listenPrompt{border-left:2px solid #689889;color:var(--soft);padding-left:10px;margin:12px 0 9px;font-size:13px}.listenPrompt b,.guide h4{color:var(--fg)}.nextQuestion{font-size:14px;margin-top:14px;color:var(--soft)}.nextQuestion a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.metricRow{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:12px 0}.metricSwitch{display:flex;gap:3px;border:1px solid #49665e;padding:3px;border-radius:8px;width:max-content;max-width:100%}.metricSwitch button{border:0;border-radius:5px;background:none;color:var(--soft);padding:7px 10px;white-space:nowrap;font-size:13px}.metricSwitch button[aria-pressed=true]{background:#38574a;color:#e4fac0;font-weight:700}.metricRow p{margin:0}.chartStory{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,24%);gap:16px;align-items:start}.chartCard{min-width:0}.guide{border-top:2px solid #5c8a76;padding:7px 0 0;color:var(--soft);font-size:13px}.guide h4,.guide p{margin:0 0 8px}.guide h4{font-size:15px}.method{display:grid;grid-template-columns:minmax(170px,30%) 1fr;gap:18px 34px;margin:25px 0 0;padding-top:22px;border-top:1px solid var(--line)}.method h3{font-size:clamp(22px,2.6vw,31px);line-height:1.2;margin-top:7px}.methodText p{margin-bottom:9px;color:var(--soft)}.methodText b{color:var(--fg)}.techDetails{margin-top:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}.techDetails summary{color:var(--cyan);cursor:pointer}.techDetails p{margin:8px 0 0}.projectNote{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 20px;color:var(--soft);font-size:13px}
+@media(max-width:700px){.heroV4,.chartStory,.method{grid-template-columns:1fr;gap:14px}.heroV4{padding:28px 0 24px}.heroV4 h1 br{display:none}.heroDiagram{padding:13px}.chartStory .guide{grid-row:1;border-top:0;border-left:2px solid #5c8a76;padding:0 0 0 9px}.guide p:last-child{margin-bottom:0}.metricSwitch button{padding-inline:7px}.heroDiagram p{font-size:12px}.method{margin-top:14px}}
 
 /* STEP-Baseboard v2.1. The physical parts are decorative and never intercept input. */
 .workbench .pcb {
@@ -266,15 +269,42 @@
 .kexpCurveKey{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 6px 3px;color:#bacbc0;font-size:10px}
 .kexpLineKey::before{content:"";display:inline-block;width:12px;border-top:2px solid #75dec6;vertical-align:middle;margin-right:4px}
 .kexpLineKey.guarded::before{border-color:#f0b47d;border-top-style:dashed}
+
+.kexpSnapshot{margin:7px 0;padding:7px 9px;border:1px solid #53624b;border-radius:6px;background:#25352c;color:#dcecce;font-size:12px;line-height:1.55}.kexpSnapshot b{color:#f1f5d9}
+
+#spectrumChart rect[role=button]{cursor:pointer;outline:none}#spectrumChart rect[role=button]:focus-visible,#spectrumChart rect[role=button]:hover{stroke:#fff;stroke-width:2}
+
+.kexpDetail{margin:11px 0 0;border-top:1px solid var(--line);padding-top:6px}.kexpDetail summary{cursor:pointer;font-size:13px;color:var(--cyan);padding:4px 0}.kexpDetail .kexpTable{margin-top:7px}
 </style></head>
-<body><header class="top"><a class="brand" href="#top"><span>SW<span>3</span></span> <small>节奏实验台</small></a><nav aria-label="页内导航"><a href="#listen">试听</a><a href="#board">弹琴</a><a href="#how">算法</a></nav><a class="toprepo" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/deliverables/SW3-M5-board-accepted.zip" target="_blank" rel="noopener">工程 ↗</a></header>
-<main id="top"><section class="hero shell" aria-labelledby="title" data-edition="pages-v3"><div class="heroCopy"><div class="kicker"><i></i> FPGA 电子琴 / 交互实验</div><h1 id="title">同一首歌，<br><em>三种节奏。</em></h1><p>同样长的两个音，手弹出来可能是 285 和 328 毫秒。隔壁还有一个 610 毫秒的长音。电子琴只见到这些数字，能不能自己分清：哪些只是按得不准，哪些本来就该更长？</p><div class="heroLinks"><a href="#listen" class="pill primary"><b>▶</b> 开始试听</a><a href="#board" class="pill ghost">直接去弹琴 ↓</a></div></div><div class="displayArt" aria-hidden="true"><span class="bolt t"></span><span class="bolt b"></span><span class="bolt c"></span><span class="bolt d"></span><div class="arthead"><span>CH. 03</span><span>ONSET MONITOR <i></i></span></div><svg class="signal" viewBox="0 0 414 128" fill="none"><defs><pattern id="g" width="20" height="16" patternUnits="userSpaceOnUse"><path d="M20 0H0V16" stroke="#5c916d" stroke-opacity=".22"/></pattern><linearGradient id="sig" x2="1" y2="0"><stop stop-color="#2a936a"/><stop offset="1" stop-color="#d6fc8c"/></linearGradient></defs><rect width="414" height="128" fill="url(#g)"/><path d="M0 70h414" stroke="#728b69" stroke-opacity=".4" stroke-dasharray="3 6"/><path d="M7 70H19V39H35V93H51V57H67V70H89V39H105V93H121V57H137V70H163V39H179V93H195V57H211V70H233V39H249V93H265V57H281V70H306V39H322V93H338V57H354V70H368V39H384V93H400V70H414" stroke="url(#sig)" stroke-width="2.6"/></svg><div class="artfoot"><span>STEP-BASEBOARD</span><span>12 MHz · MachXO2</span></div></div></section>
-<section class="intro shell" aria-labelledby="introTitle"><div><span class="index">THE PROBLEM / 从时间到节奏</span><h2 id="introTitle">该把哪些数当成同一个拍？</h2></div><div><p>这台 FPGA 电子琴可以录下每个键按了多久、松开后隔了多久。SW2 逐个照播；打开 SW3，音高和顺序不变，板子从这段录音实际出现的时间里，找少数几个反复出现的时值。</p><p><b>数学上：</b>把近似连续的一串起音间隔，映射到少数几个自己选出来的离散点。点少，重复拍听起来更齐；点太少，故意弹出的长短区别也会消失。下面先用耳朵做一次比较，再看算法为什么选那几个点。</p></div></section>
-<section id="listen" class="shell section"><div class="sectionhead"><span class="index">01 / LISTEN</span><h2>同一段旋律，来回切着听</h2><p>《小星星》是板载原曲。另两首是浏览器编排，短拍约 0.32 秒，也刻意给松键留了空隙。SW3 处理的是第二轨的同一份输入。</p></div>
+<body><header class="top"><a class="brand" href="#top"><span>SW<span>3</span></span> <small>节奏实验台</small></a><nav aria-label="页内导航"><a href="#listen">试听</a><a href="#how">分析</a><a href="#board">录音</a></nav><a class="toprepo" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/deliverables/SW3-M5-board-accepted.zip" target="_blank" rel="noopener">工程 ↗</a></header>
+<main id="top"><section class="hero heroV4 shell" aria-labelledby="title" data-edition="pages-v4">
+<div class="heroCopy"><div class="kicker"><i></i> 硬件描述语言实验五 · STEP-Baseboard</div>
+<h1 id="title">FPGA 电子琴的<br><em>节奏量化</em></h1>
+<p>电子琴能录下音高、按住多久和何时按下下一音。SW2 照着录音回放；SW3 保留音高和顺序，从一串有抖动的时间里找出少量重复的时值，让本来相同的拍子更齐。</p>
+<div class="heroLinks"><a href="#listen" class="pill primary"><b>▶</b> 听前后对比</a><a href="#board" class="pill ghost">录一段自己的</a></div></div>
+<div class="heroDiagram"><span class="index">一个音的两种计时</span>
+<h2>按下多久？离下一音多久？</h2>
+<div class="pulseDiagram" role="img" aria-label="按住 220 毫秒，松手后空档 100 毫秒；两次按下相距 320 毫秒">
+<div class="pulseHold">按住 220 ms</div><div class="pulseRest">空档 100 ms</div><span class="pulseBracket">起音间隔（IOI）＝ 320 ms</span></div>
+<p>按住时间决定这个音响多久；IOI 决定下一音什么时候响。<b>SW3 用 IOI 找档位</b>，再把修正分给按住和空档。</p></div></section>
+<section id="listen" class="shell section"><div class="sectionhead"><span class="index">01 / LISTEN</span><h2>同一段旋律，来回切着听</h2><p>先听「模拟手弹」，再切「SW3 整理后」。试着找出：本来该等长的几拍有没有变齐？长音还是不是长音？</p></div>
 <div class="listenbox"><div class="songbar"><label>曲目 <select id="songs"><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select></label><span id="songOrigin" class="origin">M5 板载原曲</span></div><div class="transport"><button type="button" class="listenbtn" data-track="clean"><span>01</span><strong id="cleanName">板载原曲</strong><small id="cleanDetail">固化在 FPGA 里的节奏</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn" data-track="raw"><span>02</span><strong>模拟手弹</strong><small>音高相同，按下和松手有偏差</small><i aria-hidden="true">▶</i></button><button type="button" class="listenbtn accent" data-track="quant"><span>03</span><strong>SW3 整理后</strong><small>同一份录音重新回放</small><i aria-hidden="true">▶</i></button></div>
 <div class="tools"><label>手弹误差 <input id="strength" type="range" min="0.05" max="0.25" value="0.16" step="0.01"><output id="strengthValue" for="strength">0.16</output></label><button type="button" class="pill ghost" id="shuffle">重新模拟手弹</button><button type="button" class="pill ghost" id="stop">停止</button><label class="volume">音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
-<div class="plot" id="plot" aria-label="三个同尺度音轨"><div id="lanes"></div></div><div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>时间从左到右，共用同一尺度</span></div><div class="footline"><span id="compareStatus" aria-live="polite">载入板载曲谱…</span><span id="clockReadout">0.00 s</span></div><div class="inspect"><div><span class="index">看一个音</span><div class="inspectnav"><button type="button" id="notePrev" aria-label="前一个音">←</button><output id="notePick"></output><button type="button" id="noteNext" aria-label="后一个音">→</button></div></div><div class="measures" id="measures" aria-live="polite"></div></div></div></section>
-<section id="board" class="shell section"><div class="sectionhead"><span class="index">02 / PLAY</span><h2>现在，换你来弹</h2><p>试着按同一节奏弹几下。录一遍，再切 SW2 / SW3，用同一段录音比较三种回放。</p></div>
+<div class="listenPrompt"><b>看时间轴：</b>三行从同一时刻开始。厚条是按住，细条是空档；相邻两根厚条的左沿之差就是 IOI。</div><div class="plot" id="plot" aria-label="三个同尺度音轨"><div id="lanes"></div></div><div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>时间从左到右，共用同一尺度</span></div><div class="footline"><span id="compareStatus" aria-live="polite">载入板载曲谱…</span><span id="clockReadout">0.00 s</span></div><div class="inspect"><div><span class="index">看一个音</span><div class="inspectnav"><button type="button" id="notePrev" aria-label="前一个音">←</button><output id="notePick"></output><button type="button" id="noteNext" aria-label="后一个音">→</button></div></div><div class="measures" id="measures" aria-live="polite"></div></div><p class="nextQuestion">第二轨是自动生成的有偏差演奏。<a id="analyzeSample" href="#how">拿这段模拟手弹看分档 ↓</a></p></div></section>
+<section id="how" class="shell section read" aria-labelledby="howTitle"><div class="sectionhead"><span class="index">02 / 看分档</span><h2 id="howTitle">从时间分布到节奏档位</h2><p>如果时间集中在 150 和 220 ms 两带，取两个代表值就保住了长短。把它们全并成一档，虽然整齐，却变成了另一种节奏。</p></div>
+<div id="fitSpectrum" class="listenbox spectrum">
+<div class="comparisonHead"><div><span class="index" id="activeMeasure">起音间隔 IOI</span><h3 id="distributionTitle">每个间隔往哪一档靠？</h3><p id="spectrumSourceDetail" class="hint"></p></div><div class="takeActions"><label>数据 <select id="spectrumSource"><option value="lesson">教学例：短拍和长拍</option><option value="sample">试听区的模拟手弹</option><option value="take" disabled>我的录音（暂未录制）</option></select></label><label>横轴 <select id="spectrumScale"><option value="ratio">比例</option><option value="linear">线性</option></select></label></div></div>
+<div class="metricRow"><div class="metricSwitch" role="group" aria-label="切换两张图的时间指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔（IOI）</button><button type="button" data-metric="hold" aria-pressed="false">按下时间（Hold）</button></div><p class="hint" id="metricHint">两次按下之间的时间，就是按住加空档。两张图一起切换。</p></div>
+<div class="chartStory"><div class="chartCard"><div id="spectrumChart"></div><div id="spectrumGroups" class="groupLegend"></div><output id="spectrumInfo" aria-live="polite"></output></div>
+<aside class="guide" id="chartGuide"><h4>怎么看这张图</h4><p id="chartRead">上排是一颗颗原始值。实心点的连线指向目标档位，色带只圈出本段归到该档的原始值。</p><p id="chartGuard">空心点没有吸附，原样保留；别用「是否落在色带内」判断。点开它就能看到原因和回放值。</p></aside></div>
+<div id="kExplorer"></div></div>
+<div class="method"><div><span class="index">分组方法</span><h3>先拟合，再决定值不值得拆</h3></div><div class="methodText">
+<p><b>先排队。</b> 把一段录音的 IOI 从小到大排，连在一起的一组用几何平均值代表。用对数算误差，是为了把 150→165 ms 和 300→330 ms 都看作同样的 10% 偏差。</p>
+<p><b>再试分几组。</b> 给定 K，动态规划逐一试最后一刀切在哪里：前面已经分好的最小误差，加上最后一组的误差。这样就能找出 K 档下最合适的切分。上面的曲线可以直接点开各个 K。</p>
+<p><b>最后回到音符。</b> 固件只接受间隙够清楚、误差降得也够多的拆分。没有够好的多档切分时，再试用单一中位数。遇到很长的停顿，或者匹配某一档会让某个音的间隔改动太大，就保留原来那一音。</p>
+<details class="techDetails"><summary>展开工程细节：选档、定点和回填</summary><p>设 C(i,j) 为排序后第 i 到 j 个 log₂(IOI) 的组内平方误差，D(k,j) = minᵢ [D(k−1,i) + C(i+1,j)]。固件用 Q16 定点数；判断多档时比较边界间隙，以及 k 档误差是否低于连接 E₁ 与参考档的误差 的基准线。参考最多五档，实际最多保留四档。按住与空档的改变量约按 75:25 分配，另有上下限；原来没有空档的音不凭空添空档。下一个起音不存在的尾音不参加 IOI 拟合。</p></details>
+<p class="nextQuestion">看懂两档之后，可以<a href="#board">录一段自己的来验证 ↓</a></p></div></div></section>
+<section id="board" class="shell section"><div class="sectionhead"><span class="index">03 / 录一段</span><h2>试试你自己弹的节奏</h2><p>录下几拍等长的，再故意留一两个长拍。听完前后对比，再看算法有没有把你想保留的长短识别出来。</p></div>
 <div class="workbench"><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>M5</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1</b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2</b></label><label><input type="checkbox" id="sw3"><span></span><b>SW3</b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
 <div class="actions"><button type="button" id="preset"><b>KEY1</b> 小星星</button><button type="button" id="record"><b>KEY2</b> 录音</button><button type="button" id="replay"><b>KEY3</b> 回放</button><button type="button" id="reset"><b>KEY4</b> 清空</button></div></div>
 <div class="panel"><div class="index">SESSION / 录音台</div><p id="modeLabel" class="modelabel">原样回放</p><p id="session" aria-live="polite">待机。可以用鼠标、触屏或键盘弹奏。</p><div class="count"><output id="takeCount">0</output><small>个音<br>当前录音</small></div><div id="takeLane" class="minitrack" aria-label="录音时间线"></div><div class="quick"><button id="loadDemo" type="button" class="pill ghost">把试听区的模拟手弹载入琴板</button><button id="importTake" type="button" class="pill ghost">导入录音 JSON</button><input id="takeFile" type="file" accept=".json,application/json" hidden><button id="exportTake" type="button" class="pill ghost">导出录音 JSON</button></div><p class="hint">先按 KEY2，弹完再按 KEY2。SW2 关＝固定节奏；SW2 开＋SW3 关＝原样；两者都开＝SW3。KEY3 随时停止回放。</p></div></div>
@@ -282,22 +312,12 @@
 <div class="keyHelp"><button id="focusKeys" type="button" class="pill ghost">⌨ 进入键盘演奏</button><div><span>音符：</span><kbd>1 2 3 4</kbd> <kbd>Q W E R</kbd> <kbd>A S D F</kbd> <kbd>Z X C V</kbd><br><span>操作：</span><kbd>空格</kbd> 录／停录 <kbd>Enter</kbd> 播／停播 <kbd>Esc</kbd> 停止</div></div>
 <p class="hint below">录的是按键时间，不用麦克风。KEY1 始终是实板原有的《小星星》；试听区切换曲目不会改写板载预设。虚拟板复现常用交互，非逐周期电路仿真。</p>
 <div id="takeCompare" class="listenbox takecompare">
-<div class="comparisonHead"><div><span class="index" id="takeOrigin">TAKE / 当前录音</span><h3>同一次演奏的原始与重整</h3></div><div class="takeActions"><button id="takePlayRaw" type="button" class="pill ghost" disabled aria-pressed="false">▶ 原始</button><button id="takePlayFit" type="button" class="pill primary" disabled aria-pressed="false">▶ SW3 重整</button></div></div>
+<div class="comparisonHead"><div><span class="index" id="takeOrigin">TAKE / 当前录音</span><h3>同一次演奏的原始与重整</h3></div><div class="takeActions"><button id="takePlayRaw" type="button" class="pill ghost" disabled aria-pressed="false">▶ 原始</button><button id="takePlayFit" type="button" class="pill primary" disabled aria-pressed="false">▶ SW3 重整</button><a id="analyzeTake" class="pill ghost" href="#how" hidden>分析这段录音 ↑</a></div></div>
 <p id="takeCompareHint" class="hint">录音结束后出现双轨；也可以导入此前导出的 JSON，或载入试听区的模拟手弹。录音只在当前页面处理，不上传。</p>
 <div id="takeTracks" class="takeTracks" aria-label="同一时间尺度的原始与重整录音"></div>
 <div class="legend"><span><i class="chipHold"></i>发声</span><span><i class="chipRest"></i>停顿</span><span>两轨从 0 开始，共用毫秒刻度；竖线随试听移动。</span></div>
 </div></section>
-<section id="how" class="shell section read"><div class="sectionhead"><span class="index">03 / HOW IT WORKS</span><h2>从一串时间，到几个档位</h2><p>弹琴时，先出现的是一堆不整齐的数。哪些数应当相等？先看看这段录音自己给了什么线索。</p></div>
-
-<div id="fitSpectrum" class="listenbox spectrum"><div class="comparisonHead"><div><span class="index">IOI MAP / 起音间隔分布</span><h3>原来散在哪，最后并到哪</h3><p id="spectrumSourceDetail" class="hint"></p></div><div class="takeActions"><label>数据 <select id="spectrumSource"><option value="lesson">教学例：明显有长短两档</option><option value="sample">试听区的模拟手弹</option><option value="take" disabled>我的录音（暂未录制）</option></select></label><label>刻度 <select id="spectrumScale"><option value="ratio">比例</option><option value="linear">线性</option></select></label></div></div>
-<p class="hint">上面是每次的原始起音间隔（按住＋空档），下面是 M5 实际选出的档位。色带只覆盖<strong>本段实际分到该档的输入</strong>，不代表固定阈值。可点散点看单个音的去向。</p><div id="spectrumChart"></div><div id="spectrumGroups" class="groupLegend"></div><output id="spectrumInfo" aria-live="polite"></output><div id="kExplorer"></div></div>
-<div class="techCopy">
-<article><div class="index">01 / INSPIRATION</div><h3>不要先规定一个节拍器</h3><p>假如同一串音里有 177、183、186 ms，人很容易听成同一种长度。但如果下一串集中在 232、240、248 ms，把两串都往同一档拉，反而会抹去长短区别。我们想让键盘从这一段录音里找出几种常用时值，而不先给它 BPM 或标准谱。用<strong>相邻起音间隔</strong>，而不是单看按住多久，是因为按住 182 ms、空 54 ms，和按住 200 ms、空 36 ms，都让下一个音在 236 ms 到达。</p></article>
-<article><div class="index">02 / DYNAMIC PROGRAMMING</div><h3>排序以后，用动态规划找分界</h3><p>对可归档的间隔取 <b>x = log₂(IOI)</b>，再排序。这样 200→220 与 400→440 是相同的相对误差。假定第 i 到第 j 个数同属一档，用该组对数均值 μ 做代表；回到毫秒域就是几何平均。组的代价是 <b>C(i,j)=Σ(x−μ)²</b>。前缀和能快速求出任意连续组的这项代价。</p><div class="formula" aria-label="动态规划递推">D(k,j) = min<sub>k−1 ≤ i &lt; j</sub> { D(k−1,i) + C(i+1,j) }</div><p>D(k,j) 表示「前 j 个数据恰好分 k 档的最低代价」。枚举最后一条分界，回溯便得到一套候选分组。板上用 <b>Q16 定点对数</b>执行；网页使用验收版同一份定点量化程序，而不是另写一套四舍五入。</p></article>
-<article><div class="index">03 / MODEL SELECTION</div><h3>误差小，不一定值得多开一档</h3><p>档越多，最低误差总不会变大。M5 先要求候选边界具有足够的间隙：约 20% 的相对分离只是其中一道检查，还要结合簇内间距和计时不确定度。把 1 档误差 E₁ 到参考档数 K 的误差 E<sub>K</sub> 连成一条直线。若 k 档的 E<sub>k</sub> 没压到这条线下面，就不值得多开一档。固件用 K≤5 作参照，不把 K 本身当候选；比较通过检查的中间档数，最后最多保留四档。没找到可信的多档时，还会在保护条件允许时试单一中位数。上面的色带显示这段实际分配，不是把某个百分比画成硬门槛。</p></article>
-<article><div class="index">04 / RETURN TO TIME</div><h3>档位并不等于最终每个音的长度</h3><p>找到档位之后，要按原来的音序回填。原本休止至少 500 ms、又至少是该音按住时间两倍的长停顿，先排除。单音修正如果超过约 28%，只保护这一音。对于有空档的音，起音间隔的改变量大致按 75:25 分给按住与空档，另有上下限；没有空档的音不会被凭空插入静音，尾音也不参与相邻起音分档。</p></article>
-</div>
-<div class="proof"><div><h3>哪些是真实的？</h3><p id="proofText">所有声音均由网页合成；《小星星》的原曲时值、音高来自 M5 RTL，其他曲目及手弹误差不是板端录音。实际按键的采样和声音包络由浏览器提供。网页解析的是同一份 M5 固件指令。对照验证包含 666 个原有 VHDL 测试向量及 128 个 Python 参考用例。真实 FPGA 已完成实板验收，但网页音频不是现场录音。</p></div><a class="pill ghost" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/docs/SW3_M5_BASELINE.md" target="_blank" rel="noopener">看工程与验收 ↗</a></div></section></main>
+<section class="shell projectNote"><p>基于实验五在 STEP-Baseboard 上验收的 M5 版本。网页声音为合成，录音文件由本页面读取，不上传。</p><a class="pill ghost" href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/main/docs/SW3_M5_BASELINE.md" target="_blank" rel="noopener">工程与验收记录 ↗</a></section></main>
 <footer class="shell footer"><span>SW3 节奏量化 / Lab 5</span><a href="#top">回到顶部 ↑</a></footer>
 <script>// Generated from the manifest-verified M5 RTL. No noisy demo data here.
 // Numeric key IDs are RTL pitches (1..16); 0 means silence, not a score entry.
@@ -1110,7 +1130,11 @@ window.SW3_BOARD ={
 const $=id=>document.getElementById(id);
 const colors=['#a5ef98','#68dbc5','#edc88b','#c8b0ef','#e39f91'];
 const svgNS='http://www.w3.org/2000/svg';
-const stats={moved:'已调整','already-at-center':'已在档位','movement-limit':'超过改单音上限，保留','long-rest':'长停顿，保护','minimum-articulation':'发声边界，保留','ramp-protected':'渐快／渐慢，保护',steady:'近似等时，保持',insufficient:'数据不足，保持',invalid:'录音不符合拟合输入',unmapped:'未分配档位'};
+const stats={moved:'已调整','already-at-center':'已在档位','movement-limit':'超过改单音上限，保留','long-rest':'长停顿，保护','minimum-articulation':'发声边界，保留','ramp-protected':'渐快／渐慢，保护',steady:'近似等时，保持',insufficient:'数据不足，保持',invalid:'录音不符合拟合输入',unmapped:'未分配档位',
+ 'hold-changed':'随 IOI 校正一起改变',
+ 'hold-same-with-ioi-change':'IOI 变了，但只调整了停顿',
+ 'no-hold-change':'Hold 保持',
+ 'terminal-hold':'末音 Hold，原时长保留'};
 const modes={'single-tier':'采用单一档位','multi-tier':'采用多档','ramp-protected':'逐步变速得到保护',steady:'原值已足够整齐',insufficient:'样本不足',invalid:'本段未进入拟合',empty:'没有相邻起音'};
 const duration=a=>a.reduce((s,e)=>s+e.hold+e.rest,0);
 const dom=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!==undefined)e.textContent=String(x);return e;};
@@ -1146,15 +1170,31 @@ function timeline(container,raw,fit){
  return max;
 }
 function playheads(container,elapsed,max){for(const n of container.querySelectorAll('.timeCursor')){n.style.left=pc(Math.min(max,Math.max(0,elapsed)),max||1);n.classList.toggle('visible',elapsed>=0);}}
+const protectedStatus=new Set(['movement-limit','long-rest','minimum-articulation','ramp-protected','invalid']);
+function holdTrace(events,fit,trace){
+ const a=fit?.events?.length===events.length?fit:window.SW3M5.quantize(events);
+ const t=trace?.exact===true?trace:window.SW3Trace.analyze(events,a);
+ const by=new Map((t.points||[]).map(q=>[q.index,q]));
+ return {exact:t.exact===true,metric:'hold',strategy:t.strategy,groups:[],points:events.map((e,index)=>{
+   const after=a.events[index].hold,p=by.get(index),terminal=index+1===events.length;
+   const status=terminal?'terminal-hold':protectedStatus.has(p?.status)?p.status:
+     after!==e.hold?'hold-changed':p?.after!==p?.raw?'hold-same-with-ioi-change':'no-hold-change';
+   return {index,raw:e.hold,after,center:null,groupIndex:null,status,
+     ioiRaw:p?.raw??null,ioiAfter:p?.after??null,ioiStatus:p?.status??null};
+ })};
+}
 function spectrum(box,legend,info,trace,scale){
  box.replaceChildren();legend.replaceChildren();info.textContent='';
  const teaching=trace?.exact===false&&String(trace?.strategy||'').startsWith('teaching-');
- const provenance=trace?.exact===true?'M5 固件实际决策 · 原指令复现':teaching?'教学试算 · '+(trace.source||'不用于播放')+'（不用于播放）':'起音间隔 · 未取到固件轨迹';
+ const hold=trace?.metric==='hold', realHold=hold&&!teaching&&trace?.exact===true;
+ const name=hold?'按下时间':'起音间隔';
+ const provenance=trace?.exact===true?(hold?'M5 实际按下时间 · 不单独分档':'M5 固件实际决策 · 原指令复现'):
+   teaching?'教学试算 · '+name+' · '+(trace.source||'不用于播放')+'（不用于播放）':name+' · 未取到固件轨迹';
  const badge=dom('div','spectrumSource',provenance);
  badge.dataset.source=teaching?'teaching':trace?.exact===true?'m5':'unknown';
  box.appendChild(badge);
  const pts=(trace?.points||[]).filter(p=>Number.isFinite(p.raw)&&p.raw>0&&p.after!==null),g=trace?.groups||[];
- if(!pts.length){box.appendChild(dom('p','','至少录两个音，才有一个可以比较的起音间隔。'));return;}
+ if(!pts.length){box.appendChild(dom('p','',hold?'录下一个音才有按下时间可比较。':'至少录两个音，才有一个可以比较的起音间隔。'));return;}
  const width=Math.max(295,Math.round(box.clientWidth||840)), small=width<550;
  const dim={w:width,h:small?168:210,left:small?29:55,right:width-(small?17:32),top:13,base:small?131:168};
  const topY=small?37:43, bottom=small?101:130;
@@ -1167,7 +1207,7 @@ function spectrum(box,legend,info,trace,scale){
  lo-=pad;hi+=pad;if(!ratio)lo=Math.max(0,lo);
  const x=v=>dim.left+(dim.right-dim.left)*(map(Math.max(.01,v))-lo)/(hi-lo);
  const line=(x1,y1,x2,y2,attrs)=>svg('line',{x1,y1,x2,y2,...attrs});
- const fig=svg('svg',{viewBox:'0 0 '+width+' '+dim.h,role:'group','aria-label':provenance+'。'+(ratio?'比例刻度':'线性刻度')+'。上方输入起音间隔分布，下方档位中心。'});
+ const fig=svg('svg',{viewBox:'0 0 '+width+' '+dim.h,role:'group','aria-label':provenance+'。'+(ratio?'比例刻度':'线性刻度')+(realHold?'。上方原始时长，下方实际时长，方点是末音。':'。上方原始 '+name+'，下方档位中心。')});
  const normal={fill:'#a9c0b8','font-size':small?10:12,'font-family':'Microsoft YaHei,sans-serif'};
  const axisValues=ratio?[25,35,50,70,100,140,200,280,400,560,800,1120,1600,2240,3200,4480,6400,8960,12800,17920,25600].filter(k=>map(k)>=lo&&map(k)<=hi):pickTicks(lo,hi,small?4:7);
  const ticks=axisValues.length>=2?axisValues:[smallest,(smallest+largest)/2,largest].filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>1);
@@ -1181,17 +1221,25 @@ function spectrum(box,legend,info,trace,scale){
  }
  fig.append(line(dim.left,dim.base,dim.right,dim.base,{stroke:'#739188','stroke-width':1}));
  fig.append(line(dim.left,topY+17,dim.right,topY+17,{stroke:'#466664','stroke-width':1,'stroke-dasharray':'3 5'}));
- fig.append(svg('text',{...normal,x:dim.left,y:14},'输入起音间隔（原始）'));
- fig.append(svg('text',{...normal,x:dim.left,y:bottom+10},g.length?(teaching?'教学候选中心':'M5 实际档位中心'):'这段没有选取档位'));
+ fig.append(svg('text',{...normal,x:dim.left,y:14},hold?'原始按下时间（含末音）':'输入起音间隔（原始）'));
+ fig.append(svg('text',{...normal,x:dim.left,y:bottom+10},realHold?'M5 实际输出时长':g.length?(teaching?'教学候选中心':'M5 实际档位中心'):'这段没有选取档位'));
  for(const [i,d] of g.entries()){
    if(!Number.isFinite(d.center)||d.center<=0)continue;
    const col=colors[i%colors.length],a=Number.isFinite(d.min)?x(d.min):x(d.center),b=Number.isFinite(d.max)?x(d.max):x(d.center);
-   if(d.count>0)fig.append(svg('rect',{x:Math.max(dim.left,Math.min(a,b)-2),y:19,width:Math.max(4,Math.abs(b-a)+4),height:topY+21,rx:3,fill:col,'fill-opacity':.15,stroke:col,'stroke-opacity':.33}));
+   if(d.count>0){
+     const hasLimit=d.limitedCount>0, band=(left,right,fill,dash)=>svg('rect',{
+       x:Math.max(dim.left,Math.min(left,right)-2),y:19,width:Math.max(4,Math.abs(right-left)+4),
+       height:topY+21,rx:3,fill:col,'fill-opacity':fill,stroke:col,'stroke-opacity':.45,'stroke-dasharray':dash});
+     fig.append(band(a,b,hasLimit?.07:.15,hasLimit?'3 3':'none'));
+     if(hasLimit&&Number.isFinite(d.appliedMin)&&Number.isFinite(d.appliedMax))
+       fig.append(band(x(d.appliedMin),x(d.appliedMax),.16,'none'));
+   }
    const xx=x(d.center);
    fig.append(line(xx,topY+20,xx,bottom-4,{stroke:col,'stroke-width':1.3,'stroke-dasharray':'2 3','stroke-opacity':.75}));
    fig.append(svg('path',{d:'M'+xx+' '+(bottom-9)+'l6 6 -6 6 -6 -6z',fill:col,stroke:'#101d1f','stroke-width':1}));
    const e=dom('span','', (i+1)+' 档 · '+formatMs(d.center)+' ms'+(d.count?'｜观察覆盖 '+d.min+'–'+d.max+' ms（'+d.count+'）':''));
-   if(d.limitedCount)e.appendChild(document.createTextNode('，'+d.limitedCount+' 音保留原时值'));
+   if(d.limitedCount)e.appendChild(document.createTextNode('，'+d.limitedCount+' 音保留原时值'+
+     (Number.isFinite(d.appliedMin)&&Number.isFinite(d.appliedMax)?'；实收 '+d.appliedMin+'–'+d.appliedMax+' ms':'')));
    if(Number.isFinite(d.lowerExclusive)||Number.isFinite(d.upperInclusive)){
      const l=Number.isFinite(d.lowerExclusive)?d.lowerExclusive:'−∞';
      const u=Number.isFinite(d.upperInclusive)?d.upperInclusive:'＋∞';
@@ -1203,23 +1251,39 @@ function spectrum(box,legend,info,trace,scale){
  const display=(point)=>{
   const reason=teaching&&point.status==='moved'?'教学拟合，不改变播放':(stats[point.status]||'按原始数据比较');
   const center=point.center===null||point.center===undefined?'':('；'+(teaching?'教学候选中心 ':'固件候选档 ')+formatMs(point.center)+' ms');
-  info.textContent='第 '+(point.index+1)+' 音：'+point.raw+' → '+formatMs(point.after)+' ms'+center+'；'+reason+'。';
+  const linked=realHold&&Number.isFinite(point.ioiRaw)&&Number.isFinite(point.ioiAfter)?
+    '；对应 IOI '+point.ioiRaw+' → '+point.ioiAfter+' ms':'';
+  info.textContent='第 '+(point.index+1)+' 音 '+name+'：'+point.raw+' → '+formatMs(point.after)+' ms'+center+linked+'；'+reason+'。';
  };
  for(const [i,a] of pts.entries()){
    const gi=Number.isInteger(a.groupIndex)?g.findIndex(b=>b.index===a.groupIndex):-1;
-   const prot=['movement-limit','long-rest','minimum-articulation','ramp-protected','invalid'].includes(a.status);
+   const prot=protectedStatus.has(a.status),terminal=realHold&&a.status==='terminal-hold';
    const xx=x(a.raw), yy=topY+((i*7)%5-2)*5;
-   const col=gi<0||prot?'#a8b6af':colors[gi%colors.length];
+   const col=terminal?'#e9bd8a':realHold&&a.raw!==a.after?'#75dec6':gi<0||prot?'#a8b6af':colors[gi%colors.length];
+   if(realHold&&Number.isFinite(a.after)&&a.after>0){
+     const endX=x(a.after),endY=bottom-4+((i*2)%3-1)*4;
+     if(a.raw!==a.after)fig.append(line(xx,yy+2,endX,endY,{stroke:col,'stroke-width':1.1,'stroke-opacity':.32}));
+     fig.append(terminal?svg('rect',{x:endX-3,y:endY-3,width:6,height:6,rx:1,fill:col}):
+       svg('circle',{cx:endX,cy:endY,r:small?2.7:3.3,fill:prot?'#233438':col,stroke:col,'stroke-width':1}));
+   }
    if(Number.isFinite(a.center)&&a.center>0&&!prot)fig.append(line(xx,yy+2,x(a.center),bottom-7,{stroke:col,'stroke-width':1,'stroke-opacity':.18}));
-   const q=svg('circle',{cx:xx,cy:yy,r:small?3.45:4.2,fill:prot?'#233438':col,stroke:prot?'#a5bab2':'#102226','stroke-width':1,tabindex:0,role:'button','aria-label':'第 '+(a.index+1)+' 音，'+a.raw+'毫秒'+(teaching?'的候选中心':'重整为')+formatMs(a.after)+'毫秒'});
+   const q=svg(terminal?'rect':'circle',{...(terminal?{x:xx-3.8,y:yy-3.8,width:7.6,height:7.6,rx:1.2}:{cx:xx,cy:yy,r:small?3.45:4.2}),
+     fill:prot?'#233438':col,stroke:prot?'#a5bab2':'#102226','stroke-width':1,tabindex:0,role:'button',
+     'aria-label':'第 '+(a.index+1)+' 音 '+name+'，'+a.raw+'毫秒'+(teaching?'的候选中心':'到')+formatMs(a.after)+'毫秒'+(terminal?'，末音':'')});
    q.append(svg('title',{},a.raw+' → '+formatMs(a.after)+' ms'));q.addEventListener('click',()=>display(a));q.addEventListener('focus',()=>display(a));q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();display(a);}});fig.append(q);
  }
  fig.append(svg('text',{...normal,x:dim.right,y:dim.h-4,'text-anchor':'end'},(ratio?'比例刻度':'线性刻度')+' · ms'));
  box.appendChild(fig);
- info.textContent=teaching?'点按任一输入可看它在所选教学模型中的候选中心。空心点不参与试算，末音没有下一次起音。':
-   (modes[trace?.strategy]||'本段分档')+'。空心点为受保护或被限幅的输入；末音没有下一次起音，不入图。';
+ if(realHold){
+   for(const [label,co] of [['绿色连线 · 按下时间变了','#75dec6'],['空心点 · 保护项（原值保留）','#a8b6af'],['方点 · 末音','#e9bd8a']]){
+     const item=dom('span','',label);item.style.setProperty('--cc',co);legend.append(item);
+   }
+ }
+ info.textContent=realHold?'点按查看前后时长与对应起音间隔。方点是末音，空心点是保护项。':
+   teaching?'点按输入看教学候选中心。'+(hold?'这里包括末音的 Hold。':'空心点不参与试算，末音没有下一次起音。'):
+   (modes[trace?.strategy]||'本段分档')+'。彩色带是观察到的分档范围，不是固定阈值；空心点受保护或限幅。末音没有下一次起音。';
 }
-window.SW3Viz={timeline,playheads,spectrum};
+window.SW3Viz={timeline,playheads,spectrum,holdTrace};
 })();</script><script>(() => {
 'use strict';
 /*
@@ -1247,7 +1311,10 @@ const sv=(name,attrs={},text)=>{
   return el;
 };
 
-function samples(events){
+function samples(events,metric){
+  if(metric==='hold')return events.map((a,index)=>({
+    index,raw:a.hold,status:durationOK(a.hold)&&a.hold>0?null:'invalid'
+  }));
   const output=[];
   for(let i=0;i+1<events.length;i++){
     const a=events[i];
@@ -1324,13 +1391,29 @@ function model(observations, mode){
   return {mode,n,cuts,results};
 }
 
-function compute(events){
+function compute(events,metric="ioi"){
   if(!Array.isArray(events))throw new TypeError('need raw events');
-  const observations=samples(events);
-  return {observations,free:model(observations,'free'),guarded:model(observations,'guarded')};
+  metric=metric==='hold'?'hold':'ioi';
+  const observations=samples(events,metric);
+  return {metric,observations,free:model(observations,'free'),guarded:model(observations,'guarded')};
 }
-function explain(trace, observations){
-  if(!observations.length) return '几乎没有可比较的 IOI，至少需要录下两次起音。';
+function explain(trace, observations,metric='ioi',holdTrace){
+  if(metric==='hold'){
+    if(!observations.length)return '没有按下时间可比较。';
+    if(!holdTrace)return '只给起音间隔选档，不单独给按下时间选档。';
+    const ps=holdTrace.points;
+    const changed=ps.filter(p=>p.status==='hold-changed').length;
+    const stable=ps.filter(p=>p.status==='hold-same-with-ioi-change').length;
+    const paused=ps.filter(p=>p.status==='long-rest').length;
+    const guarded=ps.filter(p=>p.status==='movement-limit'||p.status==='minimum-articulation').length;
+    const ramp=ps.filter(p=>p.status==='ramp-protected').length;
+    return '按下时间不单独分档。'+changed+' / '+ps.length+' 音的按下时间随起音间隔改变'+
+      (stable?'；另有 '+stable+' 音仅改了停顿':'')+
+      (paused?'；'+paused+' 音伴随长停顿保护':'')+
+      (guarded?'；'+guarded+' 音受单音保护':'')+
+      (ramp?'；本段触发渐变保护':'')+'。末音不变。';
+  }
+  if(!observations.length) return '至少两次起音，才能得到一个间隔。';
   if(!trace || trace.exact!==true) return '未取到实际 M5 的跟踪数据；以下试算不代表固件选择。';
   const n=observations.filter(p=>!p.status).length;
   const groups=trace.groups||[];
@@ -1338,16 +1421,16 @@ function explain(trace, observations){
   const centers=groups.map(g=>fmt(g.center)).join(' / ');
   const limits=trace.points.filter(p=>p.status==='movement-limit'||p.status==='minimum-articulation').length;
   const suffix=limits ? ' '+limits+' 个原始 IOI 触发单音保护，未吸附。' : '';
-  if(trace.strategy==='multi-tier')return '固件实际选了 '+groups.length+' 档，中心 '+centers+' ms'+
+  if(trace.strategy==='multi-tier')return '选了 '+groups.length+' 档，中心 '+centers+' ms'+
     (cut.length?'，实际进入下一档的切点 '+cut.join(' / ')+' ms':'')+
-    '。表示存在通过固件分档检查的划分；这里不反推其他 K 各自失败的内部原因。'+suffix;
-  if(trace.strategy==='single-tier')return '固件实际采用单档 '+centers+' ms。'+
-    (n<3?'有效间隔少于 3 个，没走多档搜索。':'没有多档划分通过固件当次选择，转入单档中位数路线。')+suffix;
-  if(trace.strategy==='ramp-protected')return '固件没有选档。可参与间隔的首尾差达到这段的全跨度，触发首尾趋势保护；这不等于判定演奏者一定有意变速。';
-  if(trace.strategy==='steady')return '固件没有选档。有效起音间隔极差小于 2 ms，按录音原来的时间播放。';
-  if(trace.strategy==='insufficient')return '固件没有选档。去除长停顿等不参与项后，不足两个有效间隔可比较。';
-  if(trace.strategy==='invalid')return '固件没有选档。输入触发了录音合法性检查，例如零 Hold 或某段 Hold＋Rest 超过计时上限。';
-  return '固件未选出可显示的档位；现代量化预览仅用于解释可能的划分。';
+    '。'+suffix;
+  if(trace.strategy==='single-tier')return '采用单档 '+centers+' ms。'+
+    (n<3?'有效间隔不到 3 个，未尝试多档。':'多档未通过筛选，用中位数找单档。')+suffix;
+  if(trace.strategy==='ramp-protected')return '未选档。首尾差达到全段跨度，触发渐变保护。';
+  if(trace.strategy==='steady')return '未选档。有效间隔的最大差不到 2 ms。';
+  if(trace.strategy==='insufficient')return '未选档。扣除长停顿等保护项后，有效间隔不到两个。';
+  if(trace.strategy==='invalid')return '未选档。录音的时值超出固件可处理范围。';
+  return '没有实际档位。';
 }
 
 function btn(text, selected, click){
@@ -1357,10 +1440,10 @@ function btn(text, selected, click){
   a.addEventListener('click',click);
   return a;
 }
-function previewTrace(result,observations,mode){
+function previewTrace(result,observations,mode,metric='ioi'){
   const a=new Map(result.assignment.map(p=>[p.index,p]));
   return {
-    exact:false,source:modeLabels[mode]+'试算',
+    exact:false,metric,source:modeLabels[mode]+'试算',
     strategy:'teaching-'+mode,
     groups:result.groups,
     points:observations.map(p=>{
@@ -1435,25 +1518,54 @@ function lossCurve(compare,state,width,onPick){
   wrap.append(key);
   return wrap;
 }
-function render(box,events,trace,scale='log'){
+function inputSummary(compare){
+  const metric=compare.metric==='hold'?'按下时间':'起音间隔';
+  const raw=compare.observations.filter(p=>!p.status).map(p=>p.raw).sort((a,b)=>a-b);
+  const n=raw.length, ng=compare.guarded.cuts;
+  if(!n)return '本次没有可用于 '+metric+' 试算的有效样本。';
+  const largest=raw.reduce((best,r,i)=>i?Math.max(best,(r/raw[i-1]-1)*100):best,0);
+  const opts=compare.guarded.results.filter(x=>x.feasible);
+  const k1=opts[0];
+  const tail=opts.slice(-1)[0];
+  const k2=opts.find(x=>x.k===2);
+  const k3=opts.find(x=>x.k===3);
+  const unrestricted=compare.free.results[1];
+  const show=f=>f.relative.toFixed(1)+'%';
+  let result=n+' 个有效 '+metric+'：'+raw[0]+'–'+raw[n-1]+' ms'+(n>1?'。最大相邻跃升 '+largest.toFixed(1)+'%，达到 20% 的切口 '+ng+' 个。':'。');
+  if(k1)result+=' 有约束的典型偏差：K=1 为 '+show(k1)+
+    (k2?'，K=2 为 '+show(k2):'，K=2 无解')+
+    (k3?'，K=3 为 '+show(k3):'')+'。';
+  if(!k2&&unrestricted.feasible)result+=' 不设条件时可硬分两档（'+show(unrestricted)+'），但达不到本教学约束。';
+  else if(tail&&tail.k>1)result+=' 最多能分 '+tail.k+' 档；分得更多只代表当前样本拟合更细，不等于节奏更好。';
+  const omitted=compare.observations.length-n;
+  if(omitted)result+=' '+omitted+' 项未参与试算。';
+  return result;
+}
+function render(box,events,trace,scale='log',metric='ioi',fitResult){
   if(!box) return null;
-  const compare=compute(events), state=selectedState(box);
+  const compare=compute(events,metric), state=selectedState(box);
+  const hold=compare.metric==='hold';
+  const holdTrace=hold&&events.length&&window.SW3Viz?.holdTrace?window.SW3Viz.holdTrace(events,fitResult,trace):null;
+  const name=hold?'按下时间':'起音间隔';
   function draw(refocus,origin='table'){
     box.replaceChildren();
     const section=$el('section',css);
     section.setAttribute('aria-label','K 等于 1 到 5 的教学对照');
     const head=$el('div','kexpHead');
-    head.append($el('span','kexpBadge','教学试算 · 不控制播放'),$el('h3','','假如强制选 K 档，会怎样？'));
+    head.append($el('span','kexpBadge','教学试算 · 不控制播放'),$el('h3','',name+'：尝试分 1–5 档'));
     section.append(head);
     const why=$el('p','kexpActual');
-    why.append($el('b','','M5 固件实际：'),document.createTextNode(explain(trace,compare.observations)));
+    why.append($el('b','','M5 固件实际：'),document.createTextNode(explain(trace,compare.observations,compare.metric,holdTrace)));
     section.append(why);
     if(!compare.observations.length){
       section.append($el('p','kexpBlank','请从上方选一段示例或录音，再回来对比。'));
       box.append(section);
       return compare;
     }
-    const desc=$el('p','kexpLead','逐个比较 K=1–5：先把有效 IOI 排序，以 log₂(IOI) 的组内平方误差找该 K 的最优连续划分。无约束允许单点成档；有约束要求每档至少 2 个点、每处切分的后一项至少是前一项的 1.20 倍（K=1 没有切点，可只用 1 个点）。这两种是教学模型，不是 M5 候选重跑。');
+    const numbers=$el('p','kexpSnapshot');
+    numbers.append($el('b','','当前输入：'),document.createTextNode(inputSummary(compare)));
+    section.append(numbers);
+    const desc=$el('p','kexpLead','以 log₂ 时值的组内偏差最小来划档。无约束可单点成档；有约束每档至少 2 点、切口后一项至少是前一项的 1.20 倍；单档例外。');
     section.append(desc);
     section.append(lossCurve(compare,state,box.clientWidth,(mode,k,origin)=>{
       state.k=k;state.mode=mode;draw(mode+'-'+k,origin);
@@ -1482,22 +1594,26 @@ function render(box,events,trace,scale='log'){
       body.append(row);
     }
     table.append(body);
-    const tableWrap=$el('div','kexpTableWrap');tableWrap.append(table);
-    section.append(tableWrap);
-    section.append($el('p','kexpMetric','典型偏差 = 2^(log₂ 间隔均方根误差) − 1，仅用于比较拟合紧密程度，不代表档数越多越合理。明确长停顿、无效值和末音不参与试算。'));
+    const tableWrap=$el('details','kexpTableWrap kexpDetail');
+    tableWrap.open=!!state.details;
+    tableWrap.addEventListener('toggle',()=>{state.details=tableWrap.open;});
+    tableWrap.append($el('summary','','展开逐档数值与不可行原因'),table);
+    section.append($el('p','kexpMetric',hold?
+      '试算只看按下时间，不看空档；包括末音和长停顿前的音。':
+      '起音间隔 = 按下时间＋之后的空档。试算不计受保护的长停顿、无效值和末音。'));
     const sel=compare[state.mode].results[state.k-1];
     const picked=$el('div','kexpPick');
     picked.append($el('h4','','当前试算：'+modeLabels[state.mode]+'，K = '+state.k));
     if(sel.feasible){
       const chart=$el('div','kexpChart'),legend=$el('div','groupLegend'),note=$el('output','kexpInfo');
-      const prev=previewTrace(sel,compare.observations,state.mode);
+      const prev=previewTrace(sel,compare.observations,state.mode,compare.metric);
       picked.append(chart,legend,note);
-      section.append(picked);
+      section.append(picked,tableWrap);
       box.append(section);
       window.SW3Viz.spectrum(chart,legend,note,prev,scale);
     } else {
-      picked.append($el('p','kexpBlank',sel.reason+'。这只是这组教学条件下没有可行解，并不修改真实固件结果。'));
-      section.append(picked);
+      picked.append($el('p','kexpBlank',sel.reason+'。'));
+      section.append(picked,tableWrap);
       box.append(section);
     }
     if (refocus) box.querySelector('[data-'+(origin==='curve'?'curvepick':'kpick')+'="'+refocus+'"]')?.focus({preventScroll:true});
@@ -1505,7 +1621,7 @@ function render(box,events,trace,scale='log'){
   }
   return draw();
 }
-const api=Object.freeze({compute,explain,render});
+const api=Object.freeze({compute,explain,inputSummary,render});
 window.SW3K=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })();
@@ -1688,15 +1804,22 @@ function safeTrace(events,r){
  try{if(window.SW3Trace?.analyze)return window.SW3Trace.analyze(copy(events),r);}catch(e){console.warn(e);}
  return {strategy:'unmapped',groups:[],points:events.slice(0,-1).map((e,i)=>({index:i,raw:e.hold+e.rest,after:r.events[i].hold+r.events[i].rest,center:null,status:'unmapped'}))};
 }
+let metric='ioi';
 function drawSpectrum(){
  if(!Viz)return;
  const source=$('spectrumSource').value;
  const events=source==='lesson'?lessonTake:source==='take'?take:compiled.raw??[];
- const trace=safeTrace(events,source==='lesson'?quantize(lessonTake):source==='take'?takeResult:sampleResult);
- const scale=$('spectrumScale').value;
- $('spectrumSourceDetail').textContent=(source==='lesson'?'固定教学数据：短间隔约 150–170 ms，长间隔约 220 ms。':source==='take'?takeOrigin+'。只在此页面计算。':'《'+(songs[choice]?.label??'小星星')+'》 · 试听区自动加偏差 '+Math.round(strength*100)+'% · 不是你弹的。')+' '+Math.max(0,events.length-1)+' 个起音间隔。';
- Viz.spectrum($('spectrumChart'),$('spectrumGroups'),$('spectrumInfo'),trace,scale);
- window.SW3K?.render($('kExplorer'),events,trace,scale);
+ const result=source==='lesson'?quantize(lessonTake):source==='take'?takeResult:sampleResult;
+ const trace=safeTrace(events,result), scale=$('spectrumScale').value, hold=metric==='hold';
+ $('activeMeasure').textContent=hold?'按下时间 HOLD':'起音间隔 IOI';
+ $('distributionTitle').textContent=hold?'按住时长实际改了多少？':'每个间隔往哪一档靠？';
+ $('spectrumSourceDetail').textContent=(source==='lesson'?'教学例：约 150 ms 的短拍、约 220 ms 的长拍。':source==='take'?takeOrigin+'。':'《'+(songs[choice]?.label??'小星星')+'》的模拟手弹 · 偏差 '+Math.round(strength*100)+'%。')+' '+(hold?events.length:Math.max(0,events.length-1))+(hold?' 个按住时间。':' 个起音间隔。');
+ $('metricHint').textContent=hold?'从按键到松键。用这张图看发声长短如何跟着 IOI 改变。':'指两次按下之间的时间：按住加空档。固件用它选档。';
+ $('chartRead').textContent=hold?'上排是原始按住时间，下排是回放时实际的按住时间。连线越斜，调整越大。':'上排是原始间隔。彩色连线指向目标档位，色带是该档在这段演奏里的覆盖范围。';
+ $('chartGuard').textContent=hold?'按下时间没有独立的固件档位。点任意一个音，可看它有没有改、为什么没改。':'空心点表示这个间隔没吸附、原样保留。色带只是结果范围；圈内也可能有空心点。点任意一个音可看原因和实际回放值。';
+ const view=hold&&Viz.holdTrace?Viz.holdTrace(events,result,trace):trace;
+ Viz.spectrum($('spectrumChart'),$('spectrumGroups'),$('spectrumInfo'),view,scale);
+ window.SW3K?.render($('kExplorer'),events,trace,scale,metric);
 }
 function refreshTake(auto){
  let r=null;if(take.length){try{r=quantize(take);}catch(e){console.warn(e);}}
@@ -1704,13 +1827,14 @@ function refreshTake(auto){
  const data=r?.events??[];takeMaxMs=Viz?.timeline($('takeTracks'),take,data)||0;
  $('takePlayRaw').disabled=!take.length;
  $('takePlayFit').disabled=!r;
+ $('analyzeTake').hidden=!take.length;
  const takeOption=$('spectrumSource').querySelector('[value=take]');
  takeOption.disabled=!take.length;takeOption.textContent=take.length?takeOrigin+' · '+take.length+' 音':'我的录音（暂未录制）';
  $('takeOrigin').textContent=take.length?'TAKE / '+takeOrigin:'TAKE / 当前录音';
  if(!take.length&&$('spectrumSource').value==='take')$('spectrumSource').value='lesson';
  else if(take.length&&auto)$('spectrumSource').value='take';
  const n=take.filter((e,i)=>r&&(e.hold!==data[i].hold||e.rest!==data[i].rest)).length;
- $('takeCompareHint').textContent=take.length?(take.length+' 音 · '+(r?(n+' 个音的按住或空档有变化'):'量化尚未得到结果')+(r&&take.length>1?'。在下方「起音间隔分布」可查每个音分到哪里。':'')):'录音结束后出现双轨；也可以导入此前导出的 JSON，或载入试听区的模拟手弹。录音只在当前页面处理，不上传。';
+ $('takeCompareHint').textContent=take.length?(take.length+' 音 · '+(r?(n+' 个音有时间调整'):'量化尚未得到结果')+(r&&take.length>1?'。点「分析这段录音」看它分了几档。':'')):'录音结束后出现双轨；也可以导入此前导出的 JSON，或载入试听区的模拟手弹。录音只在当前页面处理，不上传。';
  drawSpectrum();
 }
 function playComparison(fit){
@@ -1886,6 +2010,13 @@ $('volume').addEventListener('input',e=>{if(bus&&ctx)bus.gain.setTargetAtTime(Nu
 $('notePrev').addEventListener('click',()=>selectNote(selectedNote-1));
 $('noteNext').addEventListener('click',()=>selectNote(selectedNote+1));
 $('songs').addEventListener('change',e=>{if(mainJob?.lane)haltPlayback();choice=e.target.value;prepare();});
+for(const b of document.querySelectorAll('[data-metric]'))b.addEventListener('click',()=>{
+ metric=b.dataset.metric;
+ for(const x of document.querySelectorAll('[data-metric]'))x.setAttribute('aria-pressed',String(x===b));
+ drawSpectrum();
+});
+$('analyzeSample').addEventListener('click',()=>{$('spectrumSource').value='sample';drawSpectrum();});
+$('analyzeTake').addEventListener('click',()=>{if(take.length){$('spectrumSource').value='take';drawSpectrum();}});
 $('spectrumSource').addEventListener('change',drawSpectrum);
 $('spectrumScale').addEventListener('change',drawSpectrum);
 $('takePlayRaw').addEventListener('click',()=>playComparison(false));
@@ -1895,4 +2026,5 @@ let fitWidth=0;
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(Math.abs(w-fitWidth)>1){fitWidth=w;drawSpectrum();}}).observe($('spectrumChart'));
 window.SW3Demo={snapshot:()=>({recording,mode,choice,take:copy(take),takeFit:copy(takeResult?.events??[]),sampleTrace:safeTrace(compiled.raw,sampleResult),tracks:Object.fromEntries(Object.entries(compiled).map(([k,v])=>[k,copy(v)])), playing:mainJob?.tag??null,audioState:ctx?.state??null})};
 prepare();updateTakeLane();refreshTake(false);
-})();</script></body></html>
+})();
+</script></body></html>
