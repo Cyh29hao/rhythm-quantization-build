@@ -44,11 +44,11 @@ PY
   args=()
   for f in "${sources[@]}"; do args+=("rtl/$f.vhd"); done
   for f in "${benches[@]}"; do args+=("sim/$f.vhd"); done
-  ghdl-llvm -a --std=93 "${args[@]}"
+  ghdl -a --std=93 "${args[@]}"
   for f in "${benches[@]}"; do
     echo "Running $f"
-    ghdl-llvm -e --std=93 "$f"
-    timeout 420s ghdl-llvm -r --std=93 "$f" --assert-level=error | tee "../../simulation/$f.log"
+    ghdl -e --std=93 "$f"
+    timeout 420s ghdl -r --std=93 "$f" --assert-level=error | tee "../../simulation/$f.log"
     grep -q 'PASS:' "../../simulation/$f.log"
   done
 ) 2>&1 | tee simulation/all.log
