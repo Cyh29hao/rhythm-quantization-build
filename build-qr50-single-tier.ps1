@@ -17,12 +17,12 @@ Expand-Archive -LiteralPath $projectZip -DestinationPath $stage
 Expand-Archive -LiteralPath $rtlZip -DestinationPath (Join-Path $stage 'ci')
 $tierZip = Join-Path $stage 'single-tier.zip'
 [IO.File]::WriteAllBytes($tierZip, [Convert]::FromBase64String((Get-Content -LiteralPath (Join-Path $root 'inputs/single-tier.zip.b64') -Raw)))
-Require-Hash $tierZip 'fef388fb23d6000360a85ed88eac528dacc40f0b4046b66988950ce166c20aa9'
+Require-Hash $tierZip 'f719ba7b69cf972641ed36cc7cc50999a48fb5ae561aec9ea605b1daed4cf4c3'
 Expand-Archive -LiteralPath $tierZip -DestinationPath (Join-Path $stage 'rtl-exact')
 $project = Join-Path $stage 'candidate'
 $rtlInput = Join-Path $stage 'rtl-exact/rhythm_fit_qr50_single_tier.vhd'
 $rtlDest = Join-Path $project 'rtl/rhythm_fit.vhd'
-$rtlHash = '6c0f298540d825b4cfff3b3523b2f0b120aad5f1c0418f05e7eda006f4c45e9f'
+$rtlHash = '0c0c165bb6ef15118eb3faee5c602176408db9e65b3910266d4e87c67b326072'
 Require-Hash $rtlInput $rtlHash
 Copy-Item -LiteralPath $rtlInput -Destination $rtlDest -Force
 Require-Hash $rtlDest $rtlHash
