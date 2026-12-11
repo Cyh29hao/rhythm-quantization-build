@@ -604,7 +604,7 @@ html:has(dialog[open]){overflow:hidden}
 .openMethod:hover{color:#efffed}#rhStage{scroll-margin-top:12px}
 @media(max-width:800px){#rhStage .explainWith{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:390px){#rhStage .mathline .coverEquation{font-size:14px}}
-.takeShortcut{display:none}
+.takeShortcut[hidden]{display:none}.takeShortcut:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:5px 0;font-size:13px;color:#d6e8d6}.takeShortcut #takeScoreJump{color:#d9edb8;font-weight:700}
 @media(max-width:820px){.takeShortcut:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;margin-top:7px;padding:1px 3px;border-bottom:1px solid #3c5548;font-size:13px}.takeShortcut span{color:#c0d9c4}.takeShortcut button,.takeShortcut a{font:inherit;color:#c8ebcf;min-height:44px;display:inline-flex;align-items:center;background:transparent;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#labData{scroll-margin-top:10px}}
 #studyScore .adoptedRing{pointer-events:none}
 #studyScore circle[aria-current=true]{fill:#effde9;stroke:#345140}
@@ -724,6 +724,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
 .coverTradeoff p{margin:0;padding:5px 8px}.coverTradeoff strong{color:#def1d5;display:block}#coverGap{grid-column:1/-1;border-top:1px solid #3c6250}#coverGap strong{display:inline}
 .launchPad{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}.launchPad button{min-height:36px;font-size:13px}
 @media(max-width:450px){.coverAudition{margin-top:12px}.coverTradeoff{padding-inline:5px}}
+.coverSoundStatus{flex:1 0 100%;color:#f7d5a5!important}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -733,7 +734,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
   <h1 id="coverTitle" tabindex="-1">FPGA 电子琴<br class="coverBreak">的节奏量化<span>让节拍更齐，留住长短</span></h1>
   <p>这是一台课程实验里的电子琴：矩阵键盘负责输入，FPGA 计时，蜂鸣器发声。起初它能弹奏、能放《小星星》，后来我们让它记住每个音是何时弹的，再用同一段录音做两种回放。</p>
   <p>难点不在把所有音变成一样长。我们要从手弹出来的几十种间隔中，选出少量能代表节拍的时长：<strong>同样的拍子变齐，长短拍和有意的停顿尽量保留；音高不改。</strong></p>
-  <div class="coverAudition" aria-labelledby="coverAuditionTitle"><div><h2 id="coverAuditionTitle">先听同一段《小星星》</h2><p>前 8 个音 · 模拟手弹，不是实板录音</p></div><div class="coverListenButtons"><button type="button" class="quietButton" id="coverRaw" aria-pressed="false">▶ 模拟演奏</button><button type="button" class="quietButton" id="coverFit" aria-pressed="false">▶ 量化后</button></div></div>
+  <div class="coverAudition" aria-labelledby="coverAuditionTitle"><div><h2 id="coverAuditionTitle">先听同一段《小星星》</h2><p>前 8 个音 · 模拟手弹，不是实板录音</p></div><div class="coverListenButtons"><button type="button" class="quietButton" id="coverRaw" aria-pressed="false">▶ 模拟演奏</button><button type="button" class="quietButton" id="coverFit" aria-pressed="false">▶ 量化后</button></div><p id="coverSoundStatus" class="coverSoundStatus" role="status" hidden></p></div>
   <div class="coverActions"><button type="button" class="primary coverStart" id="startExperience">去弹一段 <span aria-hidden="true">→</span></button><button type="button" class="quietButton" id="coverExplore">看这段怎么量化 ↓</button></div>
   <noscript><p class="coverNoScript">试玩与数据图需要浏览器启用 JavaScript。</p></noscript>
  </div>
@@ -767,7 +768,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
   <div class="boardModeNote" id="boardModeNote">保留音高和音序，对齐落键节奏。</div>
   <div class="boardStatus"><span class="statusLight" aria-hidden="true"></span><p id="session" class="recordState" role="status" aria-live="polite"></p></div>
  </section>
- <p class="recordHint" id="recordHint">等 KEY2 显示「结束录音」再落键。若第一音偶尔漏录，先放慢第一下重录。</p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#labData">看分数和回放 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
+ <p class="recordHint" id="recordHint">等 KEY2 显示「结束录音」再落键。若第一音偶尔漏录，先放慢第一下重录。</p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#takeGrade" id="takeScoreJump">看演奏成绩 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
  <section class="scoreCard" aria-labelledby="scoreHeading"><div class="cardHead"><h3 id="scoreHeading">先选一首：曲目示例</h3><button type="button" class="quietButton" id="scorePlay">听曲谱</button></div><div class="songChoice" role="group" aria-label="曲目"><button type="button" data-song="twinkle" aria-pressed="true">小星星 <span class="songLevel">入门</span></button><button type="button" data-song="bee" aria-pressed="false">小蜜蜂 <span class="songLevel">中等</span></button><button type="button" data-song="bells" aria-pressed="false">Jingle Bells <span class="songLevel">较难</span></button></div><div id="scoreText"></div></section><div id="desktopSim"></div></div><div class="playRight"><div class="labData" id="labData" tabindex="-1"><div class="cardHead"><h3>听一听：节奏变了吗？</h3></div><p class="compareModeNote">这里是前后对照，不会改动板上的开关。用 KEY3 试听所选的板上模式。</p><div class="labDataHead"><div class="sourceChoice" role="group" aria-label="回放来源"><button id="sourceSong" type="button" aria-pressed="true">曲目示例</button><button id="sourceTake" type="button" aria-pressed="false" disabled>我的录音</button></div><label>音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
 <div class="labAudio"><div id="sampleAudio"><span id="sampleTitle"></span><small id="sampleAudioHint" class="sampleAudioHint"></small><span id="songOrigin" hidden></span><span id="cleanDetail" hidden></span><button type="button" class="listenbtn" data-track="clean" hidden><i aria-hidden="true">▶</i><strong id="cleanName">曲谱</strong></button><button type="button" class="listenbtn" data-track="raw"><i aria-hidden="true">▶</i><strong>模拟演奏</strong></button><button type="button" class="listenbtn" data-track="quant"><i aria-hidden="true">▶</i><strong>量化后</strong></button></div><div id="takeAudio" hidden><span id="takeOrigin">我的录音</span><button id="takePlayRaw" type="button" disabled aria-pressed="false">▶ 原样</button><button id="takePlayFit" type="button" disabled aria-pressed="false">▶ 量化</button></div><button id="stop" type="button">停止</button><output id="clockReadout">0.00 s</output></div>
 <div id="listen"><div class="plot" id="plot" aria-label="同步时间轴"><div id="lanes"></div></div></div><div id="takeCompare" hidden><div id="takeTracks" class="takeTracks" aria-label="同步时间轴"></div></div>
@@ -2567,6 +2568,7 @@ const modenames={fixed:'只记音符',raw:'原样回放',quant:'量化回放'};
 const modeHints={fixed:'只留音高和音序：各音发声 260 ms、空档 40 ms。',raw:'照原本弹法回放：按住和空档都不变。',quant:'保留音高和音序，尝试对齐落键节奏。'};
 const msg=(s,kind='')=>{const e=$('session');if(e.textContent!==s)e.textContent=s;e.dataset.kind=kind;
  if(document.body.dataset.view==='analysis'){const out=$('analysisAudStatus');out.textContent=s;out.hidden=!s;}
+ if(document.body.dataset.view==='home'){const out=$('coverSoundStatus');out.textContent=s;out.hidden=!s;}
 };
 function setBoardMode(next){
  $('sw1').checked=true;
@@ -3148,7 +3150,11 @@ function drawSpectrum(){
  renderTakeGrade(source==='take'&&!recording?current():null);
  const showTakeShortcut=source==='take'&&take.length&&!recording;
  $('takeShortcut').hidden=!showTakeShortcut;
- if(showTakeShortcut)$('takeSummary').textContent=take.length+' 个音已就绪';
+ if(showTakeShortcut){
+  const grade=$('takeScoreValue').textContent;
+  $('takeSummary').textContent=take.length+' 个音 · '+(/^\d+$/.test(grade)?'成绩 '+grade+'/100':'已录好');
+  $('takeScoreJump').textContent=/^\d+$/.test(grade)?'看分数详情 ↓':'看录音结果 ↓';
+ }
  const src=source==='take'?$('takeOrigin').textContent:$('sampleTitle').textContent;
  $('mapInputLabel').textContent=source==='take'?'录音原样':'模拟演奏';
  $('analyzeCurrent').disabled=recording||!x.raw.length;
@@ -3207,7 +3213,7 @@ async function play(data,opt={}){
  if(opt.board&&!switchOn()){msg('先打开琴的电源。');return;}
  stopTransport();if(live){live=null;showKey(0);}
  const stamp=epoch;
- try{await audioStart();}catch(_){msg('浏览器没有开启声音。请在浏览器里打开 HTML，再点一次播放。');$('compareStatus').textContent='浏览器未开启声音，请点播放重试。';return;}
+ try{await audioStart();}catch(_){if(stamp!==epoch)return;msg('声音没能开启，请再点一次试听。','notice');$('compareStatus').textContent='浏览器未开启声音，请点播放重试。';return;}
  if(stamp!==epoch)return;
  const span=duration(data), t0=ctx.currentTime+.05;
  const control=opt.lane&&document.querySelector('.listenbtn[data-track='+opt.lane+']');
@@ -3372,6 +3378,7 @@ $('sw1').addEventListener('change',()=>{
 });
 for(const s of ['sw2','sw3'])$(s).addEventListener('change',syncBoard);
  for(const button of document.querySelectorAll('[data-board-mode]'))button.addEventListener('click',()=>setBoardMode(button.dataset.boardMode));
+$('record').addEventListener('pointerdown',()=>{if(switchOn()&&!recording)void audioStart().catch(()=>{});});
 $('record').addEventListener('click',()=>{
  if(!switchOn()){msg('先打开琴的电源。');return;}
  if(recording){stopRec(performance.now());return;}
@@ -3513,6 +3520,7 @@ function loadCoverCase(){
 for(const [id,ds,label] of [['coverRaw',coverExample,'模拟演奏'],['coverFit',coverFit.events,'量化后']]){
  const b=$(id);
  b.addEventListener('click',()=>{
+  msg('');
   if(mainJob?.tag===id){haltPlayback();return;}
   const data=copy(ds.slice(0,8));data.at(-1).rest=0;
   void play(data,{tag:id,cover:true});
@@ -3549,6 +3557,7 @@ function syncLocation(next,mode){
 function go(next,update=true,focus=true){
  hideMenu();
  if(!titles[next])next='home';
+ if(next==='analysis'&&(route==='home'||!document.body.dataset.view))window.loadCoverCase();
  if(next==='analysis'&&pending()){
    if(update){$('session').textContent='请先按 KEY2 结束录音，再分析这次演奏。';$('record').focus();}
    else syncLocation(route,'replace');
@@ -3585,7 +3594,7 @@ function go(next,update=true,focus=true){
 function fromHash(){return Object.keys(routeHash).find(k=>routeHash[k]===location.hash)??'home';}
 window.addEventListener('popstate',()=>go(fromHash(),false));
 $('startExperience').onclick=()=>go('play');
-$('coverExplore').onclick=()=>{if(window.loadCoverCase())go('analysis');};
+$('coverExplore').onclick=()=>go('analysis');
 $('loadDemoExample').onclick=()=>{
  if(!window.loadCoverCase())return;
  $('labData').scrollIntoView({block:'start'});$('labData').focus({preventScroll:true});
@@ -3604,7 +3613,7 @@ document.addEventListener('click',e=>{
  }
  if(!e.target.closest('.labMenu'))hideMenu();
  const step=e.target.closest('.algorithmRoute a,.stepJump');
- if(step){e.preventDefault();const target=document.querySelector(step.getAttribute('href'));target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}
+ if(step){e.preventDefault();const target=document.querySelector(step.getAttribute('href'));if(!target||!target.getClientRects().length)return;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){hideMenu();toggle.focus();}});
 guide.addEventListener('close',()=>opener?.focus({preventScroll:true}));
