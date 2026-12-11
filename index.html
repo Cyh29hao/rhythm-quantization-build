@@ -748,6 +748,13 @@ button.noteAudition:hover{color:#fff;background:#285043}
  .simulationBox .simRow #shuffle{grid-column:3;grid-row:1;min-height:38px}
  #analysisPage .algorithmRoute{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+</style><style>
+#replayLedgerSummary{margin-top:.35rem;color:#c3ddd0}
+.replayLedger{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .15rem}
+.replayLedger button{display:inline-flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:44px;max-width:100%;text-align:left}
+.replayLedger strong{font-size:.83rem}.replayLedger span{font-size:.8rem;color:#bbd8c8;white-space:nowrap}
+.replayLedger button[aria-pressed=true]{border-color:#a1c787;background:#2a4934}
+#followMeasured{margin-top:.35rem;min-height:44px}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -897,47 +904,47 @@ button.noteAudition:hover{color:#fff;background:#285043}
 <div id="measurePicks" class="studyActions" role="group" aria-label="选择一个音查看起音间隔"></div>
 <label class="measureSelect">按音序查看 <select id="measureNote" aria-label="按音序选择音符"></select></label>
 <svg id="studyMeasure" viewBox="0 0 340 82" role="img" aria-label="所选音的按住时长和空档"></svg>
-<p id="studyHR" class="payload" aria-live="polite"></p><p id="studyPopulation" class="live"></p><p id="studyUnsorted" class="live"></p></figure></div>
+<p id="studyHR" class="payload" aria-live="polite"></p><button id="followMeasured" type="button" class="quietButton">到第 04 步看这个音怎么回放 ↓</button><p id="studyPopulation" class="live"></p><p id="studyUnsorted" class="live"></p></figure></div>
 </article>
 
-<article id="stepFit" class="storyStep"><h3><span>02</span>假如只能留两档，该在哪里切？</h3>
+<article id="stepFit" class="storyStep"><h3><span>02</span>固定档数，怎么把间隔分组？</h3>
 <p>第 01 步得到一串长短不一的间隔。先暂时忘掉音序，把这些间隔从小到大排到一条时长轴上。挨得近的点可以共用一个代表值；切口不一样，各组内部的偏差也不一样。</p>
-<figure class="evidenceFigure fitMain"><figcaption>改一下档数，看这段演奏怎样重新分组</figcaption><p class="dotKeyHint">这一步只算「指定档数下，怎样分最贴近原值」；还不表示实板会采用它。</p>
+<figure class="evidenceFigure fitMain"><figcaption>改一下档数，看这段演奏怎样重新分组</figcaption><p class="dotKeyHint">点一个档数：上排是原始间隔，下排是各组代表值。此图用浮点演示第 02 步；最终回放采用第 03 步实板程序的结果。</p>
 <div class="fitpills" role="group" aria-label="试算档数"><button type="button" data-sfit="1">1 档</button><button type="button" data-sfit="2">2 档</button><button type="button" data-sfit="3">3 档</button><button type="button" data-sfit="4">4 档</button><button type="button" data-sfit="5">5 档</button></div><svg id="studyFit" viewBox="0 0 340 78" role="img" aria-label="原值分组及各组代表时长"></svg><p id="studyFits" class="live" aria-live="polite"></p><ol id="studyGroups" aria-label="当前档数分组明细"></ol></figure>
 <div class="explainWith"><div>
 <h4>误差怎么算？</h4><p>200 → 220 ms 和 400 → 440 ms 都慢了 10%，应该算成同样的偏差。在对数轴上，比较的是相对变化。因此先记 <i>z</i> = log₂(<i>x</i> / 1 ms)，一组的最好中心是这些对数值的平均；换回毫秒就是几何平均。该组的误差是到平均值的平方距离之和：</p>
 <div class="mathline"><div class="coverEquation coverDP studyC" role="math" aria-label="C(a,b) 等于组内偏差平方和"><math aria-hidden="true"><mrow><mi>C</mi><mo>(</mo></mrow></math><math aria-hidden="true"><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msup><mrow><mo>(</mo><msub><mi>z</mi><mi>r</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi>a</mi><mo>:</mo><mi>b</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div></div>
 <h4>为什么用动态规划？</h4><p><i>D</i><sub>k,i</sub> 表示前 <i>i</i> 个排序点分成 <i>k</i> 档的最小误差。试每个可能的最后切口 <i>j</i>：左边直接复用「前 <i>j</i> 个点分成 <i>k</i>−1 档」的结果，右边把剩下的全放一组。两部分相加，取误差最低的切口。</p>
 <div class="mathline"><div class="coverEquation coverDP studyDP" role="math" aria-label="D k i 等于对最后切口 j 取最小的 D k减一 j 加 C j加一 i"><math aria-hidden="true"><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo></mrow></math><math aria-hidden="true"><mrow><munder><mo>min</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder></mrow></math><math aria-hidden="true"><mrow><mo>[</mo><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>C</mi><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math></div></div>
-<p class="mathNote"><i>D</i><sub>0,0</sub> = 0，不可行状态记为 ∞。最后看 <i>D</i><sub>k,n</sub>。这张图用浮点试算；实板用定点数执行，再过第 03 步的筛选。</p></div>
-<figure class="evidenceFigure cutEvidence"><figcaption>如果切在别处，会怎样？</figcaption><p>用本段的真实间隔，对比两档最优切法和另一条切法。两次都按同一套公式算。</p>
+<p class="mathNote"><i>D</i><sub>0,0</sub> = 0，不可行状态记为 ∞。最后看 <i>D</i><sub>k,n</sub>。实板先把对数乘以 2¹⁶，再用整数保存和运算，这就是 Q16。浏览器这里用普通小数示意分组；第 03 步另外读取实板程序的实际判定。</p></div>
+<figure class="evidenceFigure cutEvidence"><figcaption>如果切在别处，会怎样？</figcaption><p>从上面的同一批间隔中，取两个切法来比较。选更合适的切口，可以在档数不变的情况下减少误差。</p>
 <div id="studyAltCuts"></div><svg id="studyCutMap" viewBox="0 0 340 96" role="img" aria-label="两个候选切法在时长轴上的位置"></svg><p id="studyAltExplain" class="payload"></p></figure></div>
 </article>
 
-<article id="stepChoose" class="storyStep"><h3><span>03</span>误差在降，为什么不多分几档？</h3>
+<article id="stepChoose" class="storyStep"><h3><span>03</span>怎么选档数？先看能不能分，再看值不值</h3>
 <p>给每个原值一档，误差甚至可以是零，但回放时也什么都没改。要找的是<strong>能消掉组内波动、又能留下长短层次</strong>的档数。这要通过两道检查：先看切口是否可信，再看多给一档值不值。</p>
 <div class="gateVerdict"><strong>这段演奏最后用了几档？</strong><p id="studyWinner" aria-live="polite"></p></div>
 <div class="explainWith"><div>
 <h4>第一道检查：这个空隙够不够明显？</h4>
 <p>看切口两侧：长值至少比短值大 <strong>20%</strong>。实板还会扣除计时不确定性；最窄的组间空隙下界，至少要是最大组内空隙上界的 <strong>2 倍</strong>。否则这一刀可能只是从连续的抖动中硬切出来。</p>
 <p>分界够清楚还不够。这些切口的组内误差也必须等于第 02 步算出的、同档数的最低误差。实板用整数计算，不拿浮点图里的小数做判定。</p>
-</div><figure class="evidenceFigure"><figcaption>从这段演奏核对实板判定</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure></div>
+</div><figure class="evidenceFigure"><figcaption>实板程序在这段演奏中怎样选</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure></div>
 <div class="explainWith"><div>
 <h4>第二道检查：这个档数减少了多少误差？</h4>
 <p>连接 1 档与 <i>M</i> 档的最小误差（<i>M</i> = min(5, <i>n</i>)），得到「每加一档，按平均速度降误差」的基准线。点一下误差图中的档数，看误差点和这条线之间的距离。</p>
 <p>实板对通过前一道检查的档数打分，取正分最高者；同分取档数少的方案。两个端点只用来作基准，所以最多采用四档。多档不合适时，再尝试共同中位数；不保证一定要分档。</p>
 <div class="mathline"><div class="coverEquation coverDP studyK" role="math" aria-label="S k 等于 M减一乘 E一减E k，再减 k减一乘 E一减E M"><math aria-hidden="true"><mrow><msub><mi>S</mi><mi>k</mi></msub><mo>=</mo></mrow></math><math aria-hidden="true"><mrow><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>E</mi><mn>1</mn></msub><mo>−</mo><msub><mi>E</mi><mi>k</mi></msub><mo>)</mo></mrow></math><math aria-hidden="true"><mrow><mo>−</mo><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>E</mi><mn>1</mn></msub><mo>−</mo><msub><mi>E</mi><mi>M</mi></msub><mo>)</mo></mrow></math></div></div>
-</div><figure class="evidenceFigure scoreEvidence"><figcaption>同一段 IOI：固定档数的最低误差</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="group" aria-label="浮点试算误差随档数变化的曲线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p>实线是浮点试算，虚线是基准。金圈仅标实板最终用了几档，不是实板计算出的误差值。点一个档数也会同步更新第 02 步的切法。</p></figure></div>
+</div><figure class="evidenceFigure scoreEvidence"><figcaption>示意图 · 同一段数据，档数增加时误差怎么降</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="group" aria-label="浮点试算误差随档数变化的曲线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p>实线与虚线都是浮点试算，用来解释「降得够不够多」。实板最终档数以本节开头为准。点曲线还能同步比较第 02 步的切法。</p></figure></div>
 </article>
 <article id="stepReplay" class="storyStep"><h3><span>04</span>选好档位，还得把一个个音放回去</h3>
 <p>上一步只决定了这段演奏能共用哪些时长。现在回到<strong>原来的音符顺序</strong>，逐个看间隔是否该动、改动该落到哪里。音高不改。</p>
-<div class="gateVerdict"><strong>这段演奏实际改了什么？</strong><p id="studyOutcome" aria-live="polite"></p></div>
+<div class="gateVerdict"><strong>这段演奏实际改了什么？</strong><p id="studyOutcome" aria-live="polite"></p><p id="replayLedgerSummary"></p><div id="replayLedger" class="replayLedger" role="group" aria-label="本段档位与保留音；选择后查看该类第一个音"></div></div>
 <div class="explainWith"><div>
 <h4>先问：这个间隔能不能改？</h4>
 <p>若靠到代表时长需要把原间隔改超过 <strong>28%</strong>，就原样保留。第 03 步的 20% 判的是组和组能不能分开，这里的 28% 判的是这个音离目标多远。长停顿在选档前就已保护，末音也没有下一次起音。</p>
 <h4>再问：改动分到哪里？</h4>
 <p>同一个起音间隔由按住和空档组成：有空档时，增减量约四分之三分给按住、四分之一分给空档；没有空档时，不凭空插入停顿。实板还会检查发声边界。实算剖面把两部分并排对齐。</p>
-<p>退回一档时，实板只在所有待拟合间隔都能容许的共同范围内找目标；如果没有交集、不值得校正，或检测到要保护的快慢变化，这段可以原样回放。</p>
+<p>实板也可能只给出一个代表时长。个别音如果离它太远，仍会留在档外；一档不等于整段变成同一个拍长。如果没有合适的目标，或检测到需要保护的渐快、渐慢，演奏可以整段原样回放。</p>
 </div><figure class="evidenceFigure"><figcaption>逐个核对本次演奏的音符</figcaption>
 <div id="studyExamples" class="noteChoices" role="group" aria-label="典型位置快捷入口"></div>
 <div class="noteReadout"><label for="studyReplaySelect">查看任意音</label><select id="studyReplaySelect"></select></div>
@@ -1013,7 +1020,7 @@ function renderStudyGate(trace,n){
   let detail;
   if(!q)detail=n<2?'可用间隔太少，做不了多档对比。':'实板没有走到多档候选的切口检查。';
   else detail=({
-   'best-so-far':winner?'通过筛选，最终采用。':'一度领先，随后被评分更高的方案取代。',
+   'best-so-far':(winner?'通过筛选，最终采用。':'通过筛选，后来另一方案得分更高。')+(q.upper&&q.lower?' 扣除计时不确定性后，最窄组间空隙至少是最大组内空隙的 '+(q.lower/q.upper).toFixed(2)+' 倍。':''),
    'no-gap':'找不到足够多的不同间隙作为切口。',
    'resolution':'至少有一个切口太窄，扣除计时误差后不能信任。',
    'relative20':'至少一个切口两侧相差不足 20%。',
@@ -1037,12 +1044,38 @@ function renderStudyReplay(ev,replay,trace){
  const select=$('studyReplaySelect'),shortcuts=$('studyExamples'),rows=$('replayFigureRows');
  select.replaceChildren();shortcuts.replaceChildren();
  const pointByIndex=new Map(trace.points.map(q=>[q.index,q]));
+ const ledger=$('replayLedger');ledger.replaceChildren();
+ const pills=[];
+ const addPill=(name,points)=>{
+   if(!points.length)return;
+   const b=document.createElement('button');b.type='button';b.className='quietButton';
+   b.dataset.firstNote=points[0].index;b.dataset.noteCount=points.length;
+   const nameEl=document.createElement('strong');nameEl.textContent=name;
+   const countEl=document.createElement('span');countEl.textContent=points.length+' 个';
+   b.append(nameEl,countEl);b.onclick=()=>inspect(points[0].index);
+   ledger.append(b);pills.push({b,points});
+ };
+ const assigned=new Set();
+ for(const g of trace.groups||[]){
+   const points=trace.points.filter(p=>p.groupIndex===g.index&&p.center===g.center&&p.after===g.center);
+   points.forEach(p=>assigned.add(p.index));addPill(g.center+' ms 档',points);
+ }
+ const outside=trace.points.filter(p=>!assigned.has(p.index));
+ const pauses=outside.filter(p=>p.status==='long-rest');
+ const guarded=outside.filter(p=>p.status==='movement-limit'||p.status==='minimum-articulation');
+ const unchanged=outside.filter(p=>!pauses.includes(p)&&!guarded.includes(p));
+ addPill('长停顿 · 提前保留',pauses);
+ addPill('超过改动或发声边界 · 保留',guarded);
+ addPill('其余原样间隔',unchanged);
+ $('replayLedgerSummary').textContent=trace.points.length?
+   trace.points.length+' 个起音间隔中，'+assigned.size+' 个落到代表值，'+outside.length+' 个留在档外。点下方可看该类的第一个音。':
+   '只有末音，没有可以分档的起音间隔。';
  const statuses={'movement-limit':'超出改动上限','minimum-articulation':'保护发声边界','long-rest':'长停顿','ramp-protected':'保留原有渐快或渐慢','already-at-center':'已在档位',steady:'时序已够匀',insufficient:'可用间隔不足',invalid:'无可用目标'};
  const labels={...statuses,moved:'已调整'};
  const holdChanged=(a,b)=>a.hold!==b.hold||a.rest!==b.rest;
  const count=ev.filter((e,i)=>holdChanged(e,replay[i])).length;
  const changed=trace.points.filter(q=>q.raw!==q.after).length;
- $('studyOutcome').textContent=count?'音高和音序都不变；'+count+' / '+ev.length+' 个音改变了按住或空档，'+changed+' 个起音间隔改变。':'这 '+ev.length+' 个音没有改动。同一录音仍可试听两种回放。';
+ $('studyOutcome').textContent=count?'音高和音序都不变；'+count+' / '+ev.length+' 个音改变了按住或空档，'+changed+' 个起音间隔改变。':'这 '+ev.length+' 个音没有改动。两种回放使用相同的时序。';
  const pitch=i=>window.SW3_BOARD?.keys?.[ev[i].key-1]?.pitch??'键 '+ev[i].key;
  for(const [i,e] of ev.entries()){
   const q=pointByIndex.get(i),o=document.createElement('option');o.value=i;o.textContent='第 '+(i+1)+' 音 · '+pitch(i)+' · '+(q?labels[q.status]??(holdChanged(e,replay[i])?'已调整':'原样'):'末音');select.append(o);
@@ -1050,6 +1083,7 @@ function renderStudyReplay(ev,replay,trace){
  let index=0;
  function show(i){
   index=i;select.value=i;
+  pills.forEach(({b,points})=>b.setAttribute('aria-pressed',String(points.some(p=>p.index===i))));
   shortcuts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.studyNote===i)));
   const a=ev[i],b=replay[i],q=pointByIndex.get(i),last=i===ev.length-1,w=Math.max(1,a.hold+(last?0:a.rest),b.hold+(last?0:b.rest));
   $('replaySampleTitle').textContent='第 '+(i+1)+' 音 · '+pitch(i)+' · '+(last?'末音':labels[q?.status]??(holdChanged(a,b)?'已调整':'原样'));
@@ -1078,6 +1112,12 @@ function renderStudyReplay(ev,replay,trace){
  const choices=new Map([[changedPoint?.index,'看一个改动音'],[protectedPoint?.index,'看一个保留音'],[ev.length-1,'看末音']]);
  for(const [i,label] of choices){if(i===undefined)continue;const b=document.createElement('button');b.type='button';b.dataset.studyNote=i;b.textContent=label;b.onclick=()=>show(i);shortcuts.append(b);}
  select.onchange=()=>show(Number(select.value));
+ function inspect(i){
+   show(i);
+   const target=$('replaySampleTitle');target.tabIndex=-1;
+   target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
+ }
+ $('followMeasured').onclick=()=>inspect(Number($('measureNote').value));
  $('replayHearRaw').onclick=()=>void window.SW3Demo.previewNote(ev[index].key,ev[index].hold);
  $('replayHearFit').onclick=()=>void window.SW3Demo.previewNote(replay[index].key,replay[index].hold);
  $('replayLocate').onclick=()=>{
@@ -1095,7 +1135,7 @@ function score(trace){
  else{
   const m=all.length, start=all[0].cost,end=all.at(-1).cost, X=i=>m===1?172:49+i*250/(m-1),Y=v=>65-v/Math.max(start,.001)*43;
   line(p,39,65,329,65);line(p,39,13,39,65);tx(p,3,16,'误差和');tx(p,16,69,'0');
-  if(m>1){line(p,X(0),Y(start),X(m-1),Y(end),'#d0b18c',{'stroke-dasharray':'4 4'});tx(p,265,14,'虚线：评分基准',{'font-size':10,'text-anchor':'middle'});}
+  if(m>1){line(p,X(0),Y(start),X(m-1),Y(end),'#d0b18c',{'stroke-dasharray':'4 4'});tx(p,265,14,'虚线：平均降幅',{'font-size':10,'text-anchor':'middle'});}
   const select=i=>{
    const error=all[i].cost, get=i>0?all[i-1].cost-error:null;
    p.querySelector('.scoreGap')?.remove();
@@ -1109,10 +1149,6 @@ function score(trace){
   };
   all.forEach((q,i)=>{if(i)line(p,X(i-1),Y(all[i-1].cost),X(i),Y(q.cost),'#a9dbc2',{'stroke-width':2});
    const n=draw(p,'circle',{cx:X(i),cy:Y(q.cost),fill:'#a9dbc2',r:5,role:'button',tabindex:0,'aria-label':(i+1)+' 档，最低误差 '+num(q.cost)});
-   if(i+1===(trace?.groups?.length??0)){
-    const ring=draw(p,'ellipse',{cx:X(i),cy:Y(q.cost),rx:8.5,ry:8.5,fill:'none',stroke:'#fdd39a','stroke-width':1.3,class:'adoptedRing','aria-hidden':'true'});
-    p.insertBefore(ring,n);
-   }
    n.setAttribute('aria-current',String(i+1===k));const pick=()=>{k=i+1;bars();select(i);p.querySelectorAll('circle[role=button]').forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));};n.onclick=pick;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();pick();}};
    tx(p,X(i),87,(i+1)+' 档',{'text-anchor':'middle'});
    const hit=draw(p,'rect',{x:X(i)-27,y:17,width:54,height:74,fill:'transparent',class:'scoreHit','aria-hidden':'true'});
@@ -1179,6 +1215,10 @@ function renderCutExample(m){
  const {sorted,n,all,seg}=m;
  const j=all[1]?.groups[0]?.b;
  if(!j){ex.textContent='少于两个可用间隔，没有两档切法可比较。';return;}
+ if(sorted[0]===sorted[n-1]){
+   ex.textContent='所有可用间隔都是 '+sorted[0]+' ms，没有可把长拍和短拍分开的切口。';
+   return;
+ }
  const best=all[1].cost;
  const options=Array.from({length:n-1},(_,i)=>i+1).filter(i=>i!==j).map(i=>({i,c:seg(0,i).cost+seg(i,n).cost}));
  const ranked=[...options].sort((a,b)=>a.c-b.c);
