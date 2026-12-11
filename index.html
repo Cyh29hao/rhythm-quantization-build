@@ -726,6 +726,28 @@ button.noteAudition:hover{color:#fff;background:#285043}
 .launchPad{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}.launchPad button{min-height:36px;font-size:13px}
 @media(max-width:450px){.coverAudition{margin-top:12px}.coverTradeoff{padding-inline:5px}}
 .coverSoundStatus{flex:1 0 100%;color:#f7d5a5!important}
+</style><style>
+/* Keep the compact board graphic; give fingers full-size controls around it. */
+#analysisPage .algorithmRoute{list-style:none;padding:0;gap:.42rem}
+#analysisPage .algorithmRoute a{display:flex;align-items:center;min-height:44px;padding:.3rem .58rem;border:1px solid #43645a;border-radius:6px;background:#142b25;color:#d2e9d8}
+#analysisPage .algorithmRoute a:hover{background:#22463a}
+:where(button,a,input,select,summary):focus-visible{outline:2px solid #ffe9ae;outline-offset:3px}
+#labChart .fmPoint:focus-visible .fmHold{stroke:#fff4cf;stroke-width:2.8}
+#labChart .fmPoint:focus-visible .fmDot{stroke:#fff4cf;stroke-width:2.4}
+#labChart .fmPoint:focus-visible{opacity:1!important}
+.mapKeyGuide{color:#bfdbc8;font-size:.8rem;margin:.25rem 0 .5rem}
+#labChart:not(:focus-within)+.mapKeyGuide{display:none}
+@media(max-width:650px),(pointer:coarse){
+ #analysisPage .algorithmRoute a,#mapTiers button.mapTier,#notePrev,#noteNext,#guide button,#measureNote,#studyReplaySelect,.simAdvanced summary,.replayActions button{min-height:44px}
+ .simAdvanced summary{display:list-item;padding-block:10px}
+ .simulationBox input[type=range],#volume{height:36px;margin-block:0;touch-action:pan-y}
+ .simulationBox .simRow{grid-template-columns:minmax(0,1fr) auto auto;column-gap:.48rem;row-gap:0}
+ .simulationBox .simRow label{grid-column:1}
+ .simulationBox .simRow input{grid-column:1/-1;grid-row:2;margin-inline:0}
+ .simulationBox .simRow output{grid-column:2;grid-row:1}
+ .simulationBox .simRow #shuffle{grid-column:3;grid-row:1;min-height:38px}
+ #analysisPage .algorithmRoute{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -792,7 +814,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
  <div class="scoreCompare" id="takeScoreCompare" hidden><span>量化对照 · 不计入总分</span><strong id="takeScoreCompareValue"></strong></div>
  <details class="scoreDetails"><summary>档位、时值与评分说明</summary><div id="takeGradeScores" class="takeGradeScores"></div><p id="takeGradeWhy"></p></details></section><div class="cardHead"><h3>看一看：每个音挪到了哪？</h3></div><p id="analysisSource" class="analysisSource" hidden></p><div class="labMetric"><div class="metricSwitch" role="group" aria-label="分布指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔</button><button type="button" data-metric="hold" aria-pressed="false">按住时长</button></div><span class="actualKey" aria-label="点的颜色代表原样、量化和实际档位"><i class="dot raw"></i><span id="mapInputLabel">模拟演奏</span>　<i class="dot fit"></i><span id="mapOutputLabel">量化</span>　<span class="centerKey"><i class="dot target"></i>实际档位</span></span></div>
 <p class="mapPitchRule"><strong>音高不变，只调时间。</strong> 点橙色或绿色音符可试听。</p><div id="mapTiers" class="mapTiers"></div><p id="tierStatus" class="tierStatus" role="status" hidden></p><p id="classificationTip" class="classificationTip"><strong>怎样更容易分档？</strong> 同样长的拍子弹得越匀、长短拍拉得越开，越容易看见多个档位。时长混在一起，通常只分少数几档，甚至保留原样。比如短拍约 320 ms、长拍约 640 ms，各自波动 ±10%，即使最慢的短拍（352 ms）和最快的长拍（576 ms）仍相差约 64%。算法要求实际分界至少差 20%，且组间缝隙明显大于组内缝隙；不是每个音弹准 20% 就一定分档。</p><p id="mapFollowing" class="mapFollowing" hidden></p><div id="fourMap" class="fourMap"><p class="mapIntro" id="mapMetricHelp"><span>上、下两行是回放的时间轴；中间两行是各音的时长分布。点圆点看单音对比。</span></p>
-<div id="labChart" tabindex="-1" aria-label="演奏到回放的四层映射"></div>
+<div id="labChart" tabindex="-1" aria-label="演奏到回放的四层映射"></div><p id="mapKeyGuide" class="mapKeyGuide">← / → 切换并试听；Enter 听原样，Shift + Enter 听回放。</p>
 <div id="mapZoom" class="mapZoom" aria-label="选中片段放大"></div><p id="mapStatus" class="mapStatus" aria-live="polite"></p></div><div class="labNote"><button id="notePrev" type="button" aria-label="试听前一个音">←</button><button id="noteNext" type="button" aria-label="试听后一个音">→</button><span class="notePosition" id="notePosition"></span><output id="labNoteDetail" aria-live="polite"></output></div></div></div>
  </div></section>
  </section>
@@ -1060,7 +1082,10 @@ function renderStudyReplay(ev,replay,trace){
  $('replayHearFit').onclick=()=>void window.SW3Demo.previewNote(replay[index].key,replay[index].hold);
  $('replayLocate').onclick=()=>{
   document.querySelector('button[data-metric='+ (index===ev.length-1?'hold':'ioi') +']').click();
-  window.focusStudyNote?.(index);$('plotPanel').scrollIntoView({block:'center'});
+  window.focusStudyNote?.(index);
+  const diagram=$('labChart');
+  (diagram.querySelector('[data-point="'+index+'"]')||diagram).focus({preventScroll:true});
+  diagram.scrollIntoView({block:'start'});
  };
  show(changedPoint?.index??protectedPoint?.index??0);
 }
@@ -2874,7 +2899,7 @@ function drawFourMap(active,slot){
   const m1=ton(a0[i]+(hold?ao.hold:ao.hold+ao.rest)/2),m2=bo?ton(b0[i]+(hold?bo.hold:bo.hold+bo.rest)/2):null;
   const y=(i%5-2)*2.1, av=aa[i]===null?null:son(aa[i]),bv=bb[i]===null?null:son(bb[i]);
   const pitch=keys(ao.key)?.pitch??String(ao.key);
-  const g=el('g',{class:'fmPoint','data-point':i,'data-pitch':pitch,role:'button',tabindex:i===active.index?'0':'-1','aria-label':'试听第 '+(i+1)+' 音 '+pitch+(aa[i]===null?'；末音没有后继起音':'，'+aa[i]+(bb[i]===null?'':' 到 '+bb[i])+' 毫秒')});
+  const g=el('g',{class:'fmPoint','data-point':i,'data-pitch':pitch,role:'button',tabindex:i===active.index?'0':'-1','aria-describedby':'mapKeyGuide','aria-label':'试听第 '+(i+1)+' 音 '+pitch+(aa[i]===null?'；末音没有后继起音':'，'+aa[i]+(bb[i]===null?'':' 到 '+bb[i])+' 毫秒')});
   function track(o,st,py,hw,color,side){
    if(!o)return;
    const b=ton(st), soundEnd=ton(st+o.hold), edge=ton(st+o.hold+(hold?0:o.rest));
@@ -3636,6 +3661,7 @@ document.addEventListener('click',e=>{
    if(route!=='play')go('play');
    if(guide.open)return;
    opener=help.closest('#labNav')?document.querySelector('.pageTools [data-guide]'):help;
+   if(!opener?.getClientRects().length)opener=toggle;
    hideMenu();guide.showModal();return;
  }
  if(!e.target.closest('.labMenu'))hideMenu();
