@@ -666,6 +666,32 @@ button.noteAudition:hover{color:#fff;background:#285043}
 @media(max-width:490px){.guideStart{grid-template-columns:1fr}}
 .simulationBox .simFeel{color:#e3eac0;font-weight:600}.simHint>span{display:block}
 .sampleAudioHint{flex:1 0 100%;color:#bdd4c4;font-size:12px;line-height:1.4}
+</style><style>
+#takeGrade[hidden]{display:none}
+.takeGrade{padding:.65rem .72rem;margin:0 0 .9rem;border:1px solid #3b6051;border-radius:9px;background:#17312a;color:#dcebe3;line-height:1.5;font-size:.83rem;overflow-wrap:anywhere}
+.takeGrade header{display:flex;align-items:baseline;gap:.25rem .9rem;flex-wrap:wrap;margin-bottom:.45rem}
+.takeGrade h3{margin:0;font-size:1rem;color:#eff9e4}
+.takeGrade p{margin:0}.takeGrade header p{color:#bbdaca}
+.takeGradeScores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.takeGradeScores p{padding:.38rem .46rem;border-radius:5px;background:#10251f}
+.takeGradeScores strong{display:block;color:#d9eebd}
+#takeGradeWhy{margin-top:.45rem;color:#b4cfc0}
+@media(max-width:600px){.takeGradeScores{grid-template-columns:1fr}}
+
+.boardControls{margin:9px 0 0;padding:9px 10px 7px;background:#172d23;border:1px solid #3c5c4a;border-radius:8px}
+.boardModeHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:13px;margin-bottom:6px}
+.boardModeHead span,.boardModeNote{font-size:12px;color:#b6d5c0}
+.boardModeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.boardModeChoices button{min-width:0;border:1px solid #4b6b57;border-radius:5px;background:#203a2d;color:#e0ecdf;padding:5px 3px;font-size:13px;line-height:1.3;cursor:pointer}
+.boardModeChoices button[aria-pressed=true]{border-color:#addea0;color:#e5f2d7;background:#2b4d35}
+.boardModeChoices small{display:block;margin-top:3px;font-size:10px;color:#c4dac8}
+.compareModeNote{margin:0 0 2px;color:#bed5c7;font-size:12px;line-height:1.45}.boardModeNote{margin:5px 0 0}.boardStatus{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.boardStatus:has(p:empty){display:none}#board .boardStatus #session{padding:0;margin:0;background:none;border:0;font-size:12px;line-height:1.42;color:#d6e6dc}
+.statusLight{width:6px;height:6px;flex:none;align-self:center;border-radius:50%;background:#97bda0}
+.boardStatus:has(p[data-kind=record]) .statusLight{background:#ff9a83}
+.boardStatus:has(p[data-kind=notice]) .statusLight{background:#f1c786}
+#replayLabel{display:block}
+#plotPanel[data-board-kind=raw] .centerKey,#plotPanel[data-board-kind=fixed] .centerKey{display:none}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -699,12 +725,22 @@ button.noteAudition:hover{color:#fff;background:#285043}
  </div>
 </section>
 <section id="playPage" data-page="play" hidden aria-labelledby="playTitle">
- <header class="pageHead"><div><a href="#home" class="playBack" data-route="home">← 返回封面</a><p class="eyebrow">01 / 演奏与回放</p><h2 id="playTitle" tabindex="-1">电子琴试玩</h2></div><div class="pageTools"><button type="button" class="quietButton" data-guide="open">操作说明</button><button type="button" class="primary" id="analyzeCurrent" data-route="analysis">分析这次演奏 <span aria-hidden="true">→</span></button></div></header>
- <p class="playLead">先选一首曲目听听，或按 <b>KEY2 开始录音</b>，弹几下再按一次结束。</p>
- <section id="board" class="workbench labBench" aria-label="演奏工作区"><div class="instrumentColumn"><select id="songs" hidden aria-label="曲目" ><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>FPGA</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1<small>（电源）</small></b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2<small>（原样）</small></b></label><label><input type="checkbox" id="sw3"><span></span><b>SW3<small>（量化）</small></b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
-<div class="actions"><button type="button" id="preset"><b>KEY1</b> 播放曲谱</button><button type="button" id="record"><b>KEY2</b><span id="recordLabel">开始录音</span></button><button type="button" id="replay"><b>KEY3</b> 回放</button><button type="button" id="reset"><b>KEY4</b> 清空</button></div></div>
-<p class="recordHint" id="recordHint">等 <b>KEY2 显示「结束录音」</b>再弹。部分设备第一下可能没被录到；音数不变时，先用慢一点的第一下重录。</p><p id="session" class="recordState" role="status" aria-live="polite"></p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#labData">对照回放 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
- <section class="scoreCard" aria-labelledby="scoreHeading"><div class="cardHead"><h3 id="scoreHeading">先选一首：曲目示例</h3><button type="button" class="quietButton" id="scorePlay">听曲谱</button></div><div class="songChoice" role="group" aria-label="曲目"><button type="button" data-song="twinkle" aria-pressed="true">小星星 <span class="songLevel">入门</span></button><button type="button" data-song="bee" aria-pressed="false">小蜜蜂 <span class="songLevel">中等</span></button><button type="button" data-song="bells" aria-pressed="false">Jingle Bells <span class="songLevel">较难</span></button></div><div id="scoreText"></div></section><div id="desktopSim"></div></div><div class="playRight"><div class="labData" id="labData" tabindex="-1"><div class="cardHead"><h3>回放对照</h3></div><div class="labDataHead"><div class="sourceChoice" role="group" aria-label="回放来源"><button id="sourceSong" type="button" aria-pressed="true">曲目示例</button><button id="sourceTake" type="button" aria-pressed="false" disabled>我的录音</button></div><label>音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
+ <header class="pageHead"><div><a href="#home" class="playBack" data-route="home">← 返回封面</a><p class="eyebrow">01 / 先弹，再听</p><h2 id="playTitle" tabindex="-1">弹一段，听节奏怎么变</h2></div><div class="pageTools"><button type="button" class="quietButton" data-guide="open">操作说明</button><button type="button" class="primary" id="analyzeCurrent" data-route="analysis">分析这次演奏 <span aria-hidden="true">→</span></button></div></header>
+ <p class="playLead">先听右边的示例，或用左边的琴录一段。录好后，切换开关听三种回放。</p>
+ <section id="board" class="workbench labBench" aria-label="演奏工作区"><div class="instrumentColumn"><select id="songs" hidden aria-label="曲目" ><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>FPGA</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1<small>（电源）</small></b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2<small>（记时）</small></b></label><label><input type="checkbox" id="sw3" checked><span></span><b>SW3<small>（对齐）</small></b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
+<div class="actions"><button type="button" id="preset"><b>KEY1</b> 播放曲谱</button><button type="button" id="record"><b>KEY2</b><span id="recordLabel">开始录音</span></button><button type="button" id="replay"><b>KEY3</b><span id="replayLabel">量化回放</span></button><button type="button" id="reset"><b>KEY4</b> 清空</button></div></div>
+<section class="boardControls" aria-label="选择板上回放方式">
+  <div class="boardModeHead"><strong>KEY3 怎么回放？</strong><span>SW1 开启供电</span></div>
+  <div class="boardModeChoices" role="group" aria-label="KEY3 回放方式">
+   <button type="button" data-board-mode="quant" aria-pressed="true">量化回放 <small>三个开关全开</small></button>
+   <button type="button" data-board-mode="raw" aria-pressed="false">原样回放 <small>仅关 SW3</small></button>
+   <button type="button" data-board-mode="fixed" aria-pressed="false">只记音符 <small>关闭 SW2、SW3</small></button>
+  </div>
+  <div class="boardModeNote" id="boardModeNote">保留音高和音序，对齐落键节奏。</div>
+  <div class="boardStatus"><span class="statusLight" aria-hidden="true"></span><p id="session" class="recordState" role="status" aria-live="polite"></p></div>
+ </section>
+ <p class="recordHint" id="recordHint">等 KEY2 显示「结束录音」再落键。若第一音偶尔漏录，先放慢第一下重录。</p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#labData">对照回放 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
+ <section class="scoreCard" aria-labelledby="scoreHeading"><div class="cardHead"><h3 id="scoreHeading">先选一首：曲目示例</h3><button type="button" class="quietButton" id="scorePlay">听曲谱</button></div><div class="songChoice" role="group" aria-label="曲目"><button type="button" data-song="twinkle" aria-pressed="true">小星星 <span class="songLevel">入门</span></button><button type="button" data-song="bee" aria-pressed="false">小蜜蜂 <span class="songLevel">中等</span></button><button type="button" data-song="bells" aria-pressed="false">Jingle Bells <span class="songLevel">较难</span></button></div><div id="scoreText"></div></section><div id="desktopSim"></div></div><div class="playRight"><div class="labData" id="labData" tabindex="-1"><div class="cardHead"><h3>先听：量化前后有什么不同？</h3></div><p class="compareModeNote">这里是前后对照，不会改动板上的开关。用 KEY3 试听所选的板上模式。</p><div class="labDataHead"><div class="sourceChoice" role="group" aria-label="回放来源"><button id="sourceSong" type="button" aria-pressed="true">曲目示例</button><button id="sourceTake" type="button" aria-pressed="false" disabled>我的录音</button></div><label>音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
 <div class="labAudio"><div id="sampleAudio"><span id="sampleTitle"></span><small id="sampleAudioHint" class="sampleAudioHint"></small><span id="songOrigin" hidden></span><span id="cleanDetail" hidden></span><button type="button" class="listenbtn" data-track="clean" hidden><i aria-hidden="true">▶</i><strong id="cleanName">曲谱</strong></button><button type="button" class="listenbtn" data-track="raw"><i aria-hidden="true">▶</i><strong>模拟演奏</strong></button><button type="button" class="listenbtn" data-track="quant"><i aria-hidden="true">▶</i><strong>量化后</strong></button></div><div id="takeAudio" hidden><span id="takeOrigin">我的录音</span><button id="takePlayRaw" type="button" disabled aria-pressed="false">▶ 原样</button><button id="takePlayFit" type="button" disabled aria-pressed="false">▶ 量化</button></div><button id="stop" type="button">停止</button><output id="clockReadout">0.00 s</output></div>
 <div id="listen"><div class="plot" id="plot" aria-label="同步时间轴"><div id="lanes"></div></div></div><div id="takeCompare" hidden><div id="takeTracks" class="takeTracks" aria-label="同步时间轴"></div></div>
 <div id="mobileSim"><section class="simulationBox" id="simulationBox" aria-label="曲目模拟参数">
@@ -717,8 +753,8 @@ button.noteAudition:hover{color:#fff;background:#285043}
  </div></details>
  </section></div>
  <p id="adjustCounts" class="adjustCounts" aria-live="polite"></p></div>
- <div id="playMap"><div id="plotPanel" class="labData analysisPlot"><div class="cardHead"><h3>节奏量化图</h3></div><p id="analysisSource" class="analysisSource" hidden></p><div class="labMetric"><div class="metricSwitch" role="group" aria-label="分布指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔</button><button type="button" data-metric="hold" aria-pressed="false">按住时长</button></div><span class="actualKey" aria-label="点的颜色代表原样、量化和实际档位"><i class="dot raw"></i><span id="mapInputLabel">模拟演奏</span>　<i class="dot fit"></i>量化　<span class="centerKey"><i class="dot target"></i>实际档位</span></span></div>
-<p class="mapPitchRule"><strong>音高不变，只调时间。</strong> 点橙色或绿色音符可试听。</p><div id="mapTiers" class="mapTiers"></div><p id="tierStatus" class="tierStatus" role="status" hidden></p><p id="classificationTip" class="classificationTip"><strong>怎样更容易分档？</strong> 同类拍子尽量弹匀，长短拍要拉开。比如短拍约 320 ms、长拍约 640 ms，各自波动 ±10%，即使最慢的短拍（352 ms）和最快的长拍（576 ms）仍相差约 64%。算法要求实际分界至少差 20%，且组间缝隙明显大于组内缝隙；不是每个音弹准 20% 就一定分档。</p><p id="mapFollowing" class="mapFollowing" hidden></p><div id="fourMap" class="fourMap"><p class="mapIntro" id="mapMetricHelp"><span>上、下两行是回放的时间轴；中间两行是各音的时长分布。点圆点看单音对比。</span></p>
+ <div id="playMap"><div id="plotPanel" class="labData analysisPlot"><section class="takeGrade" id="takeGrade" hidden aria-labelledby="takeGradeTitle"><header><h3 id="takeGradeTitle">这段录音的节奏评估</h3><p id="takeGradeSong"></p></header><div id="takeGradeScores" class="takeGradeScores"></div><p id="takeGradeWhy"></p></section><div class="cardHead"><h3>再看：每个音的时间怎么变？</h3></div><p id="analysisSource" class="analysisSource" hidden></p><div class="labMetric"><div class="metricSwitch" role="group" aria-label="分布指标"><button type="button" data-metric="ioi" aria-pressed="true">起音间隔</button><button type="button" data-metric="hold" aria-pressed="false">按住时长</button></div><span class="actualKey" aria-label="点的颜色代表原样、量化和实际档位"><i class="dot raw"></i><span id="mapInputLabel">模拟演奏</span>　<i class="dot fit"></i><span id="mapOutputLabel">量化</span>　<span class="centerKey"><i class="dot target"></i>实际档位</span></span></div>
+<p class="mapPitchRule"><strong>音高不变，只调时间。</strong> 点橙色或绿色音符可试听。</p><div id="mapTiers" class="mapTiers"></div><p id="tierStatus" class="tierStatus" role="status" hidden></p><p id="classificationTip" class="classificationTip"><strong>怎样更容易分档？</strong> 同样长的拍子弹得越匀、长短拍拉得越开，越容易看见多个档位。时长混在一起，通常只分少数几档，甚至保留原样。比如短拍约 320 ms、长拍约 640 ms，各自波动 ±10%，即使最慢的短拍（352 ms）和最快的长拍（576 ms）仍相差约 64%。算法要求实际分界至少差 20%，且组间缝隙明显大于组内缝隙；不是每个音弹准 20% 就一定分档。</p><p id="mapFollowing" class="mapFollowing" hidden></p><div id="fourMap" class="fourMap"><p class="mapIntro" id="mapMetricHelp"><span>上、下两行是回放的时间轴；中间两行是各音的时长分布。点圆点看单音对比。</span></p>
 <div id="labChart" tabindex="-1" aria-label="演奏到回放的四层映射"></div>
 <div id="mapZoom" class="mapZoom" aria-label="选中片段放大"></div><p id="mapStatus" class="mapStatus" aria-live="polite"></p></div><div class="labNote"><button id="notePrev" type="button" aria-label="前一个音">←</button><button id="noteNext" type="button" aria-label="后一个音">→</button><span class="notePosition" id="notePosition"></span><output id="labNoteDetail" aria-live="polite"></output></div></div></div>
  </div></section>
@@ -1013,7 +1049,7 @@ window.SW3StudyFit=fit;
  <dialog id="guide" aria-labelledby="guideTitle"><div class="guideInner"><div class="cardHead"><h2 id="guideTitle">操作说明</h2><button type="button" class="quietButton" id="guideClose" aria-label="关闭说明">关闭</button></div>
  <div class="guideStart"><section><h3>只想听听效果</h3><p>选一首曲目，把模拟偏差拉到 10–15%，先听「模拟演奏」，再听「量化后」。要听没有偏差的曲谱，按 KEY1。</p></section><section><h3>想录自己弹的</h3><p>按 KEY2，等它显示「结束录音」后再弹；再按一次就能对听两版。用屏幕琴键，或照简谱旁的字母用电脑键盘演奏。</p></section></div>
  <h3>录音最多 64 个音 / 30 秒</h3><p>从第一个录下的音开始计时，先到哪个上限就先停。第 64 个音通常在松键时结束录音；若 30 秒先到，按住的音会截到时限。已录内容会保留，并自动切到「我的录音」；后面弹的音不会加进这段录音。首音偶尔漏录，若音数没变，可以重新开始，等界面提示后再落键。</p>
- <h3>回放与图表</h3><p>量化不改弹入的音高或音序，只调整按住时长与松键后的空档。图的两条外轨是演奏时间轴，中间两排按毫秒显示每音的原样和回放时值。末音没有下一次落键，只能比较按住时长。</p><h3>模拟参数</h3><p>模拟偏差控制每个时值相对于曲谱的随机波动上限。「高级」里可按音为单位随机添加停顿：频率是每音之后出现的概率，停顿时长在 0 到设定上限之间抽取，近似截断正态分布，集中在上限的一半附近。它是额外的单向停顿，与每拍的双向模拟偏差分开。参数只影响曲目示例，不会修改自己的录音。</p><p>仅开模拟偏差，不加停顿：每首曲子各试了 80 组。偏差上限 15% 时，能分出多档的是《小星星》79 组、《小蜜蜂》80 组、《Jingle Bells》71 组；上限 25% 时分别只有 32、24、8 组。这里统计的是分出多档，不是逐拍分类正确率。</p><h3>板上开关与指示灯</h3><p>SW1 控制电源。KEY3 按下时读取 SW2 和 SW3：关 SW2 用固定节奏；开 SW2、关 SW3 按录音时序回放；两者都开则尝试量化。</p>
+ <h3>回放与图表</h3><p>量化不改弹入的音高或音序，只调整按住时长与松键后的空档。图的两条外轨是演奏时间轴，中间两排按毫秒显示每音的原样和回放时值。末音没有下一次落键，只能比较按住时长。</p><h3>模拟参数</h3><p>模拟偏差控制每个时值相对于曲谱的随机波动上限。「高级」里可按音为单位随机添加停顿：频率是每音之后出现的概率，停顿时长在 0 到设定上限之间抽取，近似截断正态分布，集中在上限的一半附近。它是额外的单向停顿，与每拍的双向模拟偏差分开。参数只影响曲目示例，不会修改自己的录音。</p><p>仅开模拟偏差，不加停顿：每首曲子各试了 80 组。偏差上限 15% 时，能分出多档的是《小星星》79 组、《小蜜蜂》80 组、《Jingle Bells》71 组；上限 25% 时分别只有 32、24、8 组。这里统计的是分出多档，不是逐拍分类正确率。</p><h3>板上开关与指示灯</h3><p>默认三个开关全开。按 KEY3：全开会尝试量化；只关 SW3 会完整保留原本弹出的节奏；关 SW2 和 SW3 只回放音高与音序，每个音用同样的发声与间隔。切换只影响下一次 KEY3，不会抹掉已录的原时序。右栏的对照试听不拨动开关，也不当作板上回放。</p>
  <dl class="ledGuide"><dt>LED1 / LED2 / LED3</dt><dd>这一音按住的时间变短 / 不变 / 变长</dd><dt>LED4 / LED5 / LED6</dt><dd>这一音松键后的空档变短 / 不变 / 变长</dd><dt>LED7</dt><dd>正在使用量化回放模式</dd><dt>LED8</dt><dd>这一段录音确实有时值被调整</dd></dl><p>录音缓冲区满时，LED1–7 同亮；末音没有下一音，不比较后续空档。</p>
  <h3>录音文件</h3><p id="fileStatus" role="status" aria-live="polite"></p><div class="labSettings"><button id="importTake" type="button">导入录音</button><input id="takeFile" type="file" accept=".json,application/json" hidden><button id="exportTake" type="button">导出录音</button><span id="modeLabel" hidden></span><output id="takeCount" hidden>0</output><div id="takeLane" hidden></div><span id="compareStatus" hidden></span></div><p>浏览器复现实机的节奏量化程序，使用合成音色。实机预置《小星星》，另外两曲是网页加的。</p><button type="button" class="primary" id="guideDone">返回电子琴</button>
  </div></dialog>
@@ -2385,13 +2421,15 @@ const duration=(a,tail=true)=>a.reduce((n,e,i)=>n+e.hold+(i===a.length-1&&!tail?
 const keys=k=>B.keys[k-1];
 const switchOn=()=>document.getElementById('sw1').checked;
 const kind=()=>!$('sw2').checked?'fixed':$('sw3').checked?'quant':'raw';
-const modenames={fixed:'固定节奏回放',raw:'原样回放',quant:'量化回放'};
-const msg=(s,kind='')=>{const e=$('session');e.textContent=s;e.dataset.kind=kind;
+const modenames={fixed:'只记音符',raw:'原样回放',quant:'量化回放'};
+const modeHints={fixed:'只留音高和音序：各音发声 260 ms、空档 40 ms。',raw:'照原本弹法回放：按住和空档都不变。',quant:'保留音高和音序，尝试对齐落键节奏。'};
+const msg=(s,kind='')=>{const e=$('session');if(e.textContent!==s)e.textContent=s;e.dataset.kind=kind;
  if(document.body.dataset.view==='analysis'){const out=$('analysisAudStatus');out.textContent=s;out.hidden=!s;}
 };
-function setComparisonSwitches(fit){
- $('sw2').checked=true;
- $('sw3').checked=!!fit;
+function setBoardMode(next){
+ $('sw1').checked=true;
+ $('sw2').checked=next!=='fixed';
+ $('sw3').checked=next==='quant';
  syncBoard();
 }
 const safeNum=(x,lo,hi)=>Math.max(lo,Math.min(hi,Number(x)||lo));
@@ -2419,7 +2457,11 @@ function syncAnalysisAudio(){
 }
 function syncBoard(){
  if(document.body.dataset.view==='analysis')syncAnalysisAudio();
- $('modeLabel').textContent=switchOn()?modenames[mainJob?.latchedKind??kind()]:'电源已关闭';
+ const next=kind(), currentBoard=mainJob?.tag==='replay'?mainJob.latchedKind:null;
+ $('modeLabel').textContent=switchOn()?modenames[currentBoard??next]:'电源已关闭';
+ $('replayLabel').textContent=currentBoard?'停止回放':switchOn()?modenames[next]:'回放';
+ $('boardModeNote').textContent=!switchOn()?'电源已关，无法弹奏或回放。':currentBoard&&currentBoard!==next?'正在'+modenames[currentBoard]+'；下次切到'+modenames[next]+'。':next==='fixed'&&$('sw3').checked?'SW2 已关；单开 SW3 不会量化。KEY3 只按固定节奏回放音序。':modeHints[next];
+ document.querySelectorAll('[data-board-mode]').forEach(b=>b.setAttribute('aria-pressed',String(switchOn()&&b.dataset.boardMode===next)));
  $('powerDot').classList.toggle('off',!switchOn());
  $('takeCount').textContent=String(recording?rec.length:take.length);
  $('record').classList.toggle('engaged',recording);
@@ -2468,6 +2510,7 @@ function quiet(v,when=ctx?.currentTime??0){
  try{v.g.gain.cancelScheduledValues(when);v.g.gain.setValueAtTime(0,when);v.o.stop(when+.003);}catch(_){}
 }
 function stopTransport(){
+ const boardWasPlaying=mainJob?.tag==='replay';
  moveMapPlayhead(null,0,-1);
  scorePlayingNote(-1);
  epoch++;
@@ -2481,6 +2524,7 @@ function stopTransport(){
  for(const b of document.querySelectorAll('.listenbtn')){b.setAttribute('aria-pressed','false');b.querySelector('i').textContent='▶';}
  for(let i=1;i<=8;i++)led(i,false);
  showKey(0);showMode(recording?2:0);syncBoard();
+ if(boardWasPlaying)drawSpectrum();
 }
 function haltPlayback(txt){
  const on=!!mainJob;
@@ -2597,8 +2641,14 @@ function current(){
  return source==='take'?{raw:take,fit:takeResult?.events,trace:takeTrace,index:takeIndex}:
    {raw:compiled.raw||[],fit:compiled.quant||[],trace:sampleTrace,index:selectedNote};
 }
+function visibleMap(){
+ const x=current();
+ if(source!=='take'||mainJob?.tag!=='replay'||document.body.dataset.view!=='play'||mainJob.latchedKind==='quant')return x;
+ const boardKind=mainJob.latchedKind;
+ return {...x,fit:mainJob.boardEvents,trace:null,boardKind};
+}
 function highlightNotes(){
- const active=current(), idx=active.index, a=active.raw[idx], b=active.fit?.[idx];
+ const active=visibleMap(), idx=active.index, a=active.raw[idx], b=active.fit?.[idx];
  highlightFourMap(idx);
  document.querySelectorAll('#labChart [data-point]').forEach(n=>{const on=+n.dataset.point===idx;n.classList.toggle('chosen',on);n.setAttribute('tabindex',on?'0':'-1');});
  document.querySelectorAll('#takeTracks .tlRail').forEach(r=>Array.from(r.querySelectorAll('.holdbar')).forEach((el,i)=>el.classList.toggle('crossOn',i===takeIndex)));
@@ -2632,8 +2682,8 @@ function drawFourMap(active,slot){
  const allCenters=(active.trace?.groups||[]).map(g=>+g.center).filter(Number.isFinite);
  const centers=hold?[]:allCenters;
  const tier=$('mapTiers');selectedTier=null;tier.replaceChildren();$('tierStatus').hidden=true;
- $('classificationTip').hidden=hold;
- if(!hold){
+ $('classificationTip').hidden=hold||!!active.boardKind;
+ if(!hold&&!active.boardKind){
  const cap=document.createElement('strong');
  cap.textContent=allCenters.length?'本段采用 '+allCenters.length+' 个起音间隔档位':'本段未采用起音间隔档位';
  tier.append(cap);
@@ -2771,7 +2821,7 @@ function highlightFourMap(i){
  const title=document.createElement('strong');title.textContent='第 '+(i+1)+' 音 · '+(keys(a.key)?.pitch??a.key)+' · 片段放大';
  zoom.append(title);
  const audition=document.createElement('div');audition.className='mapAudition';
- for(const [side,name,e] of [['raw',source==='song'?'模拟':'原样',a],['fit','量化',b]])if(e){
+ for(const [side,name,e] of [['raw',source==='song'?'模拟':'原样',a],['fit',m.active.boardKind==='fixed'?'定时':m.active.boardKind==='raw'?'回放':'量化',b]])if(e){
    const btn=document.createElement('button');btn.type='button';btn.className='noteAudition';btn.dataset.noteListen=side;
    btn.textContent='▶ '+name+' '+(keys(e.key)?.pitch??e.key);
    btn.onclick=()=>mapAudition(i,side);audition.append(btn);
@@ -2779,7 +2829,7 @@ function highlightFourMap(i){
  zoom.append(audition);
  if(q.rawVal!==null){const hint=document.createElement('span');hint.className='mapZoomKey';hint.textContent=metric==='ioi'?'按住 + 空档 = 起音间隔':'仅统计按住的发声时间';zoom.append(hint);}
  if(q.rawVal===null){
-   const word=document.createElement('span');word.textContent='末音没有下一次落键，不分档；按住时长原样保留。';zoom.append(word);
+   const word=document.createElement('span');word.textContent=m.active.boardKind==='fixed'?'末音没有下一次落键；定时回放仍使用固定音长。':'末音没有下一次落键，不分档；按住时长原样保留。';zoom.append(word);
  }
  {
    const full=metric==='ioi'&&q.rawVal!==null, max=Math.max(1,full?q.rawVal:a.hold,(full?q.fitVal:b?.hold)??0);
@@ -2826,17 +2876,106 @@ function highlightFourMap(i){
   badge('path',{d:'M'+q.m1+' 42Q'+q.m1+' 76 '+mid+' 110',stroke:'#e4b078',class:'fmTailPath',fill:'none'});
   badge('path',{d:'M'+mid+' 130Q'+q.m2+' 164 '+q.m2+' 205',stroke:'#aeda97',class:'fmTailPath',fill:'none'});
   badge('rect',{x:mid-51,y:110,width:102,height:20,rx:5,class:'fmTailBadge'});
-  badge('text',{x:mid,y:124,'text-anchor':'middle',class:'fmTailText'},'末音 · 原样保留');
+  badge('text',{x:mid,y:124,'text-anchor':'middle',class:'fmTailText'},m.active.boardKind==='fixed'?'末音 · 固定音长':'末音 · 原样保留');
  }
  const snap=(x,y)=>x+(y===undefined?'':(' → '+y))+' ms';
  const why={'long-rest':'长停顿原样保留','movement-limit':'超过 28% 改动上限，原样保留','ramp-protected':'保留这段演奏的整体快慢变化','minimum-articulation':'保留原有发声与空档','steady':'间隔已较一致，原样保留'}[m.active.trace?.points?.[i]?.status];
- const tail=q.rawVal===null?'末音无下一次落键；按住 '+a.hold+' ms 原样保留。':(why?why+'。':'');
+ const tail=q.rawVal===null?(m.active.boardKind==='fixed'?'末音没有下一次落键，按固定音长回放。':'末音无下一次落键；按住 '+a.hold+' ms 原样保留。'):(why?why+'。':'');
  out.textContent='第 '+(i+1)+' 音的落键时刻：'+snap(q.rawStart,q.fitStart)+(tail?'。'+tail:'。');
 }
 
+
+// Estimate score identity from note order, never from fitted timing or selected song.
+function alignTake(raw,score){
+ const n=raw.length,m=score.length;
+ const rows=Array.from({length:n+1},()=>Array.from({length:m+1},()=>({c:0,k:0,d:''})));
+ for(let i=1;i<=n;i++)rows[i][0]={c:i,k:0,d:'I'};
+ for(let j=1;j<=m;j++)rows[0][j]={c:j,k:0,d:'D'};
+ const less=(a,b)=>a.c-b.c || b.k-a.k;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+   const eq=raw[i-1].key===score[j-1].key, a=rows[i-1][j-1], b=rows[i-1][j], c=rows[i][j-1];
+   rows[i][j]=[{c:a.c+(eq?0:1),k:a.k+(eq?1:0),d:eq?'M':'X'},{c:b.c+1,k:b.k,d:'I'},{c:c.c+1,k:c.k,d:'D'}].sort(less)[0];
+ }
+ // Nonzero prefix endpoint; don't treat a one-phrase recording as omissions through the whole song.
+ let jbest=1;for(let j=2;j<=m;j++)if(less(rows[n][j],rows[n][jbest])<0)jbest=j;
+ let i=n,j=jbest;const match=[];
+ while(i||j){
+  const z=rows[i][j].d;
+  if(z==='M')match.push([i-1,j-1]);
+  if(z==='M'||z==='X'||z==='I')i--;
+  if(z==='M'||z==='X'||z==='D')j--;
+ }
+ return {match:match.reverse(),j:jbest,c:rows[n][jbest].c,sim:1-rows[n][jbest].c/Math.max(n,jbest)};
+}
+function recognizeTake(raw){
+ if(raw.length<8)return {reason:'至少录到 8 个音才尝试辨认。短句可能和多首歌重合。'};
+ const pool=Object.entries(songs).map(([id,s])=>({id,label:s.label,score:s.events,...alignTake(raw,s.events)}))
+  .sort((a,b)=>b.sim-a.sim||b.match.length-a.match.length);
+ const [best,next]=pool;
+ if(!best||best.sim<.80||best.match.length<8||best.match.length/raw.length<.80||best.match.length/best.j<.80)
+   return {reason:'音序和内置三首曲目的开头都没有足够匹配。可从简谱开头再试，也可能是其他曲目。'};
+ if(next&&best.sim-next.sim<.12)return {reason:'有两首候选的音序过于接近，先不判定。'};
+ return best;
+}
+const medianGrade=a=>{const b=[...a].sort((x,y)=>x-y),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2;};
+function gradeScoreRhythm(raw,fit,recog,trace){
+ if(!recog.id)return null;
+ const pairs=[];
+ for(let i=1;i<recog.match.length;i++){
+  const [a,b]=recog.match[i-1],[a1,b1]=recog.match[i];
+  if(a1===a+1&&b1===b+1){
+   const standard=recog.score[b].hold+recog.score[b].rest;
+   const r=raw[a].hold+raw[a].rest,q=fit?.[a],f=q?q.hold+q.rest:null;
+   if(standard>0&&r>0)pairs.push({i:a,r,f,standard});
+  }
+ }
+ const byTier=new Map(), slots=new Map((trace?.points||[]).map(p=>[p.index,p]));
+ for(const p of pairs){const t=slots.get(p.i);if(t?.center!=null&&t.after===t.center){
+  if(!byTier.has(t.center))byTier.set(t.center,new Set());
+  byTier.get(t.center).add(p.standard);
+ }}
+ const mixed=[...byTier].filter(([,classes])=>classes.size>1).map(([center,classes])=>[center,[...classes].sort((a,b)=>a-b)]);
+ const coverage=Array.from(byTier.values()).filter(classes=>classes.size).length;
+ if(pairs.length<5)return {n:pairs.length,mixed,coverage};
+ const tempo=medianGrade(pairs.map(p=>p.r/p.standard));
+ const distance=(p,key)=>Math.abs(p[key]/(tempo*p.standard)-1), near=(p,key)=>distance(p,key)<=.20+1e-9;
+ return {n:pairs.length,mixed,coverage,raw:pairs.filter(p=>near(p,'r')).length,fit:fit?.length===raw.length?pairs.filter(p=>near(p,'f')).length:null,
+  rawDev:medianGrade(pairs.map(p=>distance(p,'r'))),fitDev:fit?.length===raw.length?medianGrade(pairs.map(p=>distance(p,'f'))):null};
+}
+let lastTakeGrade=null;
+function renderTakeGrade(x){
+ const panel=$('takeGrade');
+ const show=!!x?.raw.length;
+ panel.hidden=!show;
+ if(!show)return;
+ if(lastTakeGrade?.raw===x.raw&&lastTakeGrade?.trace===x.trace)return;
+ lastTakeGrade=x;
+ const rec=recognizeTake(x.raw), graded=gradeScoreRhythm(x.raw,x.fit,rec,x.trace);
+ $('takeGradeSong').textContent=rec.id?'疑似《'+rec.label+'》 · 音序匹配 '+rec.match.length+'/'+x.raw.length+' 音 · 谱首覆盖 '+rec.j+'/'+rec.score.length+' 音':'暂未辨认曲目';
+ const cards=$('takeGradeScores');cards.replaceChildren();
+ const add=(title,body)=>{const p=document.createElement('p'),b=document.createElement('strong');b.textContent=title;p.append(b,body);cards.append(p);};
+ const points=x.trace?.points||[],groups=x.trace?.groups||[],total=Math.max(0,x.raw.length-1);
+ const notInTier=total-points.filter(p=>p.center!==null&&p.center!==undefined&&p.after===p.center).length;
+ const long=points.filter(p=>p.status==='long-rest').length;
+ const guard=points.filter(p=>p.status==='movement-limit'||p.status==='minimum-articulation').length;
+ const distinct=xs=>new Set(xs.slice(0,-1).map(e=>e.hold+e.rest)).size;
+ add('实板采用档位',groups.length?groups.length+' 档 · '+groups.map(g=>g.center+' ms：'+points.filter(p=>p.groupIndex===g.index&&p.after===g.center&&p.center===g.center).length+' 个').join('；'):'无 · 未将间隔归到代表值');
+ add('档外与不同原值',notInTier+'/'+total+' 个未落到代表值'+(long||guard?'（长停顿 '+long+'，保护未归 '+guard+'）':'')+'；不同值 '+distinct(x.raw)+(x.fit?.length===x.raw.length?' → '+distinct(x.fit):'')+' 种');
+ const pct=v=>Math.round(v*100)+'%';
+ add('与曲谱的节奏对应',graded?.raw!==undefined?(graded.raw+'/'+graded.n+' 个接近'+(graded.fit===null?'':' → '+graded.fit+'/'+graded.n+' 个')+'；误差中位数 '+pct(graded.rawDev)+(graded.fitDev===null?'':' → '+pct(graded.fitDev))):rec.id?'仅 '+graded.n+' 个可比较的连续间隔，暂不评分':'未识别，不按曲谱评分');
+ add('档位与曲谱时值',graded?.raw!==undefined&&graded.coverage?graded.mixed.length?graded.mixed.map(([c,vs])=>c+' ms 档混有谱例 '+vs.join(' / ')+' ms').join('；'):'可比较的 '+graded.coverage+' 档未混入不同谱例时值':rec.id?'没有足够已归档的对应间隔':'未识别，不比较曲谱时值');
+ $('takeGradeWhy').textContent=(rec.reason||'仅和内置曲目开头比对音序；谱首覆盖不是整首识别。')+
+  ' 档位按最终落到代表值的起音间隔计数；不同值按毫秒去重，均不含末音。'+
+  (graded?.raw!==undefined?' 曲谱先整体适配录音速度，仅对齐、相邻的同音计算（比较档位时以曲谱的毫秒值区分节拍类型），误差在 ±20% 内记作接近；箭头为原样 → 量化，不计总体分。':'');
+}
+window.SW3Grade={recognize:recognizeTake,rhythm:gradeScoreRhythm};
+
 function drawSpectrum(){
  if(document.body.dataset.view==='analysis')window.renderRecordingStudy?.();
- const x=current(),hold=metric==='hold',slot=$('labChart');
+ const x=visibleMap(),hold=metric==='hold',slot=$('labChart');
+ $('plotPanel').dataset.boardKind=x.boardKind??'quant';
+ $('mapOutputLabel').textContent=x.boardKind==='fixed'?'只记音符':x.boardKind==='raw'?'原样回放':'量化';
+ renderTakeGrade(source==='take'&&!recording?current():null);
  const showTakeShortcut=source==='take'&&take.length&&!recording;
  $('takeShortcut').hidden=!showTakeShortcut;
  if(showTakeShortcut)$('takeSummary').textContent=take.length+' 个音已就绪';
@@ -2852,6 +2991,9 @@ function drawSpectrum(){
  const detail=document.createElement('span');
  detail.textContent=movedIoi===null?'':'　起音间隔：'+movedIoi+' 个改变，'+(io.length-movedIoi)+' 个未变';
  $('adjustCounts').append(detail);
+ if(x.boardKind)$('adjustCounts').textContent=x.boardKind==='fixed'?'KEY3 正在用固定时值回放，未量化。':'KEY3 正在复现原录音，未量化。';
+ if(x.boardKind)$('mapMetricHelp').textContent=x.boardKind==='fixed'?'当前回放只用你弹的音序，每个音使用固定发声与空档。':'当前回放完整保留录音时值，没有改变节奏。';
+ else $('mapMetricHelp').textContent=hold?'算法先量化起音间隔，再把改动分到按住时长和松键空档。按住时长是连带结果，不另分档。':'外侧是输入和回放时间轴；中间是各音的时值。点一个音，可以试听。';
  $('analysisSource').textContent='当前数据：'+src;
  
  slot.setAttribute('aria-label',hold?'按住时间的四层映射':'起音间隔的四层映射');
@@ -2879,10 +3021,8 @@ function playComparison(fit){
  const tag=fit?'takeFit':'takeRaw';
  if(mainJob?.takeTrack===tag){haltPlayback('已停止对照试听。');return;}
  const list=fit?takeResult?.events:take;if(!list?.length)return;
- const useBoard=switchOn();
- setComparisonSwitches(fit);
- msg(fit?'试听同一次演奏的量化结果。':'试听同一次演奏的原始录音。');
- play(copy(list),{tag,board:useBoard,takeTrack:tag,latchedKind:fit?'quant':'raw',quant:fit&&useBoard,changed:takeResult?.changed,raw:take});
+ msg(fit?'对照试听 · 量化后':'对照试听 · 录音原样');
+ play(copy(list),{tag,takeTrack:tag,latchedKind:fit?'quant':'raw'});
 }
 function lightsFor(e,r,tail){
  led(7,true);
@@ -2903,7 +3043,8 @@ async function play(data,opt={}){
  const control=opt.lane&&document.querySelector('.listenbtn[data-track='+opt.lane+']');
  const lane=opt.lane&&document.querySelector('.lane[data-lane='+opt.lane+']');
  const rail=lane?.querySelector('.rail');const curs=rail?.querySelector('.playbar');
- mainJob={tag:opt.tag||'compare',lane:opt.lane||null,takeTrack:opt.takeTrack||null,latchedKind:opt.latchedKind||null};
+ mainJob={tag:opt.tag||'compare',lane:opt.lane||null,takeTrack:opt.takeTrack||null,latchedKind:opt.latchedKind||null,boardEvents:opt.tag==='replay'?data:null};
+ if(opt.tag==='replay')drawSpectrum();
  if(control){control.classList.add('playing');control.querySelector('i').textContent='■';control.setAttribute('aria-pressed','true');}
  lane?.classList.add('playing');
  if(opt.takeTrack){const el=$(opt.takeTrack==='takeRaw'?'takePlayRaw':'takePlayFit');el.setAttribute('aria-pressed','true');}
@@ -2925,12 +3066,12 @@ async function play(data,opt={}){
    if(timeMs>=span+12){
     if(opt.loop&&switchOn()){play(data,opt);return;}
     $('clockReadout').textContent=(span/1000).toFixed(2)+' s';
-    stopTransport();if(opt.board||opt.lane||opt.takeTrack)msg('回放结束。');
+    stopTransport();if(opt.board||opt.lane||opt.takeTrack)msg('回放结束');
     return;
    }
    const elapsed=Math.min(span,Math.max(0,timeMs))/1000;
    while(liveIndex+1<data.length&&timeMs>=noteBoundaries[liveIndex].next)liveIndex++;
-   if(opt.board){
+   if(opt.board||opt.lane||opt.takeTrack){
     const bounds=noteBoundaries[liveIndex],note=data[liveIndex];
     const ringing=timeMs>=bounds.onset&&timeMs<bounds.stop;
     if(visualNote!==(ringing?note.key:0))showKey(ringing?note.key:0);
@@ -2939,8 +3080,8 @@ async function play(data,opt={}){
    $('clockReadout').textContent=elapsed.toFixed(2)+' s';
    if(opt.tag==='preset')scorePlayingNote(timeMs>=0?liveIndex:-1);
    const rightSource=opt.takeTrack||opt.tag==='replay'?'take':'song';
-   const reference=opt.tag==='preset'?'正在听曲谱；图上跟随模拟弹奏中的同一音。':opt.latchedKind==='fixed'?'正在听定时回放；图上跟随录音中的同一音。':'';
-   if(source===rightSource)moveMapPlayhead((opt.quant||opt.lane==='quant')?'fit':'raw',elapsed*1000,timeMs>=0?liveIndex:-1,reference);
+   const reference=opt.tag==='preset'?'正在听曲谱；图上跟随模拟弹奏中的同一音。':opt.latchedKind==='fixed'&&document.body.dataset.view!=='play'?'正在听定时回放；图上跟随录音中的同一音。':'';
+   if(source===rightSource)moveMapPlayhead((opt.quant||opt.lane==='quant'||opt.takeTrack==='takeFit'||(opt.tag==='replay'&&opt.latchedKind==='fixed'))?'fit':'raw',elapsed*1000,timeMs>=0?liveIndex:-1,reference);
    if(curs){const x=Math.min(100,100*elapsed*1000/Number(rail.dataset.span))+'%';document.querySelectorAll('.lane .playbar').forEach(b=>{b.style.left=x;b.classList.add('tracking');});}
    if(opt.takeTrack&&Viz)Viz.playheads($('takeTracks'),elapsed*1000,takeMaxMs);
    drawHandle=requestAnimationFrame(tick);
@@ -3023,7 +3164,7 @@ function press(key,token){
    else{
      if(rec.length){const e=rec[rec.length-1];e.end=Math.min(e.end??at,Math.max(at,e.at+1));}
      const prev=rec.at(-1);
-     recIndex=rec.length;rec.push({key,at:prev?Math.max(prev.at+1,at):at,end:null});msg('录音中 · '+rec.length+' / 64 音','record');updateTakeLane();
+     recIndex=rec.length;rec.push({key,at:prev?Math.max(prev.at+1,at):at,end:null});msg('录音中  '+rec.length+' / 64 音','record');updateTakeLane();
    }
  }
  const thisNote={key,token,voice:null,recIndex,stamp:epoch,id:++manualSeq,soundStarted:false,tap:false,cancelled:false};live=thisNote;showKey(key);
@@ -3059,12 +3200,13 @@ $('sw1').addEventListener('change',()=>{
  else{msg('SW1 已开启。');}
  syncBoard();
 });
-for(const s of ['sw2','sw3'])$(s).addEventListener('change',()=>{syncBoard();if(mainJob?.tag==='replay')msg('新开关状态将在下次回放时生效。');});
+for(const s of ['sw2','sw3'])$(s).addEventListener('change',syncBoard);
+ for(const button of document.querySelectorAll('[data-board-mode]'))button.addEventListener('click',()=>setBoardMode(button.dataset.boardMode));
 $('record').addEventListener('click',()=>{
  if(!switchOn()){msg('先打开琴的电源。');return;}
  if(recording){stopRec(performance.now());return;}
  haltPlayback();if(live)release(live.token);
- rec=[];recLimitReason='';beforeRecordFull=takeWasFull;takeWasFull=false;started=null;recording=true;$('takeShortcut').hidden=true;$('analyzeCurrent').disabled=true;showMode(2);updateTakeLane();msg('已就绪 · 弹下第一个音开始计时。','record');
+ rec=[];recLimitReason='';beforeRecordFull=takeWasFull;takeWasFull=false;started=null;recording=true;$('takeShortcut').hidden=true;$('analyzeCurrent').disabled=true;showMode(2);updateTakeLane();msg('已就绪，弹下第一个音开始计时','record');
  void audioStart().catch(()=>{}); // Audio activation must not gate capture.
 });
 $('preset').addEventListener('click',()=>{
@@ -3083,7 +3225,7 @@ $('replay').addEventListener('click',()=>{
  showSource('take');let data=copy(take), raw=null,result=null;const k=kind();
  if(k==='fixed')data=data.map(e=>({key:e.key,hold:Number(B.fixedReplay?.hold??260),rest:Number(B.fixedReplay?.rest??40)}));
  if(k==='quant'){raw=copy(take);try{result=quantize(raw);}catch(e){console.error(e);}if(!result){msg('量化模块没有载入，无法回放这一模式。');return;}data=result.events;}
- msg(modenames[k]+(result&&!result.changed?'；本段未调整。':k==='fixed'?'。图中仍显示原样和量化，方便对照。':'。'));
+ msg('板上回放 · '+modenames[k]+(result&&!result.changed?'（这段无需调整）':''),'playing');
  play(data,{tag:'replay',board:true,latchedKind:k,quant:k==='quant',changed:result?.changed,raw});
 });
 $('reset').addEventListener('click',()=>{if(live)release(live.token);if(recording)stopRec(performance.now());haltPlayback();take=[];takeOrigin='';takeWasFull=false;updateTakeLane();refreshTake(false);msg('录音已清空。');});
@@ -3111,9 +3253,8 @@ for(const b of document.querySelectorAll('.listenbtn')){
   if(recording){msg('先结束录音，再试听示例。','notice');return;}
   if(!switchOn()){msg('请先打开 SW1 电源。','notice');return;}
   if(!prepared)prepare();
-  if(n!=='clean')setComparisonSwitches(n==='quant');
-  msg(n==='quant'?'正在播放量化后的示例。':'正在原样播放模拟弹奏。');
-  play(compiled[n],{lane:n,board:switchOn(),latchedKind:n==='clean'?null:n,quant:n==='quant'&&switchOn(),raw:compiled.raw,changed:sampleResult?.changed});
+  msg(n==='quant'?'对照试听 · 量化后':'对照试听 · 模拟演奏','playing');
+  play(compiled[n],{lane:n,latchedKind:n==='clean'?null:n});
  });
 }
 function syncSimulationControls(){
