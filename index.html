@@ -909,6 +909,35 @@ button.noteAudition:hover{color:#fff;background:#285043}
 #rhStage article .chapterRecap{margin:18px 0 0;padding:9px 0 0 11px;border-left:2px solid #7ea692;color:#c8dfd0}
 #rhStage .storyStep>p:not(.methodNote):not(.chapterRecap),#rhStage .articleAbstract{line-height:1.78}
 #rhStage .storyStep>p.chapterExample{color:#d2e7bc}
+</style><style>
+#analysisPage{width:min(100%,820px)}
+#analysisPage .pageHead{padding-top:22px}
+#analysisPage #analysisPageTitle{font-size:clamp(1.72rem,4.2vw,2.7rem);line-height:1.22;max-width:22em}
+#analysisPage .paperAbstract{padding:0 0 1rem;margin:0}
+#analysisPage .articleAbstract{max-width:none}
+#analysisPage .paperKeywords,.paperSample p{font-size:.85rem;color:#bdd4c7;line-height:1.65}
+#analysisPage .algorithmRoute{border-top:1px solid #3d5a4d;padding:7px 0 0;margin:.8rem 0 .12rem;gap:0 15px}
+#analysisPage .algorithmRoute a{font-size:.84rem;min-height:36px}
+#rhStage .paperSection,#rhStage .storyStep{margin-inline:auto;padding:22px 0;max-width:760px;border-bottom:1px solid #486254;scroll-margin-top:12px}
+#rhStage .paperSection h3,#rhStage .storyStep h3{font-size:clamp(1.14rem,2.45vw,1.52rem);line-height:1.35;margin:.15rem 0 .62rem}
+#rhStage .paperSection h4,#rhStage .storyStep h4{margin:1rem 0 .32rem;font-size:1.02rem}
+#rhStage #stepReplay>h4{margin-top:0}
+#rhStage .paperSection p{line-height:1.78}
+#rhStage .paperSample{border-left:2px solid #92b99e;background:#192f26;padding:.55rem .7rem;margin:13px 0 1px}
+#rhStage .paperSample p{margin:.2rem 0}
+.paperEquation{display:flex;align-items:center;gap:.25rem;background:#172b23;padding:6px 10px;border-left:2px solid #88aa96}
+.paperEquation math{flex:1;font-size:clamp(.85rem,2vw,1.17rem)}
+.paperEquation>span{font-size:.82rem;color:#c4d9cc}
+.figureNumber{font-size:.8em;color:#b6d3a5;margin-right:.45em}
+#rhStage .paperTable{width:100%;table-layout:fixed;border-collapse:collapse;color:#dfede4;margin:12px 0;border-top:1px solid #6d8c7c;border-bottom:1px solid #6d8c7c}
+.paperTable caption{text-align:left;margin-bottom:5px;font-size:.85rem}
+.paperTable :is(th,td){padding:7px 9px;text-align:left;font-weight:400;overflow-wrap:anywhere;border-bottom:1px solid #3b5549}
+.paperTable thead th{background:#20392d;font-weight:600}
+.paperTable tr>:first-child{width:33%}
+.references ol{padding-left:1.45em;font-size:.86rem;line-height:1.64}
+.references li{margin:0 0 .55rem;overflow-wrap:anywhere}
+#rhStage a{color:#bddcbd;text-underline-offset:.19em}
+@media(max-width:520px){#analysisPage .pageHead{padding-top:17px}.paperTable :is(th,td){padding-inline:6px;font-size:.84rem}#rhStage .paperSection,#rhStage .storyStep{padding-block:18px}}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -973,7 +1002,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
  </div></section>
  </section>
  <section id="analysisPage" data-page="analysis" hidden aria-labelledby="analysisPageTitle">
- <header class="pageHead"><div><p class="eyebrow">02 / 拆开这次回放</p><h2 id="analysisPageTitle" tabindex="-1">节奏量化算法</h2><p id="analysisCaption"></p></div><div class="analysisNav"><button type="button" class="quietButton" data-route="play">← 返回试玩</button><a href="#home" class="quietButton" data-route="home">项目封面</a></div></header>
+ <header class="pageHead"><div><p class="eyebrow">02 / 方法与实现</p><h2 id="analysisPageTitle" tabindex="-1">面向 FPGA 电子琴的自适应节奏量化</h2><p id="analysisCaption"></p></div><div class="analysisNav"><button type="button" class="quietButton" data-route="play">← 返回试玩</button><a href="#home" class="quietButton" data-route="home">项目封面</a></div></header>
  <section class="analysisCase" aria-labelledby="analysisCaseHeading">
   <div class="analysisCaseLead"><h3 id="analysisCaseHeading">先听这段演奏</h3><p id="analysisCaseProvenance"></p></div>
   <div class="analysisCaseBtns" role="group" aria-label="当前案例试听">
@@ -1039,37 +1068,71 @@ button.noteAudition:hover{color:#fff;background:#285043}
 </style>
 <section id="rhStage" class="study narrative" aria-labelledby="rhProofTitle">
 
-<header class="question"><h2 id="rhProofTitle">从连续时长到少数代表值</h2>
-<p class="articleAbstract">我们弹一首熟悉的曲子，心里觉得几个短拍一样长，手指落下去却总有一点早晚。把这段录音交给电子琴，它只知道每个音的音高、按了多久、松开后等了多久，并不知道原曲的谱子。它凭什么判断哪些早晚值得修，哪些长短应该留下？</p>
-<p class="articleAbstract">我们把问题拆开。先找一个能描述节拍的量；再问，如果只准用几种拍长，怎样分组最贴近原演奏；等有了几种分法，再决定哪一种值得用。最后把定下来的时间写回原曲。下面沿着同一段数据走一遍，每一步都看它给下一步留下了什么。</p>
-<p class="methodAbstract">测出每一拍有多长 → 试着分成几组 → 判断这些组值不值得相信 → 把新间隔写回每个音。</p>
-<p id="studyOrigin" class="studyOrigin" aria-live="polite"></p>
-<ol class="algorithmRoute" aria-label="文章目录"><li><a href="#stepMeasure">01 提取间隔</a></li><li><a href="#stepFit">02 拟合候选</a></li><li><a href="#stepChoose">03 决定档数</a></li><li><a href="#stepReplay">04 写回时间</a></li></ol></header>
-
-<article id="stepMeasure" class="storyStep"><h3>01 · 用起音间隔描述节拍</h3><p class="stepLead">我们先想一个很容易混淆的情形：两个音都在 300 ms 后接到下一音，一个按住 120 ms，另一个按住 260 ms。前者听起来短促，后者听起来连贯，但下一拍的位置相同。要判断节拍快慢，我们量的是<strong>从一次落键到下一次落键</strong>的距离。</p>
-<p>这个距离叫起音间隔（IOI）。琴已经记下了按住时长 <i>H</i> 和松键后的空档 <i>R</i>，所以两者相加就能得到它。图里两段仍分开画：我们现在只拿总长度去分组，到了第 04 节，还要回来决定这两段各改多少。</p><figure class="evidenceFigure"><figcaption>本段演奏：一个起音间隔如何量出</figcaption>
+<header class="question paperAbstract">
+ <h2 id="rhProofTitle">摘要</h2>
+ <p class="articleAbstract">手弹录音包含有意的节奏差异和落键不准造成的时间波动。本文针对不提供曲谱和预设速度的电子琴录音，提出一种基于起音间隔的自适应节奏量化方法。我们先从相邻落键中提取时长，再用动态规划计算各档数下的最低拟合误差，结合分界可靠性与误差收益决定采用几档，最后按原音序写回时间。算法在 MachXO2 FPGA 上以定点数实现。固定模拟样例和实板验收记录分别用于解释算法行为和验证硬件可行性。</p>
+ <p class="paperKeywords"><strong>关键词：</strong>起音间隔、节奏量化、动态规划、一维聚类、FPGA</p>
+ <ol class="algorithmRoute" aria-label="论文目录">
+  <li><a href="#paperIntro">1 引言</a></li><li><a href="#stepMeasure">2 起音间隔</a></li><li><a href="#stepFit">3 固定档数拟合</a></li><li><a href="#stepChoose">4 选档与写回</a></li><li><a href="#paperValidation">5 实现与验证</a></li><li><a href="#paperConclusion">6 结论</a></li><li><a href="#paperRefs">参考文献</a></li>
+ </ol>
+</header>
+<section id="paperIntro" class="paperSection" aria-labelledby="paperIntroTitle">
+ <h3 id="paperIntroTitle">1　引言</h3>
+ <p>在「硬件描述语言与系统仿真」课程中，我们用矩阵键盘、FPGA 和蜂鸣器实现了一台可录音回放的电子琴。录音功能完成后，问题变得具体：同一段手弹里，原本相同的短拍可能弹成 302、309、334 ms，而接近 600 ms 的间隔又可能本来就该长一些。若把时间全部拉齐，长拍也会被抹掉；若为每次落键保留自己的拍长，回放就不会更整齐。</p>
+ <p>因此，我们希望从一组连续变化的间隔中估计少量有用的代表时长，同时保留有根据的长短差异。量化程序只读取按键事件，不调用曲谱或网页评分，也不需要从声波中辨认起音<a href="#ref-onset" class="stepJump">[1]</a>。这让它能够处理没有预存曲谱的旋律，但当演奏数据缺乏清楚的节奏结构时，程序也无法凭空知道演奏者原本想怎么弹。</p>
+ <aside class="paperSample" aria-label="下文图解的数据来源"><strong>下文图解使用同一段数据</strong><p id="studyOrigin" class="studyOrigin" aria-live="polite"></p><p>从封面进入时使用固定的模拟《小星星》；从试玩进入时沿用当时选中的录音或模拟演奏。</p></aside>
+</section>
+<article id="stepMeasure" class="storyStep"><h3>2　提取起音间隔</h3><p class="stepLead">假设两个音都在 300 ms 后接到下一音：一个按住 120 ms，另一个按住 260 ms。听感有长短，下一拍却在同一刻到达。给节拍对齐时，我们需要测的是两次落键的距离。</p>
+<p>设 tᵢ 为第 i 个音的落键时刻，Hᵢ 为按住时长，Rᵢ 为松开到下一音落键之间的空档。起音间隔（Inter-Onset Interval，IOI）是这两段的和。</p>
+<div class="paperEquation"><math display="block" aria-label="起音间隔等于相邻落键时刻之差，也等于按住加空档"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mo>+</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></math><span>（1）</span></div><figure class="evidenceFigure"><figcaption><span class="figureNumber">图 1</span> 一个起音间隔如何量出</figcaption>
 <div id="measurePicks" class="studyActions" role="group" aria-label="选择一个音查看起音间隔"></div>
 <label class="measureSelect">按音序查看 <select id="measureNote" aria-label="按音序选择音符"></select></label>
 <svg id="studyMeasure" viewBox="0 0 340 82" role="img" aria-label="所选音的按住时长和空档"></svg>
 <p id="studyHR" class="payload" aria-live="polite"></p><button id="followMeasured" type="button" class="quietButton">到第 04 步看这个音怎么回放 ↓</button><p id="studyPopulation" class="live"></p><p id="studyUnsorted" class="live"></p></figure><p class="methodNote">末音后没有下一次落键。空档达到 500 ms 且至少为按住时长的两倍时，按长停顿规则保留；两者都不参与分组。</p><p class="chapterRecap"><strong>到这里，我们有了一串可比较的间隔。</strong> 长停顿单独保留，末音没有下一次落键。剩下的间隔仍是几十个不同的数；下一步试试，能不能用少数几个数概括它们。</p></article>
 
-<article id="stepFit" class="storyStep"><h3>02 · 固定档数，求误差最小的分组</h3><p class="stepLead">拿到这些间隔后，我们先把音序放到一边，只按长短排序。假如现在只准用两种代表时长，我们要在这排数里切一刀：左边共用一个时长，右边共用另一个。往左切或往右切，哪一边更贴近手弹的原值会跟着变。图里用同一批间隔比较了两种切法。</p>
-<p>再多给一档，就要多找一个切口，靠目测容易漏掉更好的组合。我们先给「贴近」一个能计算的定义，再让动态规划把不同的切法比较一遍。</p><figure class="evidenceFigure fitMain"><figcaption>本段演奏：固定档数的最优拟合</figcaption><p class="dotKeyHint">上排是原始间隔，下排是代表值。这是固定档数的拟合示例，尚未判断这些档是否值得采用。</p>
-<div class="fitpills" role="group" aria-label="试算档数"><button type="button" data-sfit="1">1 档</button><button type="button" data-sfit="2">2 档</button><button type="button" data-sfit="3">3 档</button><button type="button" data-sfit="4">4 档</button><button type="button" data-sfit="5">5 档</button></div><svg id="studyFit" viewBox="0 0 340 78" role="img" aria-label="原值分组及各组代表时长"></svg><p id="studyFits" class="live" aria-live="polite"></p><ol id="studyGroups" aria-label="当前档数分组明细"></ol></figure><figure class="evidenceFigure cutEvidence"><figcaption>本段演奏：同样分两档，切口不同</figcaption>
-<div id="studyAltCuts"></div><svg id="studyCutMap" viewBox="0 0 340 96" role="img" aria-label="两个候选切法在时长轴上的位置"></svg><p id="studyAltExplain" class="payload"></p></figure><div class="methodNotes"><h4>误差按比例算</h4><p>200 → 220 ms 差 20 ms，400 → 440 ms 差 40 ms，但两者都偏了 10%。我们希望这两次偏差在比较时受到同样的对待，于是先把时长变成 <i>z</i> = log₂(<i>x</i> / 1 ms)。在这个尺度里，取组内对数均值 <i>μ</i> 能让平方误差和最小；换回毫秒，代表时长是 2<sup><i>μ</i></sup> ms。</p><div class="methodFormula"><math display="block" aria-label="C(a,b) 等于组内对数时长偏差的平方和"><mrow><mi>C</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msup><mrow><mo>(</mo><msub><mi>z</mi><mrow><mi>r</mi></mrow></msub><mo>−</mo><mo>μ</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><h4>动态规划只需枚举最后一刀</h4><p><i>D</i><sub>k,i</sub> 是前 <i>i</i> 个排序点分成 <i>k</i> 组的最低误差。最后一刀若切在第 <i>j</i> 个点之后，左边沿用前一轮结果，右边只算一组。</p><div class="methodFormula"><math display="block" aria-label="D k i 等于对最后切口 j 取最小的 D k减一 j 加 C j加一 i"><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo>[</mo><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>C</mi><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math></div><p class="methodNote">边界：<i>D</i><sub>0,0</sub> = 0；<i>k</i>−1 ≤ <i>j</i> &lt; <i>i</i>，不可行状态为 ∞。网页用浮点数演示；实板以对数乘 2¹⁶ 后的 Q16 整数运算。</p></div><p class="chapterRecap"><strong>我们现在能回答「给定档数，怎么分最贴近」。</strong> 每个档数都能算出一份最低误差。可多给一档，误差总不会更大；如果只追这个数字，我们会一路加档。接下来得想清楚：多留一档究竟有什么用？</p></article>
+<article id="stepFit" class="storyStep"><h3>3　固定档数下的分组与拟合</h3><p class="stepLead">得到间隔以后，我们暂时放下音序，只按长短排序。若只能给两个代表时长，就在排序轴上切一刀：左边共用一个值，右边共用另一个。图 2 显示固定档数的分组，图 3 对照两种切法；读图时可以先看切口两边各留下了哪些间隔。</p><figure class="evidenceFigure fitMain"><figcaption><span class="figureNumber">图 2</span> 固定档数的最优拟合</figcaption><p class="dotKeyHint">上排是原始间隔，下排是代表值。这是固定档数的拟合示例，尚未判断这些档是否值得采用。</p>
+<div class="fitpills" role="group" aria-label="试算档数"><button type="button" data-sfit="1">1 档</button><button type="button" data-sfit="2">2 档</button><button type="button" data-sfit="3">3 档</button><button type="button" data-sfit="4">4 档</button><button type="button" data-sfit="5">5 档</button></div><svg id="studyFit" viewBox="0 0 340 78" role="img" aria-label="原值分组及各组代表时长"></svg><p id="studyFits" class="live" aria-live="polite"></p><ol id="studyGroups" aria-label="当前档数分组明细"></ol></figure><figure class="evidenceFigure cutEvidence"><figcaption><span class="figureNumber">图 3</span> 同样分两档，切口不同</figcaption>
+<div id="studyAltCuts"></div><svg id="studyCutMap" viewBox="0 0 340 96" role="img" aria-label="两个候选切法在时长轴上的位置"></svg><p id="studyAltExplain" class="payload"></p></figure><div class="methodNotes"><h4>3.1　在对数域里计算比例误差</h4><p>200 → 220 ms 差 20 ms，400 → 440 ms 差 40 ms，但两者都偏了 10%。我们希望这两次偏差在比较时受到同样的对待，于是先把时长变成 <i>z</i> = log₂(<i>x</i> / 1 ms)。在这个尺度里，取组内对数均值 <i>μ</i> 能让平方误差和最小；换回毫秒，代表时长是 2<sup><i>μ</i></sup> ms。</p><div class="methodFormula"><math display="block" aria-label="C(a,b) 等于组内对数时长偏差的平方和"><mrow><mi>C</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msup><mrow><mo>(</mo><msub><mi>z</mi><mrow><mi>r</mi></mrow></msub><mo>−</mo><mo>μ</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><h4>3.2　用动态规划比较切法</h4><p>一维平方误差下，排序后可用连续区间描述最优分组<a href="#ref-dp" class="stepJump">[2]</a>。令 <i>D</i><sub>k,i</sub> 表示前 <i>i</i> 个排序点分成 <i>k</i> 组的最低误差。最后一刀若切在第 <i>j</i> 个点之后，左边沿用前一轮结果，右边只算一组。</p><div class="methodFormula"><math display="block" aria-label="D k i 等于对最后切口 j 取最小的 D k减一 j 加 C j加一 i"><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo>[</mo><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>C</mi><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math></div><p class="methodNote">边界：<i>D</i><sub>0,0</sub> = 0；<i>k</i>−1 ≤ <i>j</i> &lt; <i>i</i>，不可行状态为 ∞。组内代价还可以用区间内对数值的和、平方和求出，从而避免每次比较切口都遍历一遍组内数据。</p></div><p class="chapterRecap"><strong>我们现在能回答「给定档数，怎么分最贴近」。</strong> 每个档数都能算出一份最低误差。可多给一档，误差总不会更大；如果只追这个数字，我们会一路加档。接下来得想清楚：多留一档究竟有什么用？</p></article>
 
-<article id="stepChoose" class="storyStep"><h3>03 · 在可信的分组中选档数</h3><p class="stepLead">假设我们已经找到了最好的两档分法。还要不要加到三档？先回到演奏本身。如果短拍和长拍之间隔着一段明显的空白，两边各用一个拍长就有理由。可第三档也许只是把一簇短拍里的抖动分成了两组。误差依然会降，听起来却未必多了一种有意义的时值。</p>
-<p id="storyCutFact" class="chapterExample"></p>
-<p>所以我们分开做两次判断：先看刀切在哪里，再看多用这些档能省下多少误差。动态规划给了我们最低误差；是否愿意采用这道分界，还要看这段演奏的数据。</p><div class="gateVerdict"><p id="studyWinner" aria-live="polite"></p></div><h4>先看分界够不够清楚</h4><p>切口右侧须比左侧至少长 20%。计入测量误差后，最小组间对数空隙的下界，至少要是最大组内对数空隙上界的两倍；切法也须达到该档数的最低误差。</p><figure class="evidenceFigure"><figcaption>本段演奏：实板对候选的判定</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure><h4>再看多一档值不值</h4><p>我们先画一条参照线：连接 1 档和 <i>M</i> 档的误差，表示每加一档都降同样多。<i>E</i><sub>k</sub> = <i>D</i><sub>k,n</sub> 是上一步算出的 <i>k</i> 档最低误差；<i>B</i><sub>k</sub> 是参照线上同一档数的误差。比如图上一个点明显落在线下，意思是：用到这个档数时，我们已经比「每次匀速下降」多省了一截误差。评分就从这段竖直距离来。</p><figure class="evidenceFigure scoreEvidence"><figcaption>示意图 · 同一段数据，档数增加时误差怎么降</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="img" aria-label="固定档数的浮点误差曲线和平均降幅基准线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p class="methodNote">图用同一段数据浮点试算；上方的候选结果来自实板程序。</p></figure><div class="methodFormula"><math display="block" aria-label="档数评分等于，M减一，乘以基准误差减实际误差"><mrow><msub><mi>S</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>B</mi><mrow><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math></div><p class="methodNote"><i>M</i> 为试算上限（最多 5 档）。乘 <i>M</i>−1 只是去掉基准线插值的除数，不改变排名。1 档和 <i>M</i> 档只作参照，实板在中间通过分界检查的候选中取正分最高者，因此最多采纳 4 档；同分取更少档。没有合适候选时，可能回退一档或原样保留。</p><p class="chapterRecap"><strong>这一步留下的是一套可以采用的代表时长。</strong> 如果分界不够可靠，我们宁愿少分，必要时整段照原样播。即使选中了几档，也还只知道下一音该隔多久落键；要让琴真正播出来，我们得把这个改动拆回按住和空档。</p></article>
-<article id="stepReplay" class="storyStep"><h3>04 · 写回音序，只改时间</h3><p class="stepLead">第 02 节为了找分组，把间隔排成了从短到长。回放时我们要回到原来的音序。比如某个间隔需要缩短 20 ms，这只确定了下一音要早到 20 ms；前一音早松多少、松开后少等多久，还需要一个分配办法。</p>
-<p>我们先看单个间隔离目标有多远：若需要改动超过原值的 28%，就留下原样。剩下可以移动的间隔，再按下面的办法分给按住和空档。图中沿用第 01 节量过的那个音，能从同一个原始间隔看到写回后的两段。</p><div class="gateVerdict"><p id="studyOutcome" aria-live="polite"></p><p id="replayLedgerSummary"></p><div id="replayLedger" class="replayLedger" role="group" aria-label="本段档位与保留音；选择后查看该类第一个音"></div></div><figure class="evidenceFigure"><figcaption>本段演奏：量化前后的一个音</figcaption>
+<article id="stepChoose" class="storyStep"><h3>4　自适应选档与回放</h3><h4>4.1　先核对分界，再比较误差收益</h4>
+<p class="stepLead">固定档数的最低误差已经求出。现在假设我们找到最好的两档分法，再加一档还能降低误差，要不要加？如果第三档只是在一簇短拍的波动里再切一刀，误差虽然降了，回放却未必多出一种有意义的拍长。因此我们要先看数据里有没有可相信的分界，再看多留几档究竟省下了什么。</p>
+<p id="storyCutFact" class="chapterExample"></p><div class="gateVerdict"><p id="studyWinner" aria-live="polite"></p></div><h4 class="methodMini">分界检查</h4><p>切口右侧须比左侧至少长 20%。计入测量误差后，最小组间对数空隙的下界，至少要是最大组内对数空隙上界的两倍；切法也须达到该档数的最低误差。</p><figure class="evidenceFigure"><figcaption><span class="figureNumber">图 4</span> 实板对候选的判定</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure><h4 class="methodMini">收益检查</h4><p>我们先画一条参照线：连接 1 档和 <i>M</i> 档的误差，表示每加一档都降同样多。<i>E</i><sub>k</sub> = <i>D</i><sub>k,n</sub> 是上一步算出的 <i>k</i> 档最低误差；<i>B</i><sub>k</sub> 是参照线上同一档数的误差。比如图上一个点明显落在线下，意思是：用到这个档数时，我们已经比「每次匀速下降」多省了一截误差。评分就从这段竖直距离来。</p><figure class="evidenceFigure scoreEvidence"><figcaption><span class="figureNumber">图 5</span> 档数增加时，拟合误差如何下降</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="img" aria-label="固定档数的浮点误差曲线和平均降幅基准线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p class="methodNote">图用同一段数据浮点试算；上方的候选结果来自实板程序。</p></figure><div class="paperEquation"><math display="block" aria-label="基准误差 B k 等于从 E1 到 E M 的线性插值"><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><msub><mi>E</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><mo>(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>E</mi><mi>M</mi></msub><mo>−</mo><msub><mi>E</mi><mn>1</mn></msub><mo>)</mo></mrow><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math><span>基准线</span></div><div class="methodFormula"><math display="block" aria-label="档数评分等于，M减一，乘以基准误差减实际误差"><mrow><msub><mi>S</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>B</mi><mrow><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math></div><p class="methodNote"><i>M</i> 为试算上限（最多 5 档）。乘 <i>M</i>−1 只是去掉基准线插值的除数，不改变排名。1 档和 <i>M</i> 档只作参照，实板在中间通过分界检查的候选中取正分最高者，因此最多采纳 4 档；同分取更少档。没有合适候选时，可能回退一档或原样保留。</p><p class="chapterRecap"><strong>这一步留下的是一套可以采用的代表时长。</strong> 如果分界不够可靠，我们宁愿少分，必要时整段照原样播。即使选中了几档，也还只知道下一音该隔多久落键；要让琴真正播出来，我们得把这个改动拆回按住和空档。</p></article>
+<article id="stepReplay" class="storyStep"><h4>4.2　回到音序，重构按住和空档</h4><p class="stepLead">第 02 节为了找分组，把间隔排成了从短到长。回放时我们要回到原来的音序。比如某个间隔需要缩短 20 ms，这只确定了下一音要早到 20 ms；前一音早松多少、松开后少等多久，还需要一个分配办法。</p>
+<p>我们先看单个间隔离目标有多远：若需要改动超过原值的 28%，就留下原样。剩下可以移动的间隔，再按下面的办法分给按住和空档。图中沿用第 01 节量过的那个音，能从同一个原始间隔看到写回后的两段。</p><div class="gateVerdict"><p id="studyOutcome" aria-live="polite"></p><p id="replayLedgerSummary"></p><div id="replayLedger" class="replayLedger" role="group" aria-label="本段档位与保留音；选择后查看该类第一个音"></div></div><figure class="evidenceFigure"><figcaption><span class="figureNumber">图 6</span> 同一个音在量化前后的时序</figcaption>
 <div id="studyExamples" class="noteChoices" role="group" aria-label="典型位置快捷入口"></div>
 <div class="noteReadout"><label for="studyReplaySelect">查看任意音</label><select id="studyReplaySelect"></select></div>
 <p id="replaySampleTitle" class="replaySampleTitle"></p>
 <div id="replayFigureRows" class="replayFigureRows"></div>
 <p id="replaySplit" class="replayExplanation" aria-live="polite"></p>
 <div class="replayActions" role="group" aria-label="试听并核对所选单音"><button type="button" id="replayHearRaw">▶ 听原样</button><button type="button" id="replayHearFit">▶ 听量化后</button><button type="button" id="replayLocate">在映射图定位 ↑</button></div>
-<p id="replayCue">实线段为发声，斜纹段为空档；两行共用同一时间比例。</p></figure><p class="methodNote">有空档时，间隔的增减约 ¾ 分给按住、¼ 分给空档，还要满足发声边界。没有空档时不另添停顿。28% 限制单个音怎么移，和第 03 步用来判断能否分组的 20% 不同。</p><p class="chapterRecap"><strong>回过头看，我们只替换了一部分时间。</strong> IOI 让我们找到节拍的位置，分组让相近的拍子共用时长，选档和单音保护给调整划出边界。原来的音高、顺序和长短关系尽量保留；听到的变化，就来自那些确实值得对齐的间隔。</p></article>
+<p id="replayCue">实色段为发声，斜纹段为空档；两行共用同一时间比例。</p></figure><p class="methodNote">有空档时，间隔的增减约 ¾ 分给按住、¼ 分给空档，还要满足发声边界。没有空档时不另添停顿。28% 限制单个音怎么移，和第 03 步用来判断能否分组的 20% 不同。</p><p class="chapterRecap"><strong>回过头看，我们只替换了一部分时间。</strong> IOI 让我们找到节拍的位置，分组让相近的拍子共用时长，选档和单音保护给调整划出边界。原来的音高、顺序和长短关系尽量保留；听到的变化，就来自那些确实值得对齐的间隔。</p></article>
+<section id="paperValidation" class="paperSection" aria-labelledby="paperValidationTitle">
+<h3 id="paperValidationTitle">5　FPGA 实现与验证</h3>
+<h4>5.1　定点实现</h4>
+<p>系统部署于 12 MHz 时钟下的 Lattice MachXO2-4000。实板将对数放大 2¹⁶ 后用整数保存和运算，是一种 Q16 表示。前文的实数公式给出拟合目标；定点实现还涉及取整，所以图 2、图 3 和图 5 的浮点结果只用来解释方法，图 4 与图 6 则读取当前数据经实板程序逻辑计算后的判定或时序。</p>
+<table class="paperTable"><caption>表 1　M5 已验收构建记录<a href="#ref-board" class="stepJump">[4]</a></caption><thead><tr><th scope="col">检查项</th><th scope="col">记录</th></tr></thead><tbody>
+<tr><th scope="row">器件资源</th><td>3,736 / 4,320 LUT4；10 / 10 EBR</td></tr>
+<tr><th scope="row">时序</th><td>12 MHz 约束下无建立／保持违例</td></tr>
+<tr><th scope="row">逻辑回归</th><td>666 个 GHDL 参考样例</td></tr>
+</tbody></table>
+<p class="methodNote">器件资源上限可查阅官方规格<a href="#ref-lattice" class="stepJump">[3]</a>。上表回答的是逻辑能否按约束实现，不能用来证明节奏分类准确率。</p>
+<h4>5.2　图解样例说明了什么</h4>
+<p>固定的模拟《小星星》有 42 个音、41 个起音间隔。短拍一簇到 345 ms，长拍一簇从 556 ms 开始，中间隔了 211 ms；该输入最终采用 299 ms 和 594 ms 两个代表时长。以首音为例，原样为 255 ms 的按住加 47 ms 的空档，共 302 ms；量化后写为 299 ms。若你带着自己的录音进入，前面各图会随录音更新，这组固定样例数字保持不变。</p>
+<p>这段模拟数据可以复算，却不能作为真实手弹的普遍结论。同类拍子的波动接近于长短拍之间的差距时，单看间隔容易混淆；刻意渐快、渐慢也可能被误当成扰动。下一步可以用带谱例的真实录音，分别报告节拍分类正确率、相对谱例的时序误差及原样保留比例；如果要讨论听感，还应另做试听比较。</p>
+</section>
+<section id="paperConclusion" class="paperSection" aria-labelledby="paperConclusionTitle">
+<h3 id="paperConclusionTitle">6　结论</h3>
+<p>我们从相邻落键提取起音间隔，用动态规划求出固定档数下的最佳拟合，再根据分界和收益选择档数，最后用逐音保护限制实际改动。整个过程保留音高和音序。在短拍与长拍分得开时，少量代表值能归整同类拍子；分界不可靠时，少分或原样回放同样是合适的结果。</p>
+</section>
+<section id="paperRefs" class="paperSection references" aria-labelledby="paperRefsTitle">
+<h3 id="paperRefsTitle">参考文献</h3>
+<ol>
+<li id="ref-onset">Bello J P, Daudet L, Abdallah S, et al. <a href="https://ieeexplore.ieee.org/document/1495485/">A tutorial on onset detection in music signals</a>. <i>IEEE Transactions on Speech and Audio Processing</i>, 2005, 13(5): 1035–1047.</li>
+<li id="ref-dp">Wang H, Song M. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5148156/">Ckmeans.1d.dp: Optimal k-means clustering in one dimension by dynamic programming</a>. <i>The R Journal</i>, 2011, 3(2): 29–33.</li>
+<li id="ref-lattice">Lattice Semiconductor. <a href="https://www.latticesemi.com/Products/FPGAandCPLD/MachXO2">MachXO2 Family Data Sheet</a>.</li>
+<li id="ref-board">节奏量化项目. <a href="https://github.com/Cyh29hao/rhythm-quantization-build/blob/1b7cfaa87d913878f6dbeadeaa020cfb00851c40/deliverables/SW3-M5-board-accepted.zip">SW3-M5 实板验收归档：固件与验证资料</a>.</li>
+</ol>
+</section>
 </section>
 
 
