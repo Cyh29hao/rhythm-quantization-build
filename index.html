@@ -868,6 +868,43 @@ button.noteAudition:hover{color:#fff;background:#285043}
  #board .deskTab{font-size:.78rem;padding-inline:5px}
  #rhStage .gateCards button{font-size:.76rem;padding-inline:6px}
 }
+</style><style>
+#analysisPage{width:min(100%,890px);margin-inline:auto}
+#analysisPage .pageHead{padding-bottom:12px;margin-bottom:10px}
+#analysisCaption,.analysisCase,.analysisIntro,#analysisMap{display:none!important}
+#analysisPage #rhStage.study{padding:0;border:0;background:none}
+#rhStage.study>.question{padding:0 0 13px;border-bottom:1px solid #436152}
+#rhStage #rhProofTitle{font-size:clamp(1.12rem,2.4vw,1.55rem)}
+.articleAbstract{max-width:45em;color:#d4e7db;line-height:1.7;font-size:.97rem}
+#analysisPage .algorithmRoute{display:flex;flex-wrap:wrap;gap:4px 16px}
+#analysisPage .algorithmRoute a{background:none;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}
+#rhStage .storyStep{border-bottom:1px solid #3c594e;padding:22px 0;max-width:760px;margin-inline:auto;scroll-margin-top:14px}
+#rhStage .storyStep h3{margin:0 0 .55rem;font-size:clamp(1.13rem,2.25vw,1.52rem)}
+#rhStage .storyStep>.evidenceFigure{margin-inline:0}
+#rhStage .evidenceFigure svg{max-width:630px}
+#rhStage .methodFormula math{font-size:clamp(.95rem,2vw,1.27rem)}
+#rhStage .storyStep>.gateVerdict{margin:9px 0 12px}
+#rhStage .methodNote{font-size:.87rem}
+#rhStage .evidenceFigure{background:#152922}
+#studyAudit{display:grid;gap:0}
+.candidateRow{padding:.42rem 0;border-bottom:1px solid #3a5549}
+.candidateRow:last-child{border-bottom:0}
+.candidateRow small{display:block;color:#bfd8c8}
+#gateWhy:empty,#gateCutPrint:empty,#gateDetail:has(#gateWhy:empty):has(#gateCutPrint:empty){display:none}
+.ledgerCount{display:inline-flex;gap:.45rem;padding:.25rem .42rem;border-radius:5px;border:1px solid #426251;background:#192f27}
+#rhStage :is(#measurePicks,.measureSelect,#followMeasured,.fitpills,#studyExamples,.noteReadout,.replayActions){display:none!important}
+#rhStage #studyScore{cursor:default}
+#plotPanel .labNote{display:flex;align-items:center;flex-wrap:wrap;column-gap:6px}
+#plotPanel .labNote .watchTransport{margin-left:auto;padding:7px 0 0;border:0;display:flex;flex-flow:column;align-items:flex-end;width:100%}
+#plotPanel .watchButtons{justify-content:flex-end}
+.watchWhole{color:#bcd9c7;font-size:.76rem;white-space:nowrap}
+.playingAdvice{margin:.55rem 0;color:#bfd8c8;font-size:.82rem;line-height:1.5}
+.coverFormulae{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.coverFormulae figure{margin:0;padding:8px;border-top:1px solid #466052;min-width:0}
+.coverFormulae figcaption{font-size:.79rem;color:#c9e0d1}
+.coverFormulae math{font-size:clamp(.76rem,1.15vw,1.05rem);color:#dbeadf}
+.coverFormulae .methodFormula{overflow-x:auto;margin-top:5px}
+@media(max-width:430px){.coverFormulae{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
@@ -887,11 +924,11 @@ button.noteAudition:hover{color:#fff;background:#285043}
   </div>
  <figure class="coverMini"><figcaption>节奏量化预览 <span>《小星星》模拟演奏</span></figcaption>
   <svg id="coverMap" viewBox="0 0 320 118" role="img" aria-labelledby="coverMapTitle"><title id="coverMapTitle">原始间隔和回放采用的代表时长</title></svg><p id="coverTierLine"></p>
- </figure></aside>
+ </figure><div class="coverFormulae"><figure><figcaption>组内误差</figcaption><div class="methodFormula"><math display="block" aria-label="C(a,b) 等于组内对数时长偏差的平方和"><mrow><mi>C</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msup><mrow><mo>(</mo><msub><mi>z</mi><mrow><mi>r</mi></mrow></msub><mo>−</mo><mo>μ</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div></figure><figure><figcaption>动态规划</figcaption><div class="methodFormula"><math display="block" aria-label="D k i 等于对最后切口 j 取最小的 D k减一 j 加 C j加一 i"><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo>[</mo><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>C</mi><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math></div></figure></div></aside>
 </section>
 <section id="playPage" data-page="play" hidden aria-labelledby="playTitle">
  <header class="pageHead"><div><a href="#home" class="playBack" data-route="home">← 返回封面</a><p class="eyebrow">01 / 先弹，再听</p><h2 id="playTitle" tabindex="-1">弹一段，听节奏怎么变</h2></div><div class="pageTools"><button type="button" class="quietButton" data-guide="open">操作说明</button><button type="button" class="primary" id="analyzeCurrent" data-route="analysis">分析这次演奏 <span aria-hidden="true">→</span></button></div></header>
- <div class="playLead launchPad"><div><strong>想试自己的节奏？</strong> 按 KEY2 开始，照简谱弹一小句，再按一次看结果。</div><button class="quietButton" type="button" id="loadDemoExample">不录音，先听一个例子 →</button></div>
+ <div class="playLead launchPad"><div><strong>按 KEY2 开始，弹完再按一次。</strong> 想拿分？从三首曲谱任选一首，照着开头弹 10–14 个音。</div><button class="quietButton" type="button" id="loadDemoExample">不录音，先听一个例子 →</button></div>
  <section id="board" class="workbench labBench" aria-label="演奏工作区"><div class="instrumentColumn"><select id="songs" hidden aria-label="曲目" ><option value="twinkle">小星星</option><option value="bee">小蜜蜂</option><option value="bells">Jingle Bells</option></select><div id="pianoBoard" tabindex="-1" class="pcb" aria-label="虚拟 STEP-Baseboard"><div class="boardHardware" aria-hidden="true"><i class="boardLcd"></i><i class="boardBuzzer"></i><i class="boardVga"></i><i class="boardPmod"></i><i class="boardUsb"></i><i class="boardPot"></i><i class="boardJacks"></i><i class="boardSilk"></i></div><div class="pcbTitle"><span>STEP<span class="plus">+</span> BASEBOARD</span><small>MACHXO2 <span class="powerDot" id="powerDot"></span></small></div><div class="pcbMain"><div class="logic"><div class="gauge" aria-label="数码管"><output id="modeDigit" aria-label="当前模式">0</output><output id="noteDigit" aria-label="当前键">–</output></div><div class="chip" aria-hidden="true"><b>FPGA</b><span>RHYTHM FIT</span></div><div class="ledbar" id="ledbar" aria-label="八个指示灯"></div><div class="switches" aria-label="模式开关"><label><input type="checkbox" id="sw1" checked><span></span><b>SW1<small>（电源）</small></b></label><label><input type="checkbox" id="sw2" checked><span></span><b>SW2<small>（记时）</small></b></label><label><input type="checkbox" id="sw3" checked><span></span><b>SW3<small>（对齐）</small></b></label></div></div><div id="piano" class="piano" aria-label="四乘四点阵琴键"></div></div>
 <div class="actions"><button type="button" id="preset"><b>KEY1</b> 听曲谱</button><button type="button" id="record"><b>KEY2</b><span id="recordLabel">开始录音</span></button><button type="button" id="replay"><b>KEY3</b><span id="replayLabel">量化回放</span></button><button type="button" id="reset"><b>KEY4</b> 清空</button></div></div>
 <section class="boardControls" aria-label="选择板上回放方式">
@@ -904,8 +941,8 @@ button.noteAudition:hover{color:#fff;background:#285043}
   <div class="boardModeNote" id="boardModeNote">保留音高和音序，对齐落键节奏。</div>
   <div class="boardStatus"><span class="statusLight" aria-hidden="true"></span><p id="session" class="recordState" role="status" aria-live="polite"></p></div>
  </section>
- <p class="recordHint" id="recordHint">等 KEY2 显示「结束录音」再落键。若第一音偶尔漏录，先放慢第一下重录。</p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#takeGrade" id="takeScoreJump">看演奏成绩 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
- <section class="scoreCard" aria-labelledby="scoreHeading"><div class="cardHead"><h3 id="scoreHeading">先选一首：曲目示例</h3><button type="button" class="quietButton" id="scorePlay">听曲谱</button></div><div class="songChoice" role="group" aria-label="曲目"><button type="button" data-song="twinkle" aria-pressed="true">小星星 <span class="songLevel">入门</span></button><button type="button" data-song="bee" aria-pressed="false">小蜜蜂 <span class="songLevel">中等</span></button><button type="button" data-song="bells" aria-pressed="false">Jingle Bells <span class="songLevel">较难</span></button></div><div id="scoreText"></div></section><div id="desktopSim"></div></div><div class="playRight"><div class="labData" id="labData" tabindex="-1"><div class="cardHead"><h3>对照试听与成绩</h3></div><p class="compareModeNote">这里是前后对照，不会改动板上的开关。用 KEY3 试听所选的板上模式。</p><div class="labDataHead"><div class="sourceChoice" role="group" aria-label="回放来源"><button id="sourceSong" type="button" aria-pressed="true">曲目示例</button><button id="sourceTake" type="button" aria-pressed="false" disabled>我的录音</button></div><label>音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
+ <p class="recordHint" id="recordHint">照给定的三首曲谱之一弹，可识别并评分。若首音漏录，等 KEY2 显示「结束录音」后重来。</p><div class="takeShortcut" id="takeShortcut" hidden><span id="takeSummary"></span><a class="stepJump" href="#takeGrade" id="takeScoreJump">看演奏成绩 ↓</a><button type="button" data-route="analysis">分析录音 →</button></div><div class="labKeys"><button id="focusKeys" type="button">电脑键盘演奏</button> <kbd>1234 · QWER · ASDF · ZXCV</kbd></div>
+ <section class="scoreCard" aria-labelledby="scoreHeading"><div class="cardHead"><h3 id="scoreHeading">先选一首：曲目示例</h3><button type="button" class="quietButton" id="scorePlay">听曲谱</button></div><div class="songChoice" role="group" aria-label="曲目"><button type="button" data-song="twinkle" aria-pressed="true">小星星 <span class="songLevel">入门</span></button><button type="button" data-song="bee" aria-pressed="false">小蜜蜂 <span class="songLevel">中等</span></button><button type="button" data-song="bells" aria-pressed="false">Jingle Bells <span class="songLevel">较难</span></button></div><p class="playingAdvice">从曲谱开头弹。识别到曲目且节奏数据足够，就会显示成绩；只弹很短一句可能不够。</p><div id="scoreText"></div><p class="playingAdvice">同类拍子弹得越匀，长短拍区分越清楚，量化越容易分对档。音高不改。</p></section><div id="desktopSim"></div></div><div class="playRight"><div class="labData" id="labData" tabindex="-1"><div class="cardHead"><h3>对照试听与成绩</h3></div><p class="compareModeNote">这里是前后对照，不会改动板上的开关。用 KEY3 试听所选的板上模式。</p><div class="labDataHead"><div class="sourceChoice" role="group" aria-label="回放来源"><button id="sourceSong" type="button" aria-pressed="true">曲目示例</button><button id="sourceTake" type="button" aria-pressed="false" disabled>我的录音</button></div><label>音量 <input id="volume" type="range" min="0" max="100" value="32" aria-label="音量"></label></div>
 <div class="labAudio"><div id="sampleAudio"><span id="sampleTitle"></span><small id="sampleAudioHint" class="sampleAudioHint"></small><span id="songOrigin" hidden></span><span id="cleanDetail" hidden></span><button type="button" class="listenbtn" data-track="clean" hidden><i aria-hidden="true">▶</i><strong id="cleanName">曲谱</strong></button><button type="button" class="listenbtn" data-track="raw"><i aria-hidden="true">▶</i><strong>模拟演奏</strong></button><button type="button" class="listenbtn" data-track="quant"><i aria-hidden="true">▶</i><strong>量化后</strong></button></div><div id="takeAudio" hidden><span id="takeOrigin">我的录音</span><button id="takePlayRaw" type="button" disabled aria-pressed="false">▶ 原样</button><button id="takePlayFit" type="button" disabled aria-pressed="false">▶ 量化</button></div><button id="stop" type="button">停止</button><output id="clockReadout">0.00 s</output></div>
 <div id="listen"><div class="plot" id="plot" aria-label="同步时间轴"><div id="lanes"></div></div></div><div id="takeCompare" hidden><div id="takeTracks" class="takeTracks" aria-label="同步时间轴"></div></div>
 <div id="mobileSim"><section class="simulationBox" id="simulationBox" aria-label="曲目模拟参数">
@@ -932,7 +969,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
  </div></section>
  </section>
  <section id="analysisPage" data-page="analysis" hidden aria-labelledby="analysisPageTitle">
- <header class="pageHead"><div><p class="eyebrow">02 / 拆开这次回放</p><h2 id="analysisPageTitle" tabindex="-1">这些拍子是怎么分档的？</h2><p id="analysisCaption"></p></div><div class="analysisNav"><button type="button" class="quietButton" data-route="play">← 返回试玩</button><a href="#home" class="quietButton" data-route="home">项目封面</a></div></header>
+ <header class="pageHead"><div><p class="eyebrow">02 / 拆开这次回放</p><h2 id="analysisPageTitle" tabindex="-1">节奏量化算法</h2><p id="analysisCaption"></p></div><div class="analysisNav"><button type="button" class="quietButton" data-route="play">← 返回试玩</button><a href="#home" class="quietButton" data-route="home">项目封面</a></div></header>
  <section class="analysisCase" aria-labelledby="analysisCaseHeading">
   <div class="analysisCaseLead"><h3 id="analysisCaseHeading">先听这段演奏</h3><p id="analysisCaseProvenance"></p></div>
   <div class="analysisCaseBtns" role="group" aria-label="当前案例试听">
@@ -944,10 +981,7 @@ button.noteAudition:hover{color:#fff;background:#285043}
   <p id="analysisAudStatus" class="analysisAudStatus" role="status" hidden></p>
  </section>
  <div class="analysisIntro"><div class="plotBrief" id="analysisQuickFacts" aria-label="本次量化结果"></div></div>
- <nav class="analysisChoices" aria-label="从这里开始看拆解">
-  <a href="#labChart" class="stepJump">看逐音映射 ↓</a>
-  <a href="#rhStage" class="stepJump">看算法四步 ↓</a>
- </nav>
+
  <div id="analysisMap"></div><span id="metricExplain" hidden></span>
  <style>
  .analysisCase{margin:8px 0 13px;padding:13px 16px;border:1px solid #4a6958;border-radius:11px;background:#192e24;display:grid;grid-template-columns:minmax(12em,1fr) auto;gap:8px 14px;align-items:center}
@@ -1001,30 +1035,31 @@ button.noteAudition:hover{color:#fff;background:#285043}
 </style>
 <section id="rhStage" class="study narrative" aria-labelledby="rhProofTitle">
 
-<header class="question"><h2 id="rhProofTitle">用同一段数据，走完四步</h2>
+<header class="question"><h2 id="rhProofTitle">从连续时长到少数代表值</h2>
+<p class="articleAbstract">输入是一串音高、按住时长和空档。算法在不知道曲谱的情况下，先按起音间隔拟合少数代表值，再按当前演奏的分布选档，最后只改时间。下面用同一段数据核对四个环节。</p>
 <p class="methodAbstract">测出每一拍有多长 → 试着分成几组 → 判断这些组值不值得相信 → 把新间隔写回每个音。</p>
 <p id="studyOrigin" class="studyOrigin" aria-live="polite"></p>
-<ol class="algorithmRoute" aria-label="四步流程"><li><a href="#stepMeasure">01 量什么</a></li><li><a href="#stepFit">02 怎么分组</a></li><li><a href="#stepChoose">03 为什么选这档</a></li><li><a href="#stepReplay">04 怎样回放</a></li></ol></header>
+<ol class="algorithmRoute" aria-label="文章目录"><li><a href="#stepMeasure">01 提取间隔</a></li><li><a href="#stepFit">02 拟合候选</a></li><li><a href="#stepChoose">03 决定档数</a></li><li><a href="#stepReplay">04 写回时间</a></li></ol></header>
 
-<article id="stepMeasure" class="storyStep"><h3>量什么：两次落键之间隔多久</h3><p class="stepLead">两次落键的间隔（IOI）＝按住时长 <i>H</i> ＋ 松键后的空档 <i>R</i>。手指可以早松或晚松，只要下一音在同一刻落键，节拍间隔就相同。</p><figure class="evidenceFigure"><figcaption>从这段演奏里挑一个音来量</figcaption>
+<article id="stepMeasure" class="storyStep"><h3>01 · 用起音间隔描述节拍</h3><p class="stepLead">两次落键的间隔（IOI）＝按住时长 <i>H</i> ＋ 松键后的空档 <i>R</i>。手指可以早松或晚松，只要下一音在同一刻落键，节拍间隔就相同。</p><figure class="evidenceFigure"><figcaption>本段演奏：一个起音间隔如何量出</figcaption>
 <div id="measurePicks" class="studyActions" role="group" aria-label="选择一个音查看起音间隔"></div>
 <label class="measureSelect">按音序查看 <select id="measureNote" aria-label="按音序选择音符"></select></label>
 <svg id="studyMeasure" viewBox="0 0 340 82" role="img" aria-label="所选音的按住时长和空档"></svg>
-<p id="studyHR" class="payload" aria-live="polite"></p><button id="followMeasured" type="button" class="quietButton">到第 04 步看这个音怎么回放 ↓</button><p id="studyPopulation" class="live"></p><p id="studyUnsorted" class="live"></p></figure><p class="methodNote">末音后没有下一次落键。空档达到 500 ms 且至少为按住时长的两倍时，当作有意停顿保留；两者都不参与分组。</p></article>
+<p id="studyHR" class="payload" aria-live="polite"></p><button id="followMeasured" type="button" class="quietButton">到第 04 步看这个音怎么回放 ↓</button><p id="studyPopulation" class="live"></p><p id="studyUnsorted" class="live"></p></figure><p class="methodNote">末音后没有下一次落键。空档达到 500 ms 且至少为按住时长的两倍时，按长停顿规则保留；两者都不参与分组。</p></article>
 
-<article id="stepFit" class="storyStep"><h3>怎么分：固定档数，找切口</h3><p class="stepLead">把间隔按长短排序。固定档数后，试不同切口，让每组用一个代表时长，选出总误差最小的分法。</p><figure class="evidenceFigure fitMain"><figcaption>改一下档数，看这段演奏怎样重新分组</figcaption><p class="dotKeyHint">上排是原始间隔，下排是各组代表值。这里切换档数只做试算，回放数据不变。</p>
-<div class="fitpills" role="group" aria-label="试算档数"><button type="button" data-sfit="1">1 档</button><button type="button" data-sfit="2">2 档</button><button type="button" data-sfit="3">3 档</button><button type="button" data-sfit="4">4 档</button><button type="button" data-sfit="5">5 档</button></div><svg id="studyFit" viewBox="0 0 340 78" role="img" aria-label="原值分组及各组代表时长"></svg><p id="studyFits" class="live" aria-live="polite"></p><ol id="studyGroups" aria-label="当前档数分组明细"></ol></figure><figure class="evidenceFigure cutEvidence"><figcaption>如果切在别处，会怎样？</figcaption>
+<article id="stepFit" class="storyStep"><h3>02 · 固定档数，求误差最小的分组</h3><p class="stepLead">把间隔按长短排序。同一代表值负责相邻的一段；固定档数后，算法只需在排序后的间隔中找切口，使总误差最小。</p><figure class="evidenceFigure fitMain"><figcaption>本段演奏：固定档数的最优拟合</figcaption><p class="dotKeyHint">上排是原始间隔，下排是代表值。这是固定档数的拟合示例，尚未判断这些档是否值得采用。</p>
+<div class="fitpills" role="group" aria-label="试算档数"><button type="button" data-sfit="1">1 档</button><button type="button" data-sfit="2">2 档</button><button type="button" data-sfit="3">3 档</button><button type="button" data-sfit="4">4 档</button><button type="button" data-sfit="5">5 档</button></div><svg id="studyFit" viewBox="0 0 340 78" role="img" aria-label="原值分组及各组代表时长"></svg><p id="studyFits" class="live" aria-live="polite"></p><ol id="studyGroups" aria-label="当前档数分组明细"></ol></figure><figure class="evidenceFigure cutEvidence"><figcaption>本段演奏：同样分两档，切口不同</figcaption>
 <div id="studyAltCuts"></div><svg id="studyCutMap" viewBox="0 0 340 96" role="img" aria-label="两个候选切法在时长轴上的位置"></svg><p id="studyAltExplain" class="payload"></p></figure><div class="methodNotes"><h4>误差按比例算</h4><p>200 → 220 ms 和 400 → 440 ms 同为 +10%。取 <i>z</i> = log₂(<i>x</i> / 1 ms)，用组内对数均值 <i>μ</i> 算平方误差；代表时长为 2<sup><i>μ</i></sup> ms。</p><div class="methodFormula"><math display="block" aria-label="C(a,b) 等于组内对数时长偏差的平方和"><mrow><mi>C</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msup><mrow><mo>(</mo><msub><mi>z</mi><mrow><mi>r</mi></mrow></msub><mo>−</mo><mo>μ</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div><h4>动态规划只需枚举最后一刀</h4><p><i>D</i><sub>k,i</sub> 是前 <i>i</i> 个排序点分成 <i>k</i> 组的最低误差。最后一刀若切在第 <i>j</i> 个点之后，左边沿用前一轮结果，右边只算一组。</p><div class="methodFormula"><math display="block" aria-label="D k i 等于对最后切口 j 取最小的 D k减一 j 加 C j加一 i"><mrow><msub><mi>D</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><munder><mo>min</mo><mi>j</mi></munder><mo>[</mo><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><mi>C</mi><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math></div><p class="methodNote">边界：<i>D</i><sub>0,0</sub> = 0；<i>k</i>−1 ≤ <i>j</i> &lt; <i>i</i>，不可行状态为 ∞。网页用浮点数演示；实板以对数乘 2¹⁶ 后的 Q16 整数运算。</p></div></article>
 
-<article id="stepChoose" class="storyStep"><h3>为什么是这几档</h3><p class="stepLead">多一档通常会减少误差，但只有能把长短拍分开、又值得多留一档时，才采用多档。</p><div class="gateVerdict"><p id="studyWinner" aria-live="polite"></p></div><h4>先看分界够不够清楚</h4><p>切口右侧须比左侧至少长 20%。计入测量误差后，最小组间空隙还要至少是最大组内空隙的两倍；切法也须达到该档数的最低误差。</p><figure class="evidenceFigure"><figcaption>点一个候选，看实板判定</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure><h4>再看多一档值不值</h4><p>假设误差随档数匀速下降，连接 1 档与 <i>M</i> 档的误差作基准线。点一个档数，比较基准误差 <i>B</i><sub>k</sub> 与实际最低误差 <i>E</i><sub>k</sub>：误差点越低于基准，多留这一档越划算。</p><figure class="evidenceFigure scoreEvidence"><figcaption>示意图 · 同一段数据，档数增加时误差怎么降</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="group" aria-label="浮点试算误差随档数变化的曲线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p class="methodNote">图用同一段数据浮点试算；上方的候选结果来自实板程序。</p></figure><div class="methodFormula"><math display="block" aria-label="档数评分等于，M减一，乘以基准误差减实际误差"><mrow><msub><mi>S</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>B</mi><mrow><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math></div><p class="methodNote"><i>M</i> 为试算上限（最多 5 档）。乘 <i>M</i>−1 只是去掉基准线插值的除数，不改变排名。实板在已通过分界检查的候选中取正分最高者；同分取更少档。没有合适候选时，可能回退一档或原样保留。</p></article>
-<article id="stepReplay" class="storyStep"><h3>怎么回放：把新间隔放回音序</h3><p class="stepLead">按原来的音序逐个处理。音高不改；移到目标档需改超过 28% 的间隔仍原样播放。</p><div class="gateVerdict"><p id="studyOutcome" aria-live="polite"></p><p id="replayLedgerSummary"></p><div id="replayLedger" class="replayLedger" role="group" aria-label="本段档位与保留音；选择后查看该类第一个音"></div></div><figure class="evidenceFigure"><figcaption>逐个核对本次演奏的音符</figcaption>
+<article id="stepChoose" class="storyStep"><h3>03 · 在可信的分组中选档数</h3><p class="stepLead">多一档通常会减少误差，但只有能把长短拍分开、又值得多留一档时，才采用多档。</p><div class="gateVerdict"><p id="studyWinner" aria-live="polite"></p></div><h4>先看分界够不够清楚</h4><p>切口右侧须比左侧至少长 20%。计入测量误差后，最小组间对数空隙的下界，至少要是最大组内对数空隙上界的两倍；切法也须达到该档数的最低误差。</p><figure class="evidenceFigure"><figcaption>本段演奏：实板对候选的判定</figcaption><div id="studyAudit" class="gateCards" role="group" aria-label="选择要检查的候选档数"></div><div class="gateDetail" id="gateDetail" aria-live="polite"><p id="gateWhy"></p><p id="gateCutPrint"></p></div><p id="studyEdge" hidden></p></figure><h4>再看多一档值不值</h4><p>假设误差随档数匀速下降，连接 1 档与 <i>M</i> 档的误差作基准线。令 <i>E</i><sub>k</sub> = <i>D</i><sub>k,n</sub>，即上一步用 <i>k</i> 档拟合全部 <i>n</i> 个间隔的最低误差；<i>B</i><sub>k</sub> 是基准线上同一档数的误差。看两者的竖直距离：误差点越低于基准，多留这一档越划算。</p><figure class="evidenceFigure scoreEvidence"><figcaption>示意图 · 同一段数据，档数增加时误差怎么降</figcaption><svg id="studyScore" viewBox="0 0 340 92" role="img" aria-label="固定档数的浮点误差曲线和平均降幅基准线"></svg><p id="scoreReadout" class="live" aria-live="polite"></p><p class="methodNote">图用同一段数据浮点试算；上方的候选结果来自实板程序。</p></figure><div class="methodFormula"><math display="block" aria-label="档数评分等于，M减一，乘以基准误差减实际误差"><mrow><msub><mi>S</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><msub><mi>B</mi><mrow><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math></div><p class="methodNote"><i>M</i> 为试算上限（最多 5 档）。乘 <i>M</i>−1 只是去掉基准线插值的除数，不改变排名。1 档和 <i>M</i> 档只作参照，实板在中间通过分界检查的候选中取正分最高者，因此最多采纳 4 档；同分取更少档。没有合适候选时，可能回退一档或原样保留。</p></article>
+<article id="stepReplay" class="storyStep"><h3>04 · 写回音序，只改时间</h3><p class="stepLead">按原来的音序逐个处理。音高不改；移到目标档需改超过 28% 的间隔仍原样播放。</p><div class="gateVerdict"><p id="studyOutcome" aria-live="polite"></p><p id="replayLedgerSummary"></p><div id="replayLedger" class="replayLedger" role="group" aria-label="本段档位与保留音；选择后查看该类第一个音"></div></div><figure class="evidenceFigure"><figcaption>本段演奏：量化前后的一个音</figcaption>
 <div id="studyExamples" class="noteChoices" role="group" aria-label="典型位置快捷入口"></div>
 <div class="noteReadout"><label for="studyReplaySelect">查看任意音</label><select id="studyReplaySelect"></select></div>
 <p id="replaySampleTitle" class="replaySampleTitle"></p>
 <div id="replayFigureRows" class="replayFigureRows"></div>
 <p id="replaySplit" class="replayExplanation" aria-live="polite"></p>
 <div class="replayActions" role="group" aria-label="试听并核对所选单音"><button type="button" id="replayHearRaw">▶ 听原样</button><button type="button" id="replayHearFit">▶ 听量化后</button><button type="button" id="replayLocate">在映射图定位 ↑</button></div>
-<p id="replayCue">实色是发声，斜线是空档；两行共用同一时间比例。单音只试听发声，想听空档请用顶部整段回放。</p></figure><p class="methodNote">有空档时，间隔的增减约 ¾ 分给按住、¼ 分给空档，还要满足发声边界。没有空档时不另添停顿。28% 限制单个音怎么移，和第 03 步用来判断能否分组的 20% 不同。</p></article>
+<p id="replayCue">实线段为发声，斜纹段为空档；两行共用同一时间比例。</p></figure><p class="methodNote">有空档时，间隔的增减约 ¾ 分给按住、¼ 分给空档，还要满足发声边界。没有空档时不另添停顿。28% 限制单个音怎么移，和第 03 步用来判断能否分组的 20% 不同。</p></article>
 </section>
 
 
@@ -1100,16 +1135,19 @@ function renderStudyGate(trace,n){
    'score':'分界通过，但评分没有超过当前最佳。'
   })[q.reason]??'这个档数未采用。';
   $('gateWhy').textContent=(q?q.k+' 档：':'')+detail;
-  const pairs=q&&(['relative20','resolution'].includes(q.reason)&&q.edge?[q.edge]:q.cutPairs);
+  const pairs=q&&q.reason!=='no-gap'&&(['relative20','resolution'].includes(q.reason)&&q.edge?[q.edge]:q.cutPairs);
   $('gateCutPrint').textContent=pairs?.length?'切口两侧：'+pairs.map(([a,b])=>a+' → '+b+' ms（+'+((b/a-1)*100).toFixed(1)+'%）').join('；'):'';
  }
  for(const q of qByK.values()){
-  const b=document.createElement('button');b.type='button';b.dataset.gateK=q.k;
-  const adopted=q.reason==='best-so-far'&&groups.length===q.k;
-  b.textContent=q.k+' 档'+(adopted?' · 采用':q.reason==='best-so-far'?' · 曾领先':q.reason==='score'?' · 评分未胜':' · 未过筛');
-  b.addEventListener('click',()=>show(q));audit.append(b);buttons.push([q,b]);
+  show(q);
+  const b=document.createElement('div');b.className='candidateRow';b.dataset.gateK=q.k;
+  const info=document.createElement('p');info.textContent=$('gateWhy').textContent;
+  const cuts=document.createElement('small');cuts.textContent=$('gateCutPrint').textContent;
+  b.append(info);if(cuts.textContent)b.append(cuts);
+  audit.append(b);
  }
- show(qByK.get(groups.length)||qByK.values().next().value);
+ if(!qByK.size)show(null);
+ else {$('gateWhy').textContent='';$('gateCutPrint').textContent='';}
 }
 function renderStudyReplay(ev,replay,trace){
  const select=$('studyReplaySelect'),shortcuts=$('studyExamples'),rows=$('replayFigureRows');
@@ -1119,11 +1157,11 @@ function renderStudyReplay(ev,replay,trace){
  const pills=[];
  const addPill=(name,points)=>{
    if(!points.length)return;
-   const b=document.createElement('button');b.type='button';b.className='quietButton';
+   const b=document.createElement('div');b.className='ledgerCount';
    b.dataset.firstNote=points[0].index;b.dataset.noteCount=points.length;
    const nameEl=document.createElement('strong');nameEl.textContent=name;
    const countEl=document.createElement('span');countEl.textContent=points.length+' 个';
-   b.append(nameEl,countEl);b.onclick=()=>inspect(points[0].index);
+   b.append(nameEl,countEl);
    ledger.append(b);pills.push({b,points});
  };
  const assigned=new Set();
@@ -1139,7 +1177,7 @@ function renderStudyReplay(ev,replay,trace){
  addPill('超过改动或发声边界 · 保留',guarded);
  addPill('其余原样间隔',unchanged);
  $('replayLedgerSummary').textContent=trace.points.length?
-   trace.points.length+' 个起音间隔中，'+assigned.size+' 个落到代表值，'+outside.length+' 个留在档外。点下方可看该类的第一个音。':
+   trace.points.length+' 个起音间隔中，'+assigned.size+' 个落到代表值，'+outside.length+' 个留在档外。':
    '只有末音，没有可以分档的起音间隔。';
  const statuses={'movement-limit':'超出改动上限','minimum-articulation':'保护发声边界','long-rest':'长停顿','ramp-protected':'保留原有渐快或渐慢','already-at-center':'已在档位',steady:'时序已够匀',insufficient:'可用间隔不足',invalid:'无可用目标'};
  const labels={...statuses,moved:'已调整'};
@@ -1154,7 +1192,6 @@ function renderStudyReplay(ev,replay,trace){
  let index=0;
  function show(i){
   index=i;select.value=i;
-  pills.forEach(({b,points})=>b.setAttribute('aria-pressed',String(points.some(p=>p.index===i))));
   shortcuts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.studyNote===i)));
   const a=ev[i],b=replay[i],q=pointByIndex.get(i),last=i===ev.length-1,w=Math.max(1,a.hold+(last?0:a.rest),b.hold+(last?0:b.rest));
   $('replaySampleTitle').textContent='第 '+(i+1)+' 音 · '+pitch(i)+' · '+(last?'末音':labels[q?.status]??(holdChanged(a,b)?'已调整':'原样'));
@@ -1221,14 +1258,10 @@ function score(trace){
    $('scoreReadout').textContent=(i+1)+' 档：误差 '+num(error)+(!flat&&i>0&&i<m-1?'，基准 '+num(base):'')+cmp;
   };
   all.forEach((q,i)=>{if(i)line(p,X(i-1),Y(all[i-1].cost),X(i),Y(q.cost),'#a9dbc2',{'stroke-width':2});
-   const n=draw(p,'circle',{cx:X(i),cy:Y(q.cost),fill:'#a9dbc2',r:5,role:'button',tabindex:0,'aria-label':(i+1)+' 档，最低误差 '+num(q.cost)});
-   n.setAttribute('aria-current',String(i+1===k));const pick=()=>{k=i+1;bars();select(i);p.querySelectorAll('circle[role=button]').forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));};n.onclick=pick;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();pick();}};
+   draw(p,'circle',{cx:X(i),cy:Y(q.cost),fill:'#a9dbc2',r:5});
    tx(p,X(i),87,(i+1)+' 档',{'text-anchor':'middle'});
-   const hit=draw(p,'rect',{x:X(i)-27,y:17,width:54,height:74,fill:'transparent',class:'scoreHit','aria-hidden':'true'});
-   hit.onclick=pick;
-   p.insertBefore(hit,n);
   });
-  select(Math.max(0,k-1));
+  select(m>2?Math.min(m-2,Math.max(1,k-1)):Math.max(0,k-1));
   const cuts=all[1]?.groups?.[0]?.b;
   if(cuts){
    const l=sorted[cuts-1], r=sorted[cuts],ratio=(r/l-1)*100;
@@ -3744,8 +3777,9 @@ const songsPane=node('div','','playSongsPane'), setupPane=node('div','','playSet
 songsPane.append(document.querySelector('.scoreCard'));
 const mappingPane=node('div','','playMappingPane');
 const watch=node('div','watchTransport','watchTransport');watch.setAttribute('role','group');watch.setAttribute('aria-label','映射图全段试听');
-watch.innerHTML='<div class="watchInfo"><span id="watchSource"></span><button type="button" class="textButton" id="watchSwap"></button></div><div class="watchButtons"><button id="watchRaw" type="button" class="quietButton"></button><button id="watchFit" type="button" class="quietButton"></button><button id="watchStop" type="button" class="quietButton">停止</button></div>';
-const grade=$('takeGrade');mappingPane.append(watch,$('playMap'));
+watch.innerHTML='<div class="watchInfo"><span id="watchSource"></span><button type="button" class="textButton" id="watchSwap"></button></div><div class="watchButtons"><span class="watchWhole">整段</span><button id="watchRaw" type="button" class="quietButton"></button><button id="watchFit" type="button" class="quietButton"></button><button id="watchStop" type="button" class="quietButton">停止</button></div>';
+const grade=$('takeGrade');mappingPane.append($('playMap'));
+ mappingPane.querySelector('.labNote').append(watch);
 watch.querySelector('#watchRaw').onclick=()=>$('analysisAudRaw').click();
 watch.querySelector('#watchFit').onclick=()=>$('analysisAudFit').click();
 watch.querySelector('#watchStop').onclick=()=>$('stop').click();
@@ -3756,15 +3790,7 @@ resultsPane.append($('labData'),grade);
 const playTabs=tabset(right,'play','试玩工具',[
  ['songs','选曲谱',songsPane],['settings','调设置',setupPane],['result','听回放',resultsPane],['mapping','看映射',mappingPane]
 ]);
-const mapDesk=node('div','analysisDesk'), mapMain=node('div','analysisMain');
-const map=$('analysisMap'),study=$('rhStage');
-map.before(mapDesk);mapDesk.append(mapMain,study);
-mapMain.append(document.querySelector('.analysisCase'),document.querySelector('.analysisIntro'),map);
-const routeLinks=document.querySelector('.algorithmRoute');routeLinks.remove();
-const analysisTabs=tabset(study,'analysis','算法拆解',[
- ['stepMeasure','01 量间隔',$('stepMeasure')],['stepFit','02 试分组',$('stepFit')],
- ['stepChoose','03 选档数',$('stepChoose')],['stepReplay','04 写回放',$('stepReplay')]
-]);
+const analysisTabs=()=>{};
 window.exhibitTab=(view,key)=>view==='play'?playTabs(key):analysisTabs(key);
 
 const pages=[...document.querySelectorAll('[data-page]')];
@@ -3807,7 +3833,7 @@ function go(next,update=true,focus=true){
  }
  route=next;document.body.dataset.view=next;
  if(next==='home')$('homeBrand').setAttribute('aria-current','page');else $('homeBrand').removeAttribute('aria-current');
- $(next==='analysis'?'analysisMap':'playMap').append($('plotPanel'));
+ // The live instrument and its mapping stay in the trial page.
  pages.forEach(p=>{p.hidden=p.dataset.page!==next;});
  for(const b of nav.querySelectorAll('[data-route]')){
    if(b.dataset.route===next)b.setAttribute('aria-current','page');
@@ -3830,7 +3856,7 @@ toggle.onclick=()=>{if(!nav.hidden)hideMenu();else{nav.hidden=false;toggle.setAt
 document.addEventListener('click',e=>{
  const to=e.target.closest('[data-route]');
  if(to){e.preventDefault();go(to.dataset.route);
- if(route==='analysis'&&to.dataset.studyStep){analysisTabs(to.dataset.studyStep);$('rhStage').scrollIntoView({block:'start',behavior:'instant'});}
+ if(route==='analysis'&&to.dataset.studyStep){const chapter=$(to.dataset.studyStep);chapter?.querySelector('h3')?.focus({preventScroll:true});chapter?.scrollIntoView({block:'start',behavior:'instant'});}
  return;}
  const help=e.target.closest('[data-guide]');
  if(help){
@@ -3845,7 +3871,7 @@ document.addEventListener('click',e=>{
  const step=e.target.closest('.algorithmRoute a,.stepJump');
  if(step){e.preventDefault();const target=document.querySelector(step.getAttribute('href'));
  if(target?.id==='takeGrade')window.exhibitTab('play','result');
- if(target?.matches('.storyStep'))window.exhibitTab('analysis',target.id);
+
  if(!target||!target.getClientRects().length)return;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){hideMenu();toggle.focus();}});
