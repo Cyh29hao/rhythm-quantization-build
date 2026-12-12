@@ -1,6 +1,12 @@
 # 节奏量化 FPGA｜构建与归档
 
-## 先看：已经实板验收的 SW3-M5
+## 在线试玩与算法论文
+
+- [在线试玩电子琴（01）](https://cyh29hao.github.io/rhythm-quantization-build/#play)：键盘或触屏演奏，录音、评分和原样／量化回放。
+- [阅读图解算法论文（02）](https://cyh29hao.github.io/rhythm-quantization-build/#analysis)：从起音间隔、动态规划和选档判据，读到时序重构及 FPGA 验证。
+- [网页版本与复现说明](docs/SW3_WEB_EXHIBIT.md)：记录示例、网页源码和实板证据的对应关系。
+
+## 已经实板验收的 SW3-M5
 
 [**下载 M5 完整工程 ZIP**](deliverables/SW3-M5-board-accepted.zip) · 原验收交付包，含 VHDL、GHDL 测试与证据、唯一 JEDEC。
 
