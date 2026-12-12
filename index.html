@@ -2656,12 +2656,13 @@ const $=id=>document.getElementById(id);
 const nodes={}, lamps=[];
 const controls=['1','2','3','4','q','w','e','r','a','s','d','f','z','x','c','v'];
 const rows=['','原曲','模拟演奏','量化后'];
-let ctx, bus, live=null, visualNote=0, epoch=0, mainJob=null, voices=new Set(), drawHandle=0, manualSeq=0;
+let ctx, bus, live=null, visualNote=0, epoch=0, mainJob=null, pendingJob=null, voices=new Set(), drawHandle=0, manualSeq=0;
 let recording=false, rec=[], started=null, recLimitTimer=null, take=[], takeWasFull=false, beforeRecordFull=false, recLimitReason='';
 let seed=20261211, strength=0, pauseChance=0, pauseDuration=0, compiled={}, prepared=false, mode=0, selectedNote=0;
 const copy=a=>a.map(x=>({key:Number(x.key),hold:Number(x.hold),rest:Number(x.rest)}));
 const duration=(a,tail=true)=>a.reduce((n,e,i)=>n+e.hold+(i===a.length-1&&!tail?0:e.rest),0);
 const keys=k=>B.keys[k-1];
+const requestedJob=()=>mainJob??pendingJob;
 const switchOn=()=>document.getElementById('sw1').checked;
 const kind=()=>!$('sw2').checked?'fixed':$('sw3').checked?'quant':'raw';
 const modenames={fixed:'只记音符',raw:'原样回放',quant:'量化回放'};
@@ -2692,22 +2693,25 @@ function syncAnalysisAudio(){
  const track= current();
  const a=$('analysisAudRaw'),b=$('analysisAudFit');
  const name=isSong?'模拟演奏':'录音原样';
- const rawLabel=(rawActive?'■ ':'▶ ')+name,fitLabel=(fitActive?'■ ':'▶ ')+'量化回放';
+ const rawWaiting=isSong?pendingJob?.lane==='raw':pendingJob?.takeTrack==='takeRaw';
+ const fitWaiting=isSong?pendingJob?.lane==='quant':pendingJob?.takeTrack==='takeFit';
+ const rawLabel=rawWaiting?'取消启动 · '+name:(rawActive?'■ ':'▶ ')+name;
+ const fitLabel=fitWaiting?'取消启动 · 量化':(fitActive?'■ ':'▶ ')+'量化回放';
  if(a.textContent!==rawLabel)a.textContent=rawLabel;
  if(b.textContent!==fitLabel)b.textContent=fitLabel;
  a.setAttribute('aria-pressed',String(!!rawActive));b.setAttribute('aria-pressed',String(!!fitActive));
  a.disabled=!track.raw?.length||recording;b.disabled=!track.fit?.length||recording;
- $('analysisAudStop').disabled=$('analysisMapStop').disabled=!mainJob;
+ $('analysisAudStop').disabled=$('analysisMapStop').disabled=!requestedJob();
 }
 function syncBoard(){
  if(document.body.dataset.view==='analysis')syncAnalysisAudio();
  for(const [id,label] of [['coverRaw','模拟演奏'],['coverFit','量化后']]){
   const b=$(id),on=mainJob?.tag===id;
-  b.setAttribute('aria-pressed',String(on));b.textContent=(on?'■ ':'▶ ')+label;
+  b.setAttribute('aria-pressed',String(on));b.textContent=pendingJob?.tag===id?'取消启动 · '+label:(on?'■ ':'▶ ')+label;
  }
  const next=kind(), currentBoard=mainJob?.tag==='replay'?mainJob.latchedKind:null;
  $('modeLabel').textContent=switchOn()?modenames[currentBoard??next]:'电源已关闭';
- $('replayLabel').textContent=currentBoard?'停止回放':switchOn()?modenames[next]:'回放';
+ $('replayLabel').textContent=pendingJob?.tag==='replay'?'取消启动':currentBoard?'停止回放':switchOn()?modenames[next]:'回放';
  $('boardModeNote').textContent=!switchOn()?'电源已关，无法弹奏或回放。':currentBoard&&currentBoard!==next?'正在'+modenames[currentBoard]+'；下次切到'+modenames[next]+'。':next==='fixed'&&$('sw3').checked?'SW2 已关；单开 SW3 不会量化。KEY3 只按固定节奏回放音序。':modeHints[next];
  document.querySelectorAll('[data-board-mode]').forEach(b=>b.setAttribute('aria-pressed',String(switchOn()&&b.dataset.boardMode===next)));
  $('powerDot').classList.toggle('off',!switchOn());
@@ -2716,9 +2720,9 @@ function syncBoard(){
  $('loadDemoExample').disabled=recording;
  syncSimulationControls();
  $('recordLabel').textContent=recording?'结束录音 · '+rec.length+' 音':'开始录音';
- $('scorePlay').textContent=mainJob?.tag==='preset'?'停止曲谱':'听曲谱';
- $('takePlayRaw').textContent=mainJob?.takeTrack==='takeRaw'?'■ 停止原样':'▶ 原样';
- $('takePlayFit').textContent=mainJob?.takeTrack==='takeFit'?'■ 停止量化':'▶ 量化';
+ $('scorePlay').textContent=pendingJob?.tag==='preset'?'取消启动':mainJob?.tag==='preset'?'停止曲谱':'听曲谱';
+ $('takePlayRaw').textContent=pendingJob?.takeTrack==='takeRaw'?'取消启动':mainJob?.takeTrack==='takeRaw'?'■ 停止原样':'▶ 原样';
+ $('takePlayFit').textContent=pendingJob?.takeTrack==='takeFit'?'取消启动':mainJob?.takeTrack==='takeFit'?'■ 停止量化':'▶ 量化';
  $('preset').classList.toggle('engaged',mainJob?.tag==='preset');
  $('replay').classList.toggle('engaged',mainJob?.tag==='replay');
  $('record').setAttribute('aria-pressed',String(recording));
@@ -2769,14 +2773,14 @@ function stopTransport(){
  if(Viz)Viz.playheads($('takeTracks'),-1,takeMaxMs);
  for(const id of ['takePlayRaw','takePlayFit'])$(id).setAttribute('aria-pressed','false');
  document.querySelectorAll('.playbar.tracking').forEach(b=>b.classList.remove('tracking'));
- mainJob=null;for(const b of document.querySelectorAll('.playing'))b.classList.remove('playing');
+ mainJob=null;pendingJob=null;for(const b of document.querySelectorAll('.playing'))b.classList.remove('playing');
  for(const b of document.querySelectorAll('.listenbtn')){b.setAttribute('aria-pressed','false');b.querySelector('i').textContent='▶';}
  for(let i=1;i<=8;i++)led(i,false);
  showKey(0);showMode(recording?2:0);syncBoard();
  if(boardWasPlaying)drawSpectrum();
 }
 function haltPlayback(txt){
- const on=!!mainJob;
+ const on=!!requestedJob();
  stopTransport();
  $('clockReadout').textContent='0.00 s';
  if(on&&txt)msg(txt);
@@ -2844,7 +2848,7 @@ function showSource(requested, stop=false){
  const place=window.matchMedia('(min-width: 811px)').matches?'desktopSim':'mobileSim';
  if($('simulationBox').parentElement!==$(place))$(place).append($('simulationBox'));
  source=isTake?'take':'song';
- if(stop&&$('takeCompare').hidden===isTake&&mainJob)haltPlayback();
+ if(stop&&$('takeCompare').hidden===isTake&&requestedJob())haltPlayback();
  $('sourceSong').setAttribute('aria-pressed',String(!isTake));
  $('sourceTake').setAttribute('aria-pressed',String(isTake));
  $('sourceTake').disabled=!take.length;
@@ -3320,7 +3324,7 @@ function playComparison(fit){
  if(!take.length||recording)return;
  if(!switchOn()){msg('请先打开 SW1 电源。','notice');return;}
  const tag=fit?'takeFit':'takeRaw';
- if(mainJob?.takeTrack===tag){haltPlayback('已停止对照试听。');return;}
+ if(requestedJob()?.takeTrack===tag){haltPlayback('已停止对照试听。');return;}
  const list=fit?takeResult?.events:take;if(!list?.length)return;
  msg(fit?'对照试听 · 量化后':'对照试听 · 录音原样');
  play(copy(list),{tag,takeTrack:tag,latchedKind:fit?'quant':'raw'});
@@ -3338,8 +3342,15 @@ async function play(data,opt={}){
  if(opt.board&&!switchOn()){msg('先打开琴的电源。');return;}
  stopTransport();if(live){live=null;showKey(0);}
  const stamp=epoch;
- try{await audioStart();}catch(_){if(stamp!==epoch)return;msg('声音没能开启，请再点一次试听。','notice');$('compareStatus').textContent='浏览器未开启声音，请点播放重试。';return;}
+ pendingJob=opt;syncBoard();
+ try{await audioStart();}catch(_){
+   if(stamp!==epoch)return;
+   pendingJob=null;syncBoard();
+   msg('声音没能开启，请再点一次试听。','notice');$('compareStatus').textContent='浏览器未开启声音，请点播放重试。';
+   return;
+ }
  if(stamp!==epoch)return;
+ pendingJob=null;
  const span=duration(data), t0=ctx.currentTime+.05;
  const control=opt.lane&&document.querySelector('.listenbtn[data-track='+opt.lane+']');
  const lane=opt.lane&&document.querySelector('.lane[data-lane='+opt.lane+']');
@@ -3453,7 +3464,7 @@ function release(t,playTap=false){
 }
 function press(key,token){
  if(!switchOn())return;
- if(mainJob){stopTransport();msg('正在手弹。');}
+ if(requestedJob()){stopTransport();msg('正在手弹。');}
  if(live&&live.token===token)return;
  if(live)release(live.token);
  const now=performance.now();
@@ -3512,7 +3523,7 @@ $('record').addEventListener('click',()=>{
  void audioStart().catch(()=>{}); // Audio activation must not gate capture.
 });
 $('preset').addEventListener('click',()=>{
- if(mainJob?.tag==='preset'){haltPlayback('曲谱播放已停止。');return;}
+ if(requestedJob()?.tag==='preset'){haltPlayback('曲谱播放已停止。');return;}
  if(!switchOn()){msg('先打开电子琴电源。');return;}
  if(recording){msg('先结束录音，再播放曲谱。');return;}
  showSource('song');
@@ -3521,7 +3532,7 @@ $('preset').addEventListener('click',()=>{
 });
 $('replay').addEventListener('click',()=>{
  if(!switchOn()){msg('先打开琴的电源。');return;}
- if(mainJob?.tag==='replay'){haltPlayback('已停止回放。');return;}
+ if(requestedJob()?.tag==='replay'){haltPlayback('已停止回放。');return;}
  if(recording){msg('先按 KEY2 停止录音。','notice');return;}
  if(!take.length){msg('还没有录音。可先试听曲目，或按录音自己弹一段。');return;}
  showSource('take');let data=copy(take), raw=null,result=null;const k=kind();
@@ -3551,7 +3562,7 @@ for(const b of document.querySelectorAll('.listenbtn')){
  b.setAttribute('aria-pressed','false');
  b.addEventListener('click',()=>{
   const n=b.dataset.track;
-  if(mainJob?.lane===n){haltPlayback('播放已停止。');return;}
+  if(requestedJob()?.lane===n){haltPlayback('播放已停止。');return;}
   if(recording){msg('先结束录音，再试听示例。','notice');return;}
   if(!switchOn()){msg('请先打开 SW1 电源。','notice');return;}
   if(!prepared)prepare();
@@ -3572,7 +3583,7 @@ function syncSimulationControls(){
 }
 function resimulate(reseed=false){
  if(recording)return;
- if(mainJob)haltPlayback();
+ if(requestedJob())haltPlayback();
  strength=Number($('strength').value);pauseChance=Number($('pauseChance').value);pauseDuration=Number($('pauseDuration').value);
  if(reseed)seed=(seed+773)>>>0;
  showSource('song');prepare();
@@ -3596,7 +3607,7 @@ document.querySelector('#plotPanel').addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepMapNote(e.key==='ArrowLeft'?-1:1);}
 });
-$('songs').addEventListener('change',e=>{if(mainJob?.lane)haltPlayback();choice=e.target.value;prepare();});
+$('songs').addEventListener('change',e=>{if(requestedJob()?.lane)haltPlayback();choice=e.target.value;prepare();});
 for(const b of document.querySelectorAll('[data-metric]'))b.addEventListener('click',()=>{
  metric=b.dataset.metric;$('plotPanel').dataset.metric=metric;
  $('metricExplain').textContent=metric==='hold'?'橙点和绿点表示同一个音按住多久。按住时长随起音间隔的改变调整；此视图不画 IOI 档位。':'外侧看音什么时候响，中间看间隔多少毫秒。虚线标出实际档位。';
@@ -3646,13 +3657,13 @@ for(const [id,ds,label] of [['coverRaw',coverExample,'模拟演奏'],['coverFit'
  const b=$(id);
  b.addEventListener('click',()=>{
   msg('');
-  if(mainJob?.tag===id){haltPlayback();return;}
+  if(requestedJob()?.tag===id){haltPlayback();return;}
   const data=copy(ds.slice(0,8));data.at(-1).rest=0;
   void play(data,{tag:id,cover:true});
  });
 }
 window.loadCoverCase=loadCoverCase;
-window.SW3Demo={previewNote,coverExample:()=>({raw:copy(coverExample),trace:JSON.parse(JSON.stringify(coverTrace))}),status:()=>({recording,choice}),snapshot:()=>({recording,mode,choice,take:copy(take),takeFit:copy(takeResult?.events??[]),sampleTrace:JSON.parse(JSON.stringify(sampleTrace)),tracks:Object.fromEntries(Object.entries(compiled).map(([k,v])=>[k,copy(v)])), playing:mainJob?.tag??null,audioState:ctx?.state??null})};
+window.SW3Demo={previewNote,coverExample:()=>({raw:copy(coverExample),trace:JSON.parse(JSON.stringify(coverTrace))}),status:()=>({recording,choice}),snapshot:()=>({recording,mode,choice,take:copy(take),takeFit:copy(takeResult?.events??[]),sampleTrace:JSON.parse(JSON.stringify(sampleTrace)),tracks:Object.fromEntries(Object.entries(compiled).map(([k,v])=>[k,copy(v)])), playing:mainJob?.tag??null,pending:pendingJob?.tag??pendingJob?.lane??null,audioState:ctx?.state??null})};
 prepare();updateTakeLane();showSource('song');
 $('takeTracks').addEventListener('click',e=>{if(e.target.matches('[data-note-index]'))pickTakeNote(Number(e.target.dataset.noteIndex));});
 $('takeTracks').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-note-index]')){e.preventDefault();e.stopPropagation();pickTakeNote(Number(e.target.dataset.noteIndex));}});
