@@ -954,40 +954,74 @@ button.noteAudition:hover{color:#fff;background:#285043}
 #rhStage .storyStep>h3,#rhStage #stepReplay>h4{margin-bottom:.7rem}
 #rhStage .chapterRecap{max-width:51em;margin-top:13px}
 @media(max-width:760px){#analysisPage{width:100%}#rhStage .paperPair{grid-template-columns:minmax(0,1fr);gap:8px}#rhStage .paperVisual figure{padding:10px}}
-/* Cover refinement: same story, more concise reading order, clear visitor badge. */
-#coverPage .coverMeta{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .8rem;min-height:1.7rem;margin:0 0 clamp(12px,1.25vw,20px)}
-#coverPage .coverMeta .eyebrow{margin:0;line-height:1.5}
-#coverVisitCount{display:inline-flex;align-items:center;gap:.38rem;padding:.22rem .52rem;border:1px solid #527664;border-radius:999px;background:#20392e;color:#d3ead9;line-height:1.15;font-size:.78rem;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-#coverVisitCount::before{content:"";width:.34rem;height:.34rem;border-radius:50%;background:#a9d0b7}
-#coverVisitCount[hidden],#statsPrivacy[hidden]{display:none!important}
-#coverPage h1{margin-bottom:clamp(17px,2.1vw,28px);text-wrap:balance}
-#coverPage .coverLead{max-width:37em;line-height:1.72;margin-bottom:.68rem;text-wrap:pretty}
-#coverPage .coverActions{gap:8px;margin-top:clamp(12px,1.2vw,18px)}
+/* The title, copy, and two paths through the exhibit. */
+#coverPage .coverMeta{margin:0 0 clamp(13px,1.5vw,22px)}
+#coverPage .coverMeta .eyebrow{display:flex;align-items:center;gap:.62rem;margin:0;line-height:1.5;color:#afd3bc;letter-spacing:.085em}
+#coverPage .coverMeta .eyebrow::before{content:"";width:21px;height:1px;background:#85aa94;flex:none}
+#coverPage h1{margin-bottom:clamp(19px,2.3vw,30px);text-wrap:balance;font-weight:720;letter-spacing:-.037em}
+#coverPage h1 span{color:#b4cfbe;line-height:1.45;letter-spacing:.035em}
+#coverPage .coverIntro{max-width:36em;border-left:1px solid #4c6c5d;padding-left:clamp(11px,1.2vw,16px)}
+#coverPage .coverLead{font-size:clamp(.94rem,1.19vw,1.06rem);line-height:1.74;margin:0;color:#c5d8cd;text-wrap:pretty}
+#coverPage .coverLead+.coverLead{margin-top:.6em}
+#coverPage .coverActions{gap:9px 13px;margin-top:clamp(15px,1.55vw,23px)}
 #coverPage .coverActions button{margin-top:0}
+#coverExplore{background:transparent;border-color:transparent;box-shadow:none;padding-inline:7px}
+#coverExplore::after{content:"↗";margin-left:.35em;color:#a7c7b5;font-size:.85em}
+#coverExplore:hover{text-decoration:underline;text-underline-offset:.22em}
 #coverPage .coverMini{margin-top:12px}
 #coverPage .coverMini figcaption{align-items:baseline}
+.labFooter .releaseMeta{display:inline-flex;justify-content:flex-end;align-items:baseline;gap:.3rem .9rem;flex-wrap:wrap;margin-inline-start:auto;font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+.labFooter .releaseMeta time,.labFooter #coverVisitCount{font:inherit;color:inherit;margin:0;white-space:nowrap}
+#coverVisitCount[hidden],#statsPrivacy[hidden]{display:none!important}
 @media(min-width:821px){
  #coverPage{gap:clamp(28px,4.6vw,68px);grid-template-columns:minmax(0,1fr) minmax(0,.94fr);padding-block:clamp(29px,4.5vh,47px)}
 }
+@media(max-width:550px){
+ .labFooter .releaseMeta{flex-basis:100%}
+}
 @media(max-width:450px){
- #coverPage .coverMeta{gap:.32rem .55rem}
  #coverPage .coverMeta .eyebrow{font-size:.7rem}
- #coverVisitCount{font-size:.7rem}
+ #coverPage .coverMeta .eyebrow::before{width:14px}
+}
+/* Manual and playback share the board's immediate pressed state. */
+#piano button{
+ transition:transform 104ms ease-out,border-color 110ms ease-out;
+}
+#piano button.active{
+ transform:translateY(2px) scale(.976);transition-duration:35ms;
+ border-color:#ffe1aa;
+ box-shadow:0 0 0 1px #ffbc78,0 0 15px #ffa86da8,inset 0 1px #ffe4ac96;
+}
+#piano button.active::before{
+ background:radial-gradient(ellipse at 50% 37%,#be8053,#7e4837 57%,#432b32);
+ border-color:#ffd09a;box-shadow:inset 0 0 9px #ffba7766;
+}
+#piano button.active strong,#piano button.active small{color:#fff2ce;text-shadow:0 1px 2px #462721}
+#piano .keyFlash{
+ position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+ border:1px solid #ffe3aa;box-shadow:inset 0 0 12px #ffd595d0,0 0 12px #ffc884a0;
+}
+@media(prefers-reduced-motion:reduce){
+ #piano button{transition:none}
+ #piano button.active{transform:none}
+ #piano .keyFlash{display:none}
 }
 #pointerAmbient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4;display:none}
-#pointerAmbient i{position:absolute;inset:0 auto auto 0;width:164px;height:164px;border-radius:50%;opacity:0;will-change:transform;transition:opacity 170ms ease-out;background:radial-gradient(circle,rgba(137,222,184,.12),rgba(137,222,184,.049) 34%,rgba(137,222,184,0) 69%)}
-#pointerAmbient i::after{content:"";position:absolute;inset:calc(50% - 16px);border:1px solid rgba(164,235,205,.092);border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-35deg)}
-#pointerAmbient.is-visible i{opacity:.62}
+#pointerAmbient i{position:absolute;inset:0 auto auto 0;width:192px;height:192px;border-radius:50%;opacity:0;will-change:transform;transition:opacity 150ms ease-out;background:radial-gradient(circle,rgba(157,233,199,.24),rgba(137,222,184,.092) 31%,rgba(137,222,184,0) 68%)}
+#pointerAmbient i::after{content:"";position:absolute;inset:calc(50% - 16px);border:1px solid rgba(186,247,217,.36);border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-35deg)}
+#pointerAmbient.is-visible i{opacity:.83}
 @media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){#pointerAmbient{display:block}}
 </style></head>
 <body><div id="pointerAmbient" aria-hidden="true"><i></i></div><header class="shell exhibitTop"><a class="exhibitMark" id="homeBrand" data-route="home" href="#home" aria-label="返回项目封面"><svg class="brandHouse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M6 10v10h12V10M10 20v-5h4v5" stroke-linecap="round" stroke-linejoin="round"/></svg> FPGA <i></i> 节奏量化</a><div class="labMenu"><button id="menuToggle" aria-label="导航" aria-expanded="false" aria-controls="labNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><nav id="labNav" hidden aria-label="页面导航"><button type="button" data-route="home">项目封面</button><button type="button" data-route="play">电子琴试玩</button><button type="button" data-route="analysis">本次演奏的算法分析</button><button type="button" data-guide="open">操作说明与灯号</button></nav></div></header>
 <main class="shell labMain">
 <section class="exhibitCover" id="coverPage" data-page="home" aria-labelledby="coverTitle">
  <div class="coverWords">
-  <div class="coverMeta"><p class="eyebrow">硬件描述语言与系统仿真 · 课程实验</p><span id="coverVisitCount" hidden></span></div>
+  <div class="coverMeta"><p class="eyebrow">硬件描述语言与系统仿真 · 课程实验</p></div>
   <h1 id="coverTitle" tabindex="-1">FPGA 电子琴的节奏量化<span>效果展示与算法分析</span></h1>
-  <p class="coverLead">我们用 VHDL 做了一台 FPGA 电子琴：矩阵键盘输入、蜂鸣器发声，能录音，也能对齐回放时的节奏。</p>
-  <p class="coverLead">手弹的节拍有快慢。回放时，把相近的拍子对齐，尽量保留有意的长短和停顿，不改音高。</p>
+  <div class="coverIntro">
+   <p class="coverLead">我们用 VHDL 做了一台 FPGA 电子琴：矩阵键盘输入、蜂鸣器发声，能录音，也能对齐回放时的节奏。</p>
+   <p class="coverLead">手弹的节拍有快慢。回放时，把相近的拍子对齐，尽量保留有意的长短和停顿，不改音高。</p>
+  </div>
   <div class="coverActions"><button type="button" class="primary coverStart" id="startExperience">进入电子琴试玩</button><button type="button" class="quietButton" id="coverExplore">算法拆解</button></div>
   <noscript><p class="coverNoScript">试玩和拆解图需启用 JavaScript。</p></noscript>
  </div>
@@ -1487,7 +1521,7 @@ window.SW3StudyFit=fit;
  <dl class="ledGuide"><dt>LED1 / LED2 / LED3</dt><dd>这一音按住的时间变短 / 不变 / 变长</dd><dt>LED4 / LED5 / LED6</dt><dd>这一音松键后的空档变短 / 不变 / 变长</dd><dt>LED7</dt><dd>正在使用量化回放模式</dd><dt>LED8</dt><dd>这一段录音确实有时值被调整</dd></dl><p>录音缓冲区满时，LED1–7 同亮；末音没有下一音，不比较后续空档。</p>
  <h3>录音文件</h3><p id="fileStatus" role="status" aria-live="polite"></p><div class="labSettings"><button id="importTake" type="button">导入录音</button><input id="takeFile" type="file" accept=".json,application/json" hidden><button id="exportTake" type="button">导出录音</button><span id="modeLabel" hidden></span><output id="takeCount" hidden>0</output><div id="takeLane" hidden></div><span id="compareStatus" hidden></span></div><p>浏览器复现实机的节奏量化程序，使用合成音色。实机预置《小星星》，另外两曲是网页加的。</p><button type="button" class="primary" id="guideDone">返回电子琴</button>
  </div></dialog>
- </main><footer class="shell labFooter"><span>STEP-Baseboard · 浏览器合成音色</span><a href="https://github.com/Cyh29hao/rhythm-quantization-build">源码与实板记录</a><a href="https://cyh29hao.github.io/">作者主页</a><a id="statsPrivacy" href="https://www.goatcounter.com/help/privacy" title="仅统计页面访问与示例播放" hidden>访问统计说明</a><time datetime="2026-12-11">2026-12-11</time></footer>
+ </main><footer class="shell labFooter"><span>STEP-Baseboard · 浏览器合成音色</span><a href="https://github.com/Cyh29hao/rhythm-quantization-build">源码与实板记录</a><a href="https://cyh29hao.github.io/">作者主页</a><a id="statsPrivacy" href="https://www.goatcounter.com/help/privacy" title="仅统计页面访问与示例播放" hidden>访问统计说明</a><span class="releaseMeta"><span id="coverVisitCount" hidden></span><time datetime="2026-12-11">发布于 2026-12-11</time></span></footer>
 <script>(() => {
 'use strict';
 /*
@@ -3661,6 +3695,20 @@ function release(t,playTap=false){
    takeWasFull=true;recLimitReason=' 64 音';stopRec(performance.now());
  }else if(recording)updateTakeLane();
 }
+
+const keyGlowMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const keyGlows=new WeakMap();
+function pulsePianoKey(key){
+ if(keyGlowMotion.matches)return;
+ const layer=nodes[key]?.querySelector('.keyFlash');
+ if(!layer||typeof layer.animate!=='function')return;
+ keyGlows.get(layer)?.cancel();
+ keyGlows.set(layer,layer.animate([
+   {opacity:.88,transform:'scale(.91)'},
+   {opacity:.43,transform:'scale(1.04)',offset:.36},
+   {opacity:0,transform:'scale(1.12)'}
+ ],{duration:215,easing:'ease-out'}));
+}
 function press(key,token){
  if(!switchOn())return;
  if(requestedJob()){stopTransport();msg('正在手弹。');}
@@ -3678,13 +3726,13 @@ function press(key,token){
      recIndex=rec.length;rec.push({key,at:prev?Math.max(prev.at+1,at):at,end:null});msg('录音中  '+rec.length+' / 64 音','record');updateTakeLane();
    }
  }
- const thisNote={key,token,voice:null,recIndex,stamp:epoch,id:++manualSeq,soundStarted:false,tap:false,cancelled:false};live=thisNote;showKey(key);
+ const thisNote={key,token,voice:null,recIndex,stamp:epoch,id:++manualSeq,soundStarted:false,tap:false,cancelled:false};live=thisNote;showKey(key);pulsePianoKey(key);
  void resumeManual(thisNote);
 }
 B.keys.forEach((k,i)=>{
  const el=document.createElement('button');el.type='button';el.dataset.key=String(k.key);
  el.setAttribute('aria-label','琴键 '+k.key+' '+k.pitch+'，电脑键 '+controls[i].toUpperCase());
- const note=document.createElement('strong');note.textContent=k.pitch;const label=document.createElement('small');label.textContent=controls[i].toUpperCase()+' · '+k.key;el.append(note,label);
+ const note=document.createElement('strong');note.textContent=k.pitch;const label=document.createElement('small');label.textContent=controls[i].toUpperCase()+' · '+k.key;const glow=document.createElement('span');glow.className='keyFlash';glow.setAttribute('aria-hidden','true');el.append(note,label,glow);
  el.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();el.setPointerCapture(e.pointerId);press(k.key,'p'+e.pointerId);});
  el.addEventListener('pointerup',e=>release('p'+e.pointerId,true));
  for(const name of ['pointercancel','lostpointercapture'])el.addEventListener(name,e=>release('p'+e.pointerId));
